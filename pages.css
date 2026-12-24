@@ -1,0 +1,113 @@
+/* projects.html, profile.html and 404.html. Loaded after styles.css. */
+
+/* ---------- First screen ---------- */
+.page-hero {
+  padding: 1.4rem var(--edge) 5rem;
+  background: radial-gradient(70% 90% at 88% 0%, rgba(255, 178, 36, 0.4), rgba(226, 104, 28, 0.2) 40%, transparent 74%);
+}
+.bar a[aria-current="page"] { color: var(--amber); font-weight: 700; }
+.page-hero h1 { margin: clamp(2.2rem, 9vh, 6rem) 0 0 -0.05em; font-size: min(19vw, 46vh); line-height: 0.95; }
+.page-hero .intro { max-width: 40rem; margin-top: 1.8rem; font-size: 1.2rem; }
+.index { margin-top: 3.5rem; }
+.index ul { display: flex; flex-wrap: wrap; gap: 0.5rem 2.2rem; padding: 0; list-style: none; }
+.index a { font: 700 clamp(1.5rem, 3vw, 2.7rem)/1.25 "Sora", sans-serif; letter-spacing: -0.045em; text-decoration: none; }
+.index a:hover { color: var(--amber); }
+.hero-links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2.4rem; }
+.lost { min-height: 100svh; }
+.lost h1 { font-size: min(13vw, 40vh); }
+
+/* ---------- One project, one world ---------- */
+.project {
+  --ink: var(--paper);
+  --soft: var(--dim);
+  --rule: #4a4438;
+  padding: clamp(3.5rem, 7vw, 6.5rem) var(--edge);
+  color: var(--ink);
+  scroll-margin-top: 0;
+}
+.project h2 { font-size: clamp(2.3rem, 4.7vw, 4.6rem); line-height: 1; text-wrap: balance; }
+.project h3 { font: 700 1.45rem/1.2 "Sora", sans-serif; letter-spacing: -0.035em; }
+.split { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
+.ident { align-self: start; position: sticky; top: 2rem; }
+.ident h2 + * { margin-top: 1.4rem; }
+.ident p { max-width: 26rem; }
+.ident p + p { margin-top: 0.5rem; }
+.kicker { font-weight: 700; }
+.when, .tools, .accept { color: var(--soft); }
+.log-book .tools { color: #5d5342; }
+.card-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 1.4rem; }
+.card-links a, .row > a, .rows > a { font-weight: 700; text-underline-offset: 0.25em; }
+.body > * { max-width: 44rem; }
+.body .lead { font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.4; }
+.body h3 { margin: 2.8rem 0 0.7rem; }
+.body ul { display: grid; gap: 0.7rem; padding-left: 1.1rem; }
+.body li::marker { color: var(--soft); }
+.story { padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+.story .accept { margin-top: 0.4rem; }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.shot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 4rem; }
+
+.flagship { padding-top: 3rem; overflow: clip; }
+.flagship h2 { font-size: min(19.5vw, 60vh); line-height: 0.95; margin: 0 0 0.12em -0.05em; white-space: nowrap; }
+.flagship > .shot { margin-bottom: 4.5rem; }
+
+#nexum { --soft: #b9b3c8; --rule: #51437a; background: radial-gradient(60% 50rem at 78% 12rem, #35206f, #000 78%) #000; }
+#nexum h2 { color: #b79cff; }
+#nexum > .shot img { box-shadow: 0 0 110px rgba(183, 156, 255, 0.38); }
+
+#meridian { --ink: #15294c; --soft: #4d5d78; --rule: #15294c; background: #f3f6f2; border-bottom: 14px solid; border-image: repeating-linear-gradient(90deg, #15294c 0 28px, #f3f6f2 28px 56px) 14; }
+
+#jeb, #milo, #hackathon { --ink: #17130c; --soft: #5d5342; --rule: #17130c; background: var(--paper); }
+#milo, #hackathon, #zappy, #arcade, #more-projects, #coursework, #github, #skills { position: relative; }
+:is(#milo, #hackathon, #zappy, #arcade, #more-projects, #coursework, #github, #skills)::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--edge) auto;
+  border-top: 1.5px solid var(--rule);
+}
+
+#rtype {
+  --soft: #a9adc6;
+  background: #04050d url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='920' height='603'><rect x='360' y='231' width='3' height='3' fill='%23cfd6ff'/><rect x='606' y='366' width='3' height='3' fill='%236a6f9e'/><rect x='102' y='15' width='15' height='3' fill='%23cfd6ff'/><rect x='444' y='585' width='3' height='3' fill='%236a6f9e'/><rect x='798' y='411' width='6' height='3' fill='%234b5080'/><rect x='264' y='81' width='6' height='3' fill='%236a6f9e'/><rect x='39' y='492' width='6' height='3' fill='%234b5080'/><rect x='297' y='126' width='6' height='3' fill='%234b5080'/><rect x='570' y='66' width='6' height='3' fill='%23cfd6ff'/><rect x='594' y='387' width='3' height='3' fill='%236a6f9e'/><rect x='378' y='363' width='6' height='3' fill='%236a6f9e'/><rect x='840' y='228' width='3' height='3' fill='%234b5080'/><rect x='879' y='540' width='6' height='3' fill='%23cfd6ff'/><rect x='297' y='315' width='15' height='3' fill='%23cfd6ff'/><rect x='441' y='330' width='15' height='3' fill='%236a6f9e'/><rect x='357' y='234' width='6' height='3' fill='%236a6f9e'/><rect x='123' y='33' width='15' height='3' fill='%23cfd6ff'/><rect x='429' y='396' width='15' height='3' fill='%23cfd6ff'/><rect x='525' y='111' width='3' height='3' fill='%236a6f9e'/><rect x='633' y='153' width='15' height='3' fill='%234b5080'/><rect x='282' y='273' width='15' height='3' fill='%23cfd6ff'/><rect x='492' y='486' width='3' height='3' fill='%234b5080'/><rect x='153' y='45' width='3' height='3' fill='%234b5080'/><rect x='894' y='471' width='3' height='3' fill='%236a6f9e'/><rect x='507' y='135' width='6' height='3' fill='%234b5080'/><rect x='39' y='30' width='6' height='3' fill='%23cfd6ff'/><rect x='126' y='219' width='6' height='3' fill='%236a6f9e'/><rect x='495' y='219' width='6' height='3' fill='%236a6f9e'/><rect x='630' y='474' width='3' height='3' fill='%234b5080'/><rect x='294' y='339' width='6' height='3' fill='%236a6f9e'/><rect x='384' y='291' width='3' height='3' fill='%234b5080'/><rect x='879' y='6' width='6' height='3' fill='%236a6f9e'/><rect x='696' y='129' width='6' height='3' fill='%234b5080'/><rect x='444' y='438' width='3' height='3' fill='%234b5080'/><rect x='318' y='324' width='3' height='3' fill='%236a6f9e'/><rect x='90' y='45' width='3' height='3' fill='%23cfd6ff'/><rect x='258' y='456' width='3' height='3' fill='%23cfd6ff'/><rect x='60' y='417' width='15' height='3' fill='%23cfd6ff'/><rect x='381' y='246' width='3' height='3' fill='%236a6f9e'/><rect x='810' y='222' width='15' height='3' fill='%23cfd6ff'/><rect x='306' y='366' width='3' height='3' fill='%236a6f9e'/><rect x='672' y='315' width='15' height='3' fill='%236a6f9e'/><rect x='336' y='321' width='15' height='3' fill='%236a6f9e'/><rect x='657' y='165' width='15' height='3' fill='%236a6f9e'/><rect x='48' y='27' width='6' height='3' fill='%234b5080'/><rect x='372' y='402' width='3' height='3' fill='%236a6f9e'/><rect x='639' y='198' width='3' height='3' fill='%234b5080'/><rect x='78' y='240' width='3' height='3' fill='%23cfd6ff'/><rect x='618' y='501' width='3' height='3' fill='%234b5080'/><rect x='594' y='69' width='15' height='3' fill='%236a6f9e'/><rect x='879' y='126' width='6' height='3' fill='%234b5080'/><rect x='723' y='492' width='6' height='3' fill='%234b5080'/><rect x='810' y='165' width='6' height='3' fill='%234b5080'/><rect x='600' y='381' width='3' height='3' fill='%234b5080'/><rect x='291' y='33' width='15' height='3' fill='%23cfd6ff'/><rect x='195' y='588' width='6' height='3' fill='%23cfd6ff'/><rect x='90' y='126' width='15' height='3' fill='%23cfd6ff'/><rect x='723' y='573' width='15' height='3' fill='%234b5080'/><rect x='333' y='0' width='3' height='3' fill='%236a6f9e'/><rect x='18' y='468' width='6' height='3' fill='%236a6f9e'/><rect x='606' y='591' width='15' height='3' fill='%236a6f9e'/><rect x='843' y='39' width='3' height='3' fill='%236a6f9e'/><rect x='507' y='429' width='15' height='3' fill='%23cfd6ff'/><rect x='675' y='18' width='3' height='3' fill='%236a6f9e'/><rect x='171' y='375' width='6' height='3' fill='%23cfd6ff'/><rect x='213' y='30' width='6' height='3' fill='%236a6f9e'/><rect x='801' y='6' width='6' height='3' fill='%234b5080'/><rect x='114' y='63' width='15' height='3' fill='%234b5080'/><rect x='315' y='237' width='15' height='3' fill='%236a6f9e'/><rect x='747' y='306' width='3' height='3' fill='%236a6f9e'/></svg>");
+}
+#rtype .split { padding: 1.5rem; margin: 0 -1.5rem; background: #04050d; }
+
+/* ---------- Rows: small projects, repositories, certificates ---------- */
+.rows { margin-top: 2.6rem; }
+.row { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.05fr) auto; gap: 0.4rem clamp(2rem, 4vw, 4rem); align-items: baseline; padding: 1.4rem 0; border-top: 1px solid var(--rule); }
+.row h3 { overflow-wrap: anywhere; }
+.row .tools { margin-top: 0.3rem; }
+
+/* ---------- Profile ---------- */
+.profile-hero h1 { font-size: min(14.1vw, 40vh); white-space: nowrap; }
+.profile-hero { background: none; }
+.hero-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 4vw; align-items: center; margin-top: 2rem; }
+.about { display: grid; gap: 1rem; max-width: 42rem; }
+.about p:first-child { font-size: 1.4rem; }
+#earthGlobe { width: 100%; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
+#earthGlobe:active { cursor: grabbing; }
+.log-book h2.second { margin-top: 6rem; }
+.log-book .aside { padding-top: 1.8rem; border-top: 1.5px solid #17130c; color: #5d5342; }
+#community > .split { padding: 2.4rem 0; border-top: 1px solid var(--rule); }
+#community h2 { margin-bottom: 3.5rem; }
+#community .when { margin-top: 0.6rem; }
+.thirds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 4vw, 4rem); margin-top: 2.6rem; }
+.thirds ul { display: grid; gap: 0.5rem; margin-top: 0.9rem; padding: 0; list-style: none; }
+.project h2.second { margin-top: 6rem; }
+
+@media (max-width: 860px) {
+  .split, .row, .thirds, .shot-grid, .hero-split { grid-template-columns: minmax(0, 1fr); }
+  .ident { position: static; }
+  #earthGlobe { order: -1; }
+  .page-hero h1 { font-size: 21vw; }
+  .profile-hero h1 { font-size: 25vw; white-space: normal; line-height: 0.9; }
+  .lost h1 { font-size: 17vw; }
+  .flagship > .shot { margin-bottom: 2.6rem; }
+}
+
+@media print {
+  body, .project, .page-hero, .contact, .log-book { background: none !important; color: #000 !important; }
+  .project { --ink: #000; --soft: #333; }
+  .bar, canvas, .contact .links { display: none; }
+}

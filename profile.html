@@ -3,17 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#061421" />
-  <script>
-    document.documentElement.classList.add("js");
-    try {
-      if (localStorage.getItem("introSeen")) {
-        document.documentElement.classList.add("intro-seen");
-      }
-      var theme = localStorage.getItem("theme") || "dark";
-      document.documentElement.setAttribute("data-theme", theme);
-    } catch (e) {}
-  </script>
+  <meta name="theme-color" content="#0b0a08" />
   <meta name="description" content="Detailed profile of Arnaud Jouan: education, internships, certifications, and career goals." data-i18n="meta.description.profile" data-i18n-attr="content" />
   <title data-i18n="meta.title.profile">Arnaud Jouan | Detailed Profile</title>
 
@@ -42,643 +32,209 @@
   <link rel="preload" href="assets/fonts/xMQ9uFFYT72X5wkB_18qmnndmSdSnh2BAfO5mnuyOo1lfiQwV6-x.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css" />
-  <style>
-    .profile-hero {
-      padding: 3rem 0 1rem;
-    }
-
-    .profile-intro {
-      margin-top: 1rem;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 1.25rem;
-      align-items: center;
-    }
-
-    .hero-text p + p {
-      margin-top: 0.75rem;
-    }
-
-    .globe-banner {
-      position: relative;
-      margin: 0;
-      padding: 0.85rem 0.95rem;
-      border: 1px solid var(--surface-border);
-      border-radius: calc(var(--radius) - 4px);
-      background: linear-gradient(120deg, rgba(24, 160, 251, 0.14), rgba(45, 212, 191, 0.08));
-      overflow: hidden;
-      min-height: 220px;
-      width: clamp(220px, 32vw, 300px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .globe-canvas-wrap {
-      position: relative;
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      box-shadow: 0 10px 30px rgba(4, 16, 27, 0.45);
-    }
-
-    .globe-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      border-radius: 50%;
-      border: 1px solid rgba(158, 195, 222, 0.35);
-      background: radial-gradient(circle at 32% 26%, rgba(239, 247, 255, 0.3), rgba(24, 160, 251, 0.12) 42%, rgba(11, 34, 53, 0.7) 100%);
-    }
-
-    .country-tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.4rem;
-      width: min(100%, 300px);
-    }
-
-    .country-tag {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--muted);
-      font-weight: 600;
-      background: rgba(6, 20, 33, 0.7);
-      border: 1px solid rgba(158, 195, 222, 0.24);
-      border-radius: 999px;
-      padding: 0.2rem 0.5rem;
-      white-space: nowrap;
-    }
-
-    .section-block {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      backdrop-filter: blur(6px);
-      padding: 1rem;
-    }
-
-    .detail-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    .edu-head {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .edu-logo {
-      width: 58px;
-      height: 58px;
-      object-fit: contain;
-      border-radius: 10px;
-      border: 1px solid rgba(158, 195, 222, 0.26);
-      background: rgba(255, 255, 255, 0.92);
-      padding: 0.2rem;
-      flex-shrink: 0;
-    }
-
-    .timeline-detail {
-      position: relative;
-      display: grid;
-      gap: 0.8rem;
-      margin-top: 1rem;
-      padding-left: 30px;
-    }
-
-    .timeline-detail::before {
-      content: "";
-      position: absolute;
-      left: 6px;
-      top: 8px;
-      bottom: 8px;
-      width: 2px;
-      background: linear-gradient(var(--accent), var(--accent-2));
-      opacity: 0.55;
-      border-radius: 2px;
-    }
-
-    .timeline-detail-item {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      padding: 1rem;
-    }
-
-    .timeline-detail-item::before {
-      content: "";
-      position: absolute;
-      left: -29px;
-      top: 24px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--accent-2);
-      border: 3px solid var(--bg);
-      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.6);
-      transition: transform 220ms ease;
-    }
-
-    .timeline-detail-item:hover::before {
-      transform: scale(1.25);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .timeline-detail-item::before {
-        transition: none;
-      }
-
-      .timeline-detail-item:hover::before {
-        transform: none;
-      }
-    }
-
-    .timeline-detail-item p + p {
-      margin-top: 0.5rem;
-    }
-
-    .fold-section details {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      backdrop-filter: blur(6px);
-      overflow: hidden;
-    }
-
-    .fold-summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 0.95rem 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-    }
-
-    .fold-summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .fold-title {
-      font-family: "Sora", "Space Grotesk", sans-serif;
-      font-size: 1.25rem;
-      line-height: 1.2;
-      font-weight: 700;
-    }
-
-    .fold-hint {
-      margin-left: auto;
-      color: var(--muted);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-    }
-
-    .fold-section details[open] .fold-hint::before {
-      content: "Hide";
-    }
-
-    .fold-section details:not([open]) .fold-hint::before {
-      content: "Show";
-    }
-
-    .fold-content {
-      padding: 0 1rem 1rem;
-    }
-
-    .detail-list,
-    .impact-list {
-      margin: 0.7rem 0 0;
-      padding-left: 1.1rem;
-      color: var(--muted);
-      display: grid;
-      gap: 0.4rem;
-    }
-
-    .impact-list {
-      margin-top: 0.55rem;
-    }
-
-    .cert-head {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .cert-logo {
-      width: 54px;
-      height: 54px;
-      border-radius: 12px;
-      flex-shrink: 0;
-      object-fit: contain;
-      padding: 0.25rem;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(158, 195, 222, 0.26);
-    }
-
-    .issuer-badge {
-      width: 54px;
-      height: 54px;
-      border-radius: 12px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      font-family: "Sora", sans-serif;
-      font-weight: 700;
-      font-size: 0.86rem;
-      letter-spacing: 0.04em;
-      color: #eff7ff;
-      border: 1px solid rgba(158, 195, 222, 0.28);
-      background: linear-gradient(140deg, rgba(24, 160, 251, 0.3), rgba(45, 212, 191, 0.22));
-    }
-
-    .list-clean {
-      margin: 0;
-      padding-left: 1.1rem;
-      color: var(--muted);
-      display: grid;
-      gap: 0.45rem;
-    }
-
-    .skill-meters {
-      list-style: none;
-      padding-left: 0;
-      gap: 0.7rem;
-    }
-
-    .skill-meter-label {
-      display: block;
-      margin-bottom: 0.35rem;
-    }
-
-    .skill-bar {
-      display: block;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .skill-bar-fill {
-      display: block;
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    @media (max-width: 700px) {
-      .profile-intro {
-        grid-template-columns: 1fr;
-      }
-
-      .globe-banner {
-        min-height: 180px;
-        width: 100%;
-        max-width: 320px;
-        margin-inline: auto;
-        padding-inline: 0.75rem;
-      }
-
-      .country-tag {
-        font-size: 0.69rem;
-        letter-spacing: 0.06em;
-      }
-
-      .globe-canvas-wrap {
-        width: 180px;
-        height: 180px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .globe-canvas-wrap {
-        box-shadow: 0 8px 22px rgba(4, 16, 27, 0.35);
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="pages.css" />
 </head>
 <body>
-  <div class="page-loader" aria-hidden="true">
-    <div class="page-loader-badge">AJ</div>
-  </div>
-
-  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
-
-  <header class="site-header section">
-    <nav class="nav">
-      <a href="index.html" class="brand">AJ</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
-        <span class="nav-toggle-bar"></span>
-      </button>
-      <div class="nav-links" id="primary-nav">
-        <a href="index.html#projects" data-i18n="nav.projects">Projects</a>
-        <a href="index.html#experience" data-i18n="nav.experience">Experience</a>
-        <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
-      </div>
-      <div class="lang-toggle" role="group" aria-label="Language selector">
-        <button class="lang-btn" type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
-        <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button>
-      </div>
+<header class="page-hero profile-hero">
+  <div class="bar">
+    <nav aria-label="Main">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="projects.html" data-i18n="nav.projects">Projects</a>
+      <a href="profile.html" aria-current="page" data-i18n="nav.profile">Profile</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
+    <nav aria-label="Profiles">
+      <a href="https://github.com/Arjouan">GitHub</a>
+      <a href="https://www.linkedin.com/in/arnaudjouan">LinkedIn</a>
+      <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button></span>
+    </nav>
+  </div>
+  <h1>Arnaud Jouan</h1>
+  <div class="hero-split">
+    <div class="about" data-i18n-html="profile.heroText">
+      <p><strong>What I Am Building Toward</strong></p>
+      <p>I'm building a career as a software engineer who understands the product side. On Nexum, a five-person Epitech innovation project, I do both: I own the backlog and I write code.</p>
+      <p>Born in Singapore with French nationality, I have lived in Singapore, Vietnam, Australia and France, and I am now studying in Canada. I work fluently in English and French.</p>
+      <p>On the tech side, I have spent three internships inside development teams: migrating legacy Java components at CPAM des Bouches-du-Rhône, acting as the sole internal IT referent at BARJANE, and developing production Java features for an aeronautical maintenance application at REACTIS Group. I know what sprints, code reviews and technical debt look like from the developer's chair.</p>
+      <p>On the business side, as Regional Director and Business Manager for Junior Conseil Taker, I built the Marseille branch from scratch and grew it to 11 members, selling B2B projects and managing client projects end to end. During my term, Taker won the Best Engineering Study award, presented by ALTEN, at the CNJE's national summer congress. As Vice President of the EPITECH Marseille BDE, I led weekly meetings, tracked the budget and set up local company partnerships.</p>
+    </div>
+    <canvas id="earthGlobe" aria-hidden="true"></canvas>
+  </div>
+  <div class="hero-links">
+    <a class="btn btn-main" href="assets/CV/CV%20Arnaud%20Jouan%20-%20EN.pdf" data-href-en="assets/CV/CV%20Arnaud%20Jouan%20-%20EN.pdf" data-href-fr="assets/CV/CV%20Arnaud%20Jouan.pdf" download data-i18n="profile.ctaDownload">Download CV</a>
+    <a class="btn" href="projects.html" data-i18n="profile.ctaProjects">See my projects</a>
+  </div>
+</header>
 
-    <section class="profile-hero reveal">
-      <p class="eyebrow" data-i18n="profile.eyebrow">Detailed Profile</p>
-      <h1>Arnaud Jouan</h1>
-      <div class="profile-intro">
-        <div class="hero-text" data-i18n-html="profile.heroText">
-          <p><strong>What I Am Building Toward</strong></p>
-          <p>I want to work as a Product Owner: the person who turns business and client needs into priorities a development team can deliver. I already do this on Nexum, a five-person Epitech innovation project, and my background covers both halves of the job.</p>
-          <p>Born in Singapore with French nationality, I have lived in Singapore, Vietnam, Australia and France, and I am now studying in Canada. I work fluently in English and French.</p>
-          <p>On the tech side, I have spent three internships inside development teams: migrating legacy Java components at CPAM des Bouches-du-Rhône, acting as the sole internal IT referent at BARJANE, and developing production Java features for an aeronautical maintenance application at REACTIS Group. I know what sprints, code reviews and technical debt look like from the developer's chair.</p>
-          <p>On the business side, as Regional Director and Business Manager for Junior Conseil Taker, I built the Marseille branch from scratch and grew it to 11 members, selling B2B projects and managing client projects end to end. During my term, Taker won the Best Engineering Study award, presented by ALTEN, at the CNJE's national summer congress. As Vice President of the EPITECH Marseille BDE, I led weekly meetings, tracked the budget and set up local company partnerships.</p>
-        </div>
-        <div class="globe-banner" aria-hidden="true">
-          <div class="globe-canvas-wrap">
-            <canvas id="earthGlobe" class="globe-canvas" width="420" height="420"></canvas>
-          </div>
-          <div class="country-tags">
-            <span class="country-tag">Singapore</span>
-            <span class="country-tag">Vietnam</span>
-            <span class="country-tag">Australia</span>
-            <span class="country-tag">France</span>
-            <span class="country-tag">Canada</span>
-          </div>
-        </div>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="assets/CV/CV%20Arnaud%20Jouan.pdf" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
-          <span data-i18n="profile.ctaDownload">Download CV</span>
-        </a>
-        <a class="btn btn-primary" href="index.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
-          <span data-i18n="profile.ctaBack">Back to Portfolio</span>
-        </a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/arnaud-jouan-613a53263" target="_blank" rel="noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5V9h3v10zM6.5 7.7a1.8 1.8 0 110-3.6 1.8 1.8 0 010 3.6zM19 19h-3v-5.3c0-1.3-.5-2.1-1.6-2.1-.9 0-1.4.6-1.6 1.2-.1.2-.1.5-.1.8V19h-3V9h3v1.4c.4-.6 1.1-1.5 2.7-1.5 2 0 3.5 1.3 3.5 4.1V19z"/></svg>
-          <span data-i18n="profile.ctaLinkedin">LinkedIn</span>
-        </a>
-      </div>
-    </section>
-  </header>
+<main>
+<section class="log-book" id="internships" aria-labelledby="internTitle">
+  <h2 id="internTitle" data-i18n="experience.title.profile">Internships</h2>
+  <article class="entry">
+    <p class="when" data-i18n="experience.reactis.when">Mar - Aug 2026</p>
+    <div><h3>REACTIS Group</h3><p class="what" data-i18n="experience.reactis.what">Software developer</p></div>
+    <div><p data-i18n="experience.reactis.body">Worked on an aeronautical maintenance application, developing production Java features, and contributing to code quality and sprint delivery with the engineering team.</p><p class="tools" data-i18n="experience.reactis.tools">Java, SQL, Neo4j, Python</p></div>
+  </article>
+  <article class="entry">
+    <p class="when" data-i18n="experience.barjane.when">Sep 2025 - Feb 2026</p>
+    <div><h3>BARJANE</h3><p class="what" data-i18n="experience.barjane.what">Internal IT referent</p></div>
+    <div><p data-i18n="experience.barjane.body">Managed IT support operations, improved infrastructure reliability, automated recurring processes, and supported website modernization initiatives.</p><p class="tools" data-i18n="experience.barjane.tools">JavaScript, HTML, CSS, SQL, Excel, WordPress</p></div>
+  </article>
+  <article class="entry">
+    <p class="when" data-i18n="experience.cpam.when">Sep - Dec 2024</p>
+    <div><h3>CPAM (Assurance Maladie)</h3><p class="what" data-i18n="experience.cpam.what">Java developer</p></div>
+    <div><p data-i18n="experience.cpam.body">Contributed to legacy-to-modern Java migration, refactoring, documentation, and stabilization with targeted fixes and testing support.</p><p class="tools" data-i18n="experience.cpam.tools">Java, SQL, Python, Git, SonarQube, SoapUI</p></div>
+  </article>
 
-  <main>
+  <h2 class="second" data-i18n="education.title">Academic Path</h2>
+  <article class="entry">
+    <p class="when" data-i18n="education.epitech.expected">Expected in 2028</p>
+    <div><h3>EPITECH</h3><p class="what" data-i18n="education.epitech.location">Marseille, France</p></div>
+    <div><p data-i18n="education.epitech.program">Diplôme d'Établissement - Expert en Technologies de l'information (Bac +5)</p></div>
+  </article>
+  <article class="entry">
+    <p class="when" data-i18n="education.mcgill.expected">Expected in 2027</p>
+    <div><h3>McGill University</h3><p class="what" data-i18n="education.mcgill.location">Montreal, Canada</p></div>
+    <div><p data-i18n="education.mcgill.program">Certificate in Management (Bachelor Degree track)</p></div>
+  </article>
+  <article class="entry">
+    <p class="when" data-i18n="education.hec.status">Obtained in 2026</p>
+    <div><h3>HEC Paris</h3><p class="what" data-i18n="education.hec.location">Paris, France</p></div>
+    <div><p data-i18n="education.hec.program">AI Entrepreneurship Certificate</p><p class="tools"><a href="projects.html#milo" data-i18n="education.hec.project">Project: Milo, an AI e-health MVP</a></p></div>
+  </article>
+  <p class="aside" data-i18n="education.earlier">Earlier schooling in Singapore, Australia and France.</p>
+</section>
 
-    <section class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="education.kicker">Education</p>
-        <h2 data-i18n="education.title">Academic Path</h2>
-      </div>
-      <div class="detail-grid">
-        <article class="section-block">
-          <div class="edu-head">
-            <img class="edu-logo" width="58" height="58" src="assets/logos/epitech%20logo.png" alt="EPITECH logo" loading="lazy" />
-            <h3>EPITECH</h3>
-          </div>
-          <p class="meta" data-i18n="education.epitech.location">Marseille, France</p>
-          <p class="muted" data-i18n="education.epitech.program">Diplôme d'Établissement - Expert en Technologies de l'information (Bac +5)</p>
-          <p class="meta" data-i18n="education.epitech.expected">Expected in 2028</p>
-        </article>
-        <article class="section-block">
-          <div class="edu-head">
-            <img class="edu-logo" width="58" height="58" src="assets/logos/mcgill%20logo.png" alt="McGill University logo" loading="lazy" />
-            <h3>McGill University</h3>
-          </div>
-          <p class="meta" data-i18n="education.mcgill.location">Montreal, Canada</p>
-          <p class="muted" data-i18n="education.mcgill.program">Certificate in Management (Bachelor Degree track)</p>
-          <p class="meta" data-i18n="education.mcgill.expected">Expected in 2027</p>
-        </article>
-        <article class="section-block">
-          <div class="edu-head">
-            <img class="edu-logo" width="58" height="58" src="assets/logos/HEC%20logo.png" alt="HEC logo" loading="lazy" />
-            <h3>HEC</h3>
-          </div>
-          <p class="meta" data-i18n="education.hec.location">Paris, France</p>
-          <p class="muted" data-i18n="education.hec.program">AI Entrepreneurship Certificate</p>
-          <p class="meta" data-i18n="education.hec.status">Obtained in 2026</p>
-          <p class="meta"><a href="projects.html#milo" data-i18n="education.hec.project">Project: Milo, an AI e-health MVP</a></p>
-        </article>
-      </div>
+<section class="project" id="community" aria-labelledby="commTitle">
+  <h2 id="commTitle" data-i18n="community.title">Leadership and Volunteering</h2>
+  <article class="split">
+    <div class="ident">
+      <h3 data-i18n="community.taker.title">Regional Director - Junior Conseil Taker (Marseille)</h3>
+      <p class="when" data-i18n="community.taker.meta">Junior-Entreprise · Two terms · Business development, then regional leadership</p>
+    </div>
+    <div class="body">
+        <ul>
+          <li data-i18n="community.taker.detail1">Founded Taker's Marseille branch from scratch and grew it to a team of 11 members.</li>
+          <li data-i18n="community.taker.detail2">Started as Chargé d'Affaires (business developer) before becoming Regional Director, and also worked on the information-system side.</li>
+          <li data-i18n="community.taker.detail3">Hosted and co-organised the JEM × Mantu prospecting contest on the Epitech Marseille campus (22 May 2026): mixed teams from the region's Junior-Entreprises and Mantu consultants, ending with a prize ceremony.</li>
+          <li data-i18n="community.taker.detail4">Represented Taker in the regional Junior-Entreprise network, including at its board meeting on 6 April 2026.</li>
+          <li data-i18n="community.taker.detail5">Trained the communication lead who took over after me.</li>
+          <li data-i18n="community.taker.impact1">Taker won the Best Engineering Study award (Prix de la meilleure étude d'ingénierie), presented by ALTEN, at the CNJE's Congrès National d'Été 2026 (5-7 June, 1,200 students from more than 100 schools).</li>
+          <li data-i18n="community.taker.impact2">Took part in the national congresses (CNE and CNH) with the Taker team.</li>
+          <li data-i18n="community.taker.impact3">Left behind a team of 11 and a branch now established in Marseille's business and Junior-Entreprise landscape.</li>
+        </ul>
+    </div>
+  </article>
+  <article class="split">
+    <div class="ident">
+      <h3 data-i18n="community.bde.title">Vice President of the BDE - EPITECH Marseille</h3>
+      <p class="when" data-i18n="community.bde.meta">EPITECH - European Institute of Technology · May 2025 - Mar 2026 (11 months) · Education</p>
+    </div>
+    <div class="body">
+        <ul>
+          <li data-i18n="community.bde.detail1">Organized student events (parties, integrations, LAN events) to strengthen campus cohesion.</li>
+          <li data-i18n="community.bde.detail2">Managed the BDE office, led weekly meetings, and coordinated with administration.</li>
+          <li data-i18n="community.bde.detail3">Planned annual priorities, budget tracking, and local partnerships.</li>
+          <li data-i18n="community.bde.detail4">Managed social media communication and visual content for student life updates.</li>
+          <li data-i18n="community.bde.impact2">Established local company partnerships to support activities.</li>
+        </ul>
+    </div>
+  </article>
+  <article class="split">
+    <div class="ident">
+      <h3 data-i18n="community.cobra.title">Coding Clubs & Camps Lead (Cobra Keeper) - EPITECH Marseille</h3>
+      <p class="when" data-i18n="community.cobra.meta">EPITECH - European Institute of Technology · Jan 2025 - 2026 · Education</p>
+    </div>
+    <div class="body">
+        <ul>
+          <li data-i18n="community.cobra.detail1">Organised 34 workshops that introduced more than 901 participants to programming (Python, JavaScript, Lua, Unity, Arduino, C and more).</li>
+          <li data-i18n="community.cobra.detail2">Led and coordinated the team of workshop animators, and helped set up the team's Discord server as a mutual-help community.</li>
+          <li data-i18n="community.cobra.detail3">Co-designed new workshop topics with the school's pedagogical team and ran the school's open days.</li>
+          <li data-i18n="community.cobra.detail4">Handed the role over to a trained successor at the end of the year.</li>
+        </ul>
+    </div>
+  </article>
+  <article class="split">
+    <div class="ident">
+      <h3 data-i18n="community.planete.title">Volunteer - Planète Perles (Les Perles de la Côte Bleue)</h3>
+      <p class="when" data-i18n="community.planete.meta">Since Sep 2018 · Environment</p>
+    </div>
+    <div class="body">
+        <p data-i18n="community.planete.body">Beach and natural-area cleanups along the Côte Bleue, plus environmental awareness sessions for groups of children.</p>
+    </div>
+  </article>
+  <article class="split">
+    <div class="ident">
+      <h3 data-i18n="community.bootcamp.title">Volunteer - Bootcamp Côte Bleue</h3>
+      <p class="when" data-i18n="community.bootcamp.meta">Since Sep 2018 · Sport and community</p>
+    </div>
+    <div class="body">
+        <p data-i18n="community.bootcamp.body">Built the bootcamp's website, edited its YouTube videos and ran its social media to grow the community.</p>
+    </div>
+  </article>
+</section>
 
-      <p class="meta" style="margin-top: 1rem;" data-i18n="education.earlier">Earlier schooling in Singapore, Australia and France.</p>
-    </section>
+<section class="project" id="skills" aria-labelledby="skillsTitle">
+  <h2 id="skillsTitle" data-i18n="skills.title">Skills Snapshot</h2>
+  <div class="thirds">
+    <div>
+      <h3 data-i18n="skills.technical">Technical</h3>
+      <ul>
+        <li data-i18n="skills.technical.item1">C, C++, Java, Python, SQL</li>
+        <li data-i18n="skills.technical.item2">Web: JavaScript, Vue.js, FastAPI, Django</li>
+        <li data-i18n="skills.technical.item3">Docker, Git, GitHub Actions, SonarQube</li>
+      </ul>
+    </div>
+    <div>
+      <h3 data-i18n="skills.professional">Professional</h3>
+      <ul>
+        <li data-i18n="skills.professional.item1">Product ownership: roadmap, backlog, MoSCoW, acceptance criteria</li>
+        <li data-i18n="skills.professional.item2">Team leadership and client relations</li>
+        <li data-i18n="skills.professional.item3">Agile delivery with GitHub Projects, reviews and milestones</li>
+      </ul>
+    </div>
+    <div>
+      <h3 data-i18n="skills.languages">Languages</h3>
+      <ul>
+        <li data-i18n="skills.languages.item1">English (bilingual)</li>
+        <li data-i18n="skills.languages.item2">French (bilingual)</li>
+        <li data-i18n="skills.languages.item3">Spanish (limited working proficiency)</li>
+        <li data-i18n="skills.languages.item4">Chinese (elementary proficiency)</li>
+      </ul>
+    </div>
+  </div>
+  <h2 class="second" data-i18n="cert.title">Certifications and Test Scores</h2>
+  <div class="rows">
+    <article class="row">
+      <h3>The Mantu Manager Program (Business Acquisition)</h3>
+      <p data-i18n="cert.mantu.meta">Mantu · Issued Nov 2025</p>
+    </article>
+    <article class="row">
+      <h3>TOEFL iBT</h3>
+      <p data-i18n="cert.toefl.meta">TOEFL iBT · Score 105 · Issued Jun 2025</p>
+    </article>
+    <article class="row">
+      <h3>IELTS</h3>
+      <p data-i18n="cert.ielts.meta">IELTS Official · Overall band 7.5 · Issued Jan 2023 · Expired Jan 2025</p>
+    </article>
+    <article class="row">
+      <h3>Oxford Royale Academy</h3>
+      <p data-i18n="cert.oxford.meta">Oxford, United Kingdom · Issued Jul 2022</p>
+    </article>
+  </div>
+</section>
 
-    <section id="experience" class="section reveal fold-section">
-      <details open>
-        <summary class="fold-summary">
-          <span class="section-kicker" data-i18n="experience.kicker.profile">Experience</span>
-          <span class="fold-title" data-i18n="experience.title.profile">Internship Details</span>
-          <span class="fold-hint"></span>
-        </summary>
-        <div class="fold-content">
-          <div class="timeline-detail">
-        <article class="timeline-detail-item">
-          <div class="timeline-head">
-            <img class="company-logo" width="78" height="78" src="assets/logos/logo_Reactis.svg" alt="REACTIS Group logo" loading="lazy" />
-            <h3>REACTIS Group - Software Developer Intern</h3>
-          </div>
-          <p class="meta">Mar 2026 - Aug 2026 · 6 mos</p>
-          <p class="muted" data-i18n="experience.reactis.body">Worked on an aeronautical maintenance application, developing production Java features, and contributing to code quality and sprint delivery with the engineering team.</p>
-          <p class="meta tech-chips" data-i18n="experience.reactis.tools">Stack: Java, SQL, Neo4j, Python</p>
-        </article>
-        <article class="timeline-detail-item">
-          <div class="timeline-head">
-            <img class="company-logo" width="78" height="78" src="assets/logos/Logo-BARJANE.svg" alt="BARJANE logo" loading="lazy" />
-            <h3>BARJANE - Internal IT Referent Intern</h3>
-          </div>
-          <p class="meta">Sep 2025 - Feb 2026</p>
-          <p class="muted" data-i18n="experience.barjane.body">Managed IT support operations, improved infrastructure reliability, automated recurring processes, and supported website modernization initiatives.</p>
-          <p class="meta tech-chips" data-i18n="experience.barjane.tools">Stack: JavaScript, HTML, CSS, SQL, Excel, WordPress</p>
-        </article>
-        <article class="timeline-detail-item">
-          <div class="timeline-head">
-            <img class="company-logo" width="78" height="78" src="assets/logos/logo_CPAM.svg" alt="CPAM logo" loading="lazy" />
-            <h3>CPAM (Assurance Maladie) - Java Developer Intern</h3>
-          </div>
-          <p class="meta">Sep 2024 - Dec 2024</p>
-          <p class="muted" data-i18n="experience.cpam.body">Contributed to legacy-to-modern Java migration, refactoring, documentation, and stabilization with targeted fixes and testing support.</p>
-          <p class="meta tech-chips" data-i18n="experience.cpam.tools">Stack: Java, SQL, Python, Git, SonarQube, SoapUI</p>
-        </article>
-          </div>
-        </div>
-      </details>
-    </section>
-
-    <section class="section reveal fold-section">
-      <details>
-        <summary class="fold-summary">
-          <span class="section-kicker" data-i18n="cert.kicker">Certificates</span>
-          <span class="fold-title" data-i18n="cert.title">Certifications and Test Scores</span>
-          <span class="fold-hint"></span>
-        </summary>
-        <div class="fold-content">
-          <div class="timeline-detail">
-            <article class="timeline-detail-item">
-              <div class="cert-head">
-                <img class="cert-logo" width="54" height="54" src="assets/logos/mantu%20logo.png" alt="Mantu logo" loading="lazy" />
-                <h3>The Mantu Manager Program (Business Acquisition)</h3>
-              </div>
-              <p class="meta" data-i18n="cert.mantu.meta">Mantu · Issued Nov 2025</p>
-            </article>
-            <article class="timeline-detail-item">
-              <div class="cert-head">
-                <img class="cert-logo" width="54" height="54" src="assets/logos/oxford%20royal.jpg" alt="Oxford Royale logo" loading="lazy" />
-                <h3>Oxford Royale Academy</h3>
-              </div>
-              <p class="meta" data-i18n="cert.oxford.meta">Oxford, United Kingdom · Issued Jul 2022</p>
-            </article>
-            <article class="timeline-detail-item">
-              <div class="cert-head">
-                <img class="cert-logo" width="54" height="54" src="assets/logos/IELTS%20logo.jpg" alt="IELTS logo" loading="lazy" />
-                <h3>IELTS</h3>
-              </div>
-              <p class="meta" data-i18n="cert.ielts.meta">IELTS Official · Overall band 7.5 · Issued Jan 2023 · Expired Jan 2025</p>
-            </article>
-            <article class="timeline-detail-item">
-              <div class="cert-head">
-                <img class="cert-logo" width="54" height="54" src="assets/logos/toefl%20logo.jpg" alt="TOEFL logo" loading="lazy" />
-                <h3>TOEFL iBT</h3>
-              </div>
-              <p class="meta" data-i18n="cert.toefl.meta">TOEFL iBT · Score 105 · Issued Jun 2025</p>
-            </article>
-          </div>
-        </div>
-      </details>
-    </section>
-
-    <section class="section reveal fold-section">
-      <details open>
-        <summary class="fold-summary">
-          <span class="section-kicker" data-i18n="community.kicker">Community</span>
-          <span class="fold-title" data-i18n="community.title">Leadership and Volunteering</span>
-          <span class="fold-hint"></span>
-        </summary>
-        <div class="fold-content">
-          <div class="timeline-detail">
-            <article class="timeline-detail-item">
-              <h3 data-i18n="community.taker.title">Regional Director - Junior Conseil Taker (Marseille)</h3>
-              <p class="meta" data-i18n="community.taker.meta">Junior-Entreprise · Two terms · Business development, then regional leadership</p>
-              <ul class="detail-list">
-                <li data-i18n="community.taker.detail1">Founded Taker's Marseille branch from scratch and grew it to a team of 11 members.</li>
-                <li data-i18n="community.taker.detail2">Started as Chargé d'Affaires (business developer) before becoming Regional Director, and also worked on the information-system side.</li>
-                <li data-i18n="community.taker.detail3">Hosted and co-organised the JEM × Mantu prospecting contest on the Epitech Marseille campus (22 May 2026): mixed teams from the region's Junior-Entreprises and Mantu consultants, ending with a prize ceremony.</li>
-                <li data-i18n="community.taker.detail4">Represented Taker in the regional Junior-Entreprise network, including at its board meeting on 6 April 2026.</li>
-                <li data-i18n="community.taker.detail5">Trained the communication lead who took over after me.</li>
-              </ul>
-              <ul class="impact-list">
-                <li data-i18n="community.taker.impact1">Taker won the Best Engineering Study award (Prix de la meilleure étude d'ingénierie), presented by ALTEN, at the CNJE's Congrès National d'Été 2026 (5-7 June, 1,200 students from more than 100 schools).</li>
-                <li data-i18n="community.taker.impact2">Took part in the national congresses (CNE and CNH) with the Taker team.</li>
-                <li data-i18n="community.taker.impact3">Left behind a team of 11 and a branch now established in Marseille's business and Junior-Entreprise landscape.</li>
-              </ul>
-            </article>
-
-            <article class="timeline-detail-item">
-              <h3 data-i18n="community.bde.title">Vice President of the BDE - EPITECH Marseille</h3>
-              <p class="meta" data-i18n="community.bde.meta">EPITECH - European Institute of Technology · May 2025 - Mar 2026 (11 months) · Education</p>
-              <ul class="detail-list">
-                <li data-i18n="community.bde.detail1">Organized student events (parties, integrations, LAN events) to strengthen campus cohesion.</li>
-                <li data-i18n="community.bde.detail2">Managed the BDE office, led weekly meetings, and coordinated with administration.</li>
-                <li data-i18n="community.bde.detail3">Planned annual priorities, budget tracking, and local partnerships.</li>
-                <li data-i18n="community.bde.detail4">Managed social media communication and visual content for student life updates.</li>
-              </ul>
-              <ul class="impact-list">
-                <li data-i18n="community.bde.impact2">Established local company partnerships to support activities.</li>
-              </ul>
-            </article>
-
-            <article class="timeline-detail-item">
-              <h3 data-i18n="community.cobra.title">Coding Clubs & Camps Lead (Cobra Keeper) - EPITECH Marseille</h3>
-              <p class="meta" data-i18n="community.cobra.meta">EPITECH - European Institute of Technology · Jan 2025 - 2026 · Education</p>
-              <ul class="detail-list">
-                <li data-i18n="community.cobra.detail1">Organised 34 workshops that introduced more than 901 participants to programming (Python, JavaScript, Lua, Unity, Arduino, C and more).</li>
-                <li data-i18n="community.cobra.detail2">Led and coordinated the team of workshop animators, and helped set up the team's Discord server as a mutual-help community.</li>
-                <li data-i18n="community.cobra.detail3">Co-designed new workshop topics with the school's pedagogical team and ran the school's open days.</li>
-                <li data-i18n="community.cobra.detail4">Handed the role over to a trained successor at the end of the year.</li>
-              </ul>
-            </article>
-
-            <article class="timeline-detail-item">
-              <h3 data-i18n="community.planete.title">Volunteer - Planète Perles (Les Perles de la Côte Bleue)</h3>
-              <p class="meta" data-i18n="community.planete.meta">Since Sep 2018 · Environment</p>
-              <p class="muted" data-i18n="community.planete.body">Beach and natural-area cleanups along the Côte Bleue, plus environmental awareness sessions for groups of children.</p>
-            </article>
-
-            <article class="timeline-detail-item">
-              <h3 data-i18n="community.bootcamp.title">Volunteer - Bootcamp Côte Bleue</h3>
-              <p class="meta" data-i18n="community.bootcamp.meta">Since Sep 2018 · Sport and community</p>
-              <p class="muted" data-i18n="community.bootcamp.body">Built the bootcamp's website, edited its YouTube videos and ran its social media to grow the community.</p>
-            </article>
-          </div>
-        </div>
-      </details>
-    </section>
-
-
-    <section class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="skills.kicker">Core Strengths</p>
-        <h2 data-i18n="skills.title">Skills Snapshot</h2>
-      </div>
-      <div class="detail-grid">
-        <article class="section-block">
-          <h3 data-i18n="skills.technical">Technical</h3>
-          <ul class="list-clean">
-            <li data-i18n="skills.technical.item1">C, C++, Java, Python, SQL</li>
-            <li data-i18n="skills.technical.item2">Web: JavaScript, Vue.js, FastAPI, Django</li>
-            <li data-i18n="skills.technical.item3">Docker, Git, GitHub Actions, SonarQube</li>
-          </ul>
-        </article>
-        <article class="section-block">
-          <h3 data-i18n="skills.professional">Professional</h3>
-          <ul class="list-clean">
-            <li data-i18n="skills.professional.item1">Product ownership: roadmap, backlog, MoSCoW, acceptance criteria</li>
-            <li data-i18n="skills.professional.item2">Team leadership and client relations</li>
-            <li data-i18n="skills.professional.item3">Agile delivery with GitHub Projects, reviews and milestones</li>
-          </ul>
-        </article>
-        <article class="section-block">
-          <h3 data-i18n="skills.languages">Languages</h3>
-          <ul class="list-clean skill-meters">
-            <li class="skill-meter">
-              <span class="skill-meter-label" data-i18n="skills.languages.item1">English (bilingual)</span>
-              <span class="skill-bar"><span class="skill-bar-fill" style="width: 100%"></span></span>
-            </li>
-            <li class="skill-meter">
-              <span class="skill-meter-label" data-i18n="skills.languages.item2">French (bilingual)</span>
-              <span class="skill-bar"><span class="skill-bar-fill" style="width: 100%"></span></span>
-            </li>
-            <li class="skill-meter">
-              <span class="skill-meter-label" data-i18n="skills.languages.item3">Spanish (limited working proficiency)</span>
-              <span class="skill-bar"><span class="skill-bar-fill" style="width: 55%"></span></span>
-            </li>
-            <li class="skill-meter">
-              <span class="skill-meter-label" data-i18n="skills.languages.item4">Chinese (elementary proficiency)</span>
-              <span class="skill-bar"><span class="skill-bar-fill" style="width: 30%"></span></span>
-            </li>
-          </ul>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="section footer">
-    <p data-i18n-html="footer.profile">© <span id="year"></span> Arnaud Jouan. Detailed profile page.</p>
-  </footer>
+<section class="contact" id="contact" aria-labelledby="contactTitle">
+  <h2 id="contactTitle" data-i18n="contact.title">Next stop: your team?</h2>
+  <p class="ask" data-i18n="contact.body">I'm looking for software engineering internships and junior roles, ideally in teams where developers work closely with product.</p>
+  <div class="links">
+    <a class="btn btn-main" href="mailto:arnaud.jouan@epitech.eu" data-i18n="contact.email">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/arnaudjouan">LinkedIn</a>
+    <a class="btn" href="https://github.com/Arjouan">GitHub</a>
+    <a class="btn" href="assets/arnaud-jouan.vcf" download data-i18n="contact.vcard">Save contact</a>
+  </div>
+  <p class="foot"><a href="index.html" data-i18n="nav.back">Back to the homepage</a><a href="projects.html" data-i18n="nav.allProjects">All projects</a></p>
+</section>
+</main>
 
   <script defer src="assets/world-geo.js"></script>
   <script defer src="script.js"></script>

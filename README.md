@@ -7,13 +7,9 @@ A personal portfolio built with plain HTML, CSS, and JavaScript — no framework
 ## Features
 
 - **Bilingual (EN / FR)** with a language toggle; preference is remembered and the browser language is auto-detected on first visit.
-- **Light / dark theme** toggle that follows the OS preference by default and is remembered across visits.
-- **Branded loading screen** shown once on a visitor's first arrival.
-- **Responsive design** with a mobile hamburger menu, and a fully accessible, keyboard-friendly layout (focus states, `aria` attributes, reduced-motion support).
-- **Interactive canvas globe** on the profile page, highlighting the countries I've lived in.
-- **Animated reveal effects**, scroll-spy navigation, a scroll progress bar, and a vertical experience timeline.
-- **Tech-stack chips** generated from the content.
-- **Working contact form** (via Web3Forms) alongside direct email / GitHub / LinkedIn links.
+- **Night globe** on the homepage that flies from Singapore to Montréal, then keeps turning; drag to spin it.
+- **Scroll-driven project scenes:** a Nexum profile switcher, a Meridian voyage on a nautical chart, and a small R-Type arcade scene.
+- **Responsive and accessible:** simpler stacked scenes on phones, keyboard focus states, and reduced-motion support.
 - **Live GitHub section** on the projects page that fetches recent public repositories.
 - **Installable PWA** with offline support via a service worker.
 - **SEO ready:** Open Graph / Twitter preview card, canonical URLs, `sitemap.xml`, `robots.txt`, and JSON-LD structured data.
@@ -24,11 +20,12 @@ For a detailed breakdown of how everything fits together, see [ARCHITECTURE.md](
 
 ## Project structure
 
-- `index.html` — main landing page (hero, profile, projects, experience, contact + form)
-- `profile.html` — detailed profile (education, internships, certifications, community, projects, skills)
-- `projects.html` — per-year EPITECH project details + live GitHub repositories
-- `styles.css` — shared styling
-- `script.js` — translations, theme, i18n, globe, scroll-spy, loader, contact form, GitHub fetch, service-worker registration
+- `index.html` — homepage: globe, Nexum, Meridian and R-Type scenes, internships, contact
+- `projects.html` — every project in detail + live GitHub repositories
+- `profile.html` — detailed profile (internships, education, leadership, skills, certifications)
+- `styles.css` — shared colours, type, top bar, buttons and contact section
+- `home.css`, `home.js` — homepage only (scroll scenes and its EN/FR text)
+- `pages.css`, `script.js` — projects, profile and 404 (EN/FR text, globe, GitHub fetch)
 - `sw.js` — service worker (offline cache)
 - `manifest.webmanifest` — PWA manifest
 - `sitemap.xml`, `robots.txt` — SEO
@@ -42,14 +39,14 @@ For a detailed breakdown of how everything fits together, see [ARCHITECTURE.md](
 
 ## Running locally
 
-Open `index.html` directly in a browser, or serve the folder for full functionality:
+Serve the folder:
 
 ```bash
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-Note: the **service worker (PWA)** and the **contact form** only work over HTTPS (or `localhost`), so they are inactive when opening the file directly via `file://`.
+Note: open the site through a server, not directly from disk: the homepage script is a module, which browsers block over `file://`.
 
 ## Deployment
 
@@ -57,4 +54,4 @@ Hosted on **GitHub Pages** from the `Portfolio` repository. Pushing to the defau
 
 ## Author
 
-**Arnaud Jouan** — [GitHub](https://github.com/Arjouan) · [LinkedIn](https://www.linkedin.com/in/arnaud-jouan-613a53263)
+**Arnaud Jouan** — [GitHub](https://github.com/Arjouan) · [LinkedIn](https://www.linkedin.com/in/arnaudjouan)

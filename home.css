@@ -1,0 +1,158 @@
+/* index.html only: globe, Nexum, Meridian and R-Type scenes. Loaded after styles.css. */
+
+/* ---------- First screen ---------- */
+.hero { position: relative; min-height: 100svh; overflow: hidden; }
+#route { cursor: grab; touch-action: pan-y; }
+#route:active { cursor: grabbing; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-ui {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 1.4rem var(--edge) 2rem;
+  pointer-events: none;
+}
+.hero-ui a, .hero-ui button { pointer-events: auto; }
+h1 {
+  margin: clamp(1.4rem, 5vh, 3.4rem) 0 0 -0.05em;
+  font-size: min(14.1vw, 34vh);
+  line-height: 0.95;
+  white-space: nowrap;
+}
+.hero-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; margin-top: 1.4rem; }
+.role { max-width: 25rem; font-size: 1.12rem; color: var(--dim); }
+.role strong { display: block; color: var(--paper); font-size: 1.3rem; line-height: 1.3; margin-bottom: 0.4rem; }
+.actions { display: flex; flex-direction: column; align-items: stretch; gap: 0.7rem; }
+
+/* ---------- Nexum world ---------- */
+.iris { display: none; }
+.nexum { position: relative; background: #000; overflow: hidden; }
+.galaxy { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.nexum-ui { position: relative; padding: 5rem var(--edge) 3.5rem; }
+.nexum h2 { font-size: 23vw; line-height: 0.9; margin-left: -0.05em; }
+.pitch { max-width: 27rem; margin-top: 1.2rem; font-size: 1.12rem; }
+.pitch a { font-weight: 700; text-underline-offset: 0.25em; }
+.profiles { display: grid; margin-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+.profiles button {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.62rem 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  background: none;
+  color: rgba(255, 255, 255, 0.68);
+  font: 700 clamp(1.4rem, 2.3vw, 2.1rem)/1.15 "Sora", sans-serif;
+  letter-spacing: -0.03em;
+  text-align: left;
+  cursor: pointer;
+  transition: color 200ms, padding-left 260ms, gap 260ms;
+}
+.profiles button::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  background: var(--own);
+  transition: transform 260ms;
+}
+.profiles button:hover { color: #fff; }
+.profiles button[aria-pressed="true"] { color: var(--own); padding-left: 0.8rem; gap: 1.4rem; }
+.profiles button[aria-pressed="true"]::before { transform: scale(1.7) rotate(45deg); }
+.window { position: relative; margin-top: 2.4rem; }
+.screen {
+  position: relative;
+  aspect-ratio: 1400 / 875;
+  border: 1px solid color-mix(in srgb, var(--glow) 60%, transparent);
+  box-shadow: 0 0 110px color-mix(in srgb, var(--glow) 38%, transparent);
+  transition: border-color 500ms, box-shadow 500ms;
+  background: #000;
+}
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 420ms; }
+.screen img.on { opacity: 1; }
+.readout { display: grid; grid-template-columns: 0.8fr 0.8fr 1.3fr 1.3fr; gap: 1rem; margin-top: 1.3rem; }
+.readout dt { color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; }
+.readout dd {
+  margin: 0;
+  color: var(--glow);
+  font: 700 clamp(1.15rem, 1.9vw, 1.8rem)/1.2 "Sora", sans-serif;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  transition: color 500ms;
+}
+.note { margin-top: 0.9rem; color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; }
+
+/* ---------- Wide screens: one pinned scene driven by scroll ---------- */
+.cinema .stage { height: 560vh; }
+.cinema .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.cinema .hero, .cinema .nexum, .cinema .iris { position: absolute; inset: 0; }
+.cinema .iris { display: block; background: var(--amber); }
+.cinema .iris, .cinema .nexum { clip-path: circle(0); }
+.cinema .nexum-ui {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: center;
+  padding: 2rem var(--edge);
+}
+.cinema .nexum h2 {
+  position: absolute;
+  left: var(--edge);
+  bottom: 3vh;
+  font-size: min(26vw, 62vh);
+  transform-origin: 0 100%;
+  white-space: nowrap;
+  will-change: transform;
+}
+.cinema .side { padding-top: min(10vw, 22vh); }
+.cinema .pitch { margin-top: 0; }
+.cinema .window { margin: 0; }
+.cinema .screen { max-height: 62vh; max-width: calc(62vh * 1.6); }
+
+/* ---------- Meridian: a nautical chart ---------- */
+.meridian { position: relative; background: #f3f6f2; color: #15294c; }
+.meridian .view { position: relative; overflow: hidden; }
+.meridian canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.meridian .ui { position: relative; padding: 78vw var(--edge) 3.5rem; }
+.meridian h2 { font-size: 21vw; line-height: 0.9; margin-left: -0.05em; }
+.note-card { max-width: 29rem; margin-top: 1.2rem; padding: 1.3rem 1.4rem; background: #fffdf6; border: 1.5px solid #15294c; }
+.note-card a { font-weight: 700; text-underline-offset: 0.25em; }
+.note-card p + p { margin-top: 0.7rem; }
+.log { display: grid; grid-template-columns: auto 1fr; gap: 0.1rem 1rem; margin-top: 1rem; padding-top: 0.9rem; border-top: 1.5px solid #15294c; }
+.log dt { color: #4d5d78; }
+.log dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.log .live { color: #a3195b; }
+.app-shot { margin-top: 1.6rem; }
+.app-shot img { display: block; width: 100%; height: auto; border: 1.5px solid #15294c; }
+.app-shot figcaption { padding: 0.55rem 0.8rem; background: #15294c; color: #fff; font-size: 0.95rem; }
+.cinema .meridian { height: 420vh; }
+.cinema .meridian .view { position: sticky; top: 0; height: 100vh; }
+.cinema .meridian .ui { height: 100%; padding: 7vh var(--edge) 5vh; display: flex; flex-direction: column; justify-content: space-between; }
+.cinema .meridian h2 { font-size: min(17vw, 34vh); }
+.cinema .app-shot { position: absolute; right: var(--edge); bottom: 6vh; width: min(41vw, 88vh); }
+
+/* ---------- R-Type: arcade ---------- */
+.rtype { position: relative; min-height: 100svh; background: #04050d; overflow: hidden; }
+.rtype canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.rtype .ui { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 12vh; padding: 2.6rem var(--edge) 2.6rem; pointer-events: none; }
+.rtype a { pointer-events: auto; font-weight: 700; text-underline-offset: 0.25em; }
+.rtype h2 { font-size: min(23vw, 40vh); line-height: 0.9; margin-left: -0.04em; white-space: nowrap; }
+.rtype .story { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.2rem 3rem; }
+.rtype .story > p { max-width: 34rem; padding: 0.2rem 0; background: #04050d; box-shadow: 0 0 24px 20px #04050d; }
+.rtype .story .note { max-width: 19rem; margin: 0; }
+@media (hover: none), (prefers-reduced-motion: reduce) {
+ .rtype .fly { display: none; }
+}
+@media (max-width: 860px) {
+  .rtype .ui { gap: 40vh; }
+}
+@media (max-width: 860px) {
+  h1 { font-size: 25vw; white-space: normal; line-height: 0.9; }
+  .hero-row { flex-direction: column; gap: 1.3rem; }
+  .actions { flex-direction: row; flex-wrap: wrap; }
+  .nexum-ui { padding-top: 84vw; }
+  .nexum h2 { font-size: 25vw; }
+  .readout { grid-template-columns: 1fr 1fr; }
+}

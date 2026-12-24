@@ -1,154 +1,60 @@
-/**
- * script.js — all client-side behaviour for the portfolio.
- * Shared by index.html, profile.html, and projects.html (loaded with `defer`).
- *
- * Sections, in order:
- *   1. Loading overlay        — first-visit branded splash
- *   2. Translations (EN / FR) — the `translations` dictionary + tr() helper
- *   3. i18n engine            — applyTranslations(), tech chips, year, language toggle
- *   4. Navigation             — mobile menu toggle, reveal-on-scroll, scroll-spy
- *   5. Earth globe            — canvas renderer (profile.html only)
- *   6. Enhancements           — scroll progress bar, theme toggle, live GitHub feed,
- *                               contact form, copy-email, service-worker (PWA)
- */
-
-// Branded loading overlay: shown only on a visitor's first arrival, then
-// remembered so it never appears again (including on internal navigation).
-(function hidePageLoader() {
-  const loader = document.querySelector(".page-loader");
-  if (!loader) {
-    return;
-  }
-  // Returning visitor: the overlay was never displayed (CSS .intro-seen gate).
-  if (document.documentElement.classList.contains("intro-seen")) {
-    return;
-  }
-  // First visit: remember it for next time.
-  try {
-    localStorage.setItem("introSeen", "1");
-  } catch (e) {}
-
-  // Start the intro at the top of the page (unless a deep link with #anchor
-  // was used). Prevents the browser from restoring a mid-page scroll behind
-  // the splash on reload.
-  if (!window.location.hash) {
-    if ("scrollRestoration" in history) {
-      history.scrollRestoration = "manual";
-    }
-    window.scrollTo(0, 0);
-  }
-
-  const MIN_SHOW = 600; // keep the splash on screen for at least 0.6s
-  let done = false;
-  const hide = () => {
-    if (done) {
-      return;
-    }
-    done = true;
-    loader.classList.add("is-hidden");
-  };
-  const hideAfterMinimum = () => {
-    const remaining = Math.max(0, MIN_SHOW - performance.now());
-    window.setTimeout(hide, remaining);
-  };
-
-  if (document.readyState === "complete") {
-    hideAfterMinimum();
-  } else {
-    window.addEventListener("load", hideAfterMinimum);
-    window.setTimeout(hide, 4000); // absolute safety cap
-  }
-})();
+/* projects.html, profile.html and 404.html: EN/FR text, the profile globe, the
+   GitHub list and the offline cache. The homepage has its own file, home.js. */
 
 const LANGUAGE_KEY = "siteLang";
 
 const translations = {
   en: {
-    "meta.description.portfolio": "Arnaud Jouan - engineering student moving into product ownership: internships, projects, leadership and contact.",
-    "meta.title.portfolio": "Arnaud Jouan | Portfolio",
     "meta.description.profile": "Detailed profile of Arnaud Jouan: education, internships, certifications, and career goals.",
     "meta.title.profile": "Arnaud Jouan | Detailed Profile",
-    "nav.detailedProfile": "Detailed Profile",
     "nav.profile": "Profile",
     "nav.projects": "Projects",
-    "nav.experience": "Experience",
     "nav.contact": "Contact",
-    "hero.eyebrow": "Aspiring Product Owner · Engineering background",
-    "hero.subtitle": "4th-year engineering student at EPITECH, on a one-year management exchange at McGill University. Three tech internships showed me how software gets built; launching the Marseille branch of Junior Conseil Taker showed me how it gets sold. I am now moving into product ownership: turning client needs into a backlog a development team can deliver.",
-    "hero.ctaProfile": "Read Full Profile",
-    "hero.ctaGithub": "GitHub",
-    "hero.ctaLinkedin": "LinkedIn",
-    "profile.kicker": "Who I Am",
-    "profile.title": "Profile",
-    "about.title": "About Me",
-    "about.body": "I am aiming for Product Owner and tech project management roles. I am the Product Owner of Nexum, a five-person Epitech innovation project, and I know the developer side first-hand: I developed production Java at REACTIS Group and CPAM, and was the sole internal IT referent at BARJANE. On the business side, I founded the Marseille branch of Junior Conseil Taker and grew it to 11 members as Regional Director; during my term, Taker won the Best Engineering Study award, presented by ALTEN, at the CNJE's 2026 national summer congress (1,200 students). I also served as Vice President of the EPITECH Marseille student union (BDE). I have lived in Singapore, Vietnam, Australia, France and now Canada, and I work in English and French. I am particularly drawn to AI and cybersecurity products; at HEC Paris I co-built Milo, an AI-assisted e-health MVP pitched to investors.",
-    "cert.item1": "<strong>EPITECH</strong> - Institutional Degree in Information Technology (Bac +5) - Expected 2028",
-    "cert.item2": "<strong>MCGILL UNIVERSITY</strong> - Certificate in Management (Bachelor Degree) - Expected 2027",
-    "cert.item3": "<strong>HEC</strong> - AI Entrepreneurship Certificate - Issued 2026",
-    "cert.item4": "<strong>MANTU</strong> - The Mantu Manager Program (Business Acquisition) - Issued Nov 2025",
-    "cert.item5": "<strong>OXFORD ROYALE ACADEMY</strong> - Academy certificate - Issued Jul 2022",
-    "projects.kicker": "Selected Work",
-    "projects.title": "Featured Projects",
+    "proj.nexum.dashboardAlt": "Nexum home screen: the Gaming profile selected, with its actions shown as a constellation",
+    "proj.nexum.studioAlt": "Studio: the no-code profile editor",
+    "proj.nexum.rulesAlt": "Rules: profiles that start on their own at a set time",
+    "proj.nexum.marketplaceAlt": "Marketplace: ready-made profiles, each with a risk level",
     "proj.rtype.title": "R-Type",
     "proj.rtype.oneliner": "Authoritative C++20 multiplayer remake of the 1987 arcade classic, built with a custom ECS and a UDP-first binary protocol.",
     "proj.rtype.about": "R-Type splits gameplay from presentation: a headless server runs the real, authoritative simulation while a thin SFML client only renders and captures input. The two talk over a custom binary UDP protocol with explicit headers and bounds-checked serialization, and all gameplay logic runs on a lightweight custom ECS (rtype_engine) shared by both binaries, so the simulation stays deterministic and in sync across every connected player.",
-    "proj.rtype.role": "Shipped client-side gameplay features — enemy variety, projectile and collision behavior, visual polish — and kept the architecture doc, API reference, and README technically accurate.",
-    "proj.rtype.stack": "Stack: C++20, SFML, ECS, UDP, CMake",
+    "proj.rtype.role": "Built enemies and weapons across the server and the client: two bosses, kamikaze enemies with collisions and explosions, laser and rocket weapons, enemy animations and the first sound effects. I also wrote the API reference.",
+    "proj.rtype.stack": "C++20, SFML, ECS, UDP, CMake",
     "proj.area.title": "AREA",
     "proj.area.oneliner": "Action-Reaction automation platform (IFTTT-style) connecting GitHub, Microsoft 365, Steam, and more through OAuth-driven workflows.",
     "proj.area.about": "AREA lets a user connect third-party services through OAuth, then chain an Action on one service to a Reaction on another — the same idea as IFTTT or Zapier. A FastAPI backend owns users, OAuth credentials, webhooks, and background schedulers; a Vue 3 web app and an Android companion app give two ways to build and monitor automations, with the whole stack running behind Docker Compose and a PostgreSQL database.",
-    "proj.area.role": "Authored the system architecture diagrams and the CONTRIBUTING guide the team built from, built frontend views (services catalog, dashboard), and kept the README technically accurate.",
-    "proj.area.stack": "Stack: FastAPI, Vue 3, PostgreSQL, Docker, Android",
+    "proj.area.role": "Designed the architecture diagrams and wrote the contribution guide and README the team worked from, with small front-end changes to the dashboard and services catalog.",
+    "proj.area.stack": "FastAPI, Vue 3, PostgreSQL, Docker, Android",
     "proj.zappy.title": "Zappy",
     "proj.zappy.oneliner": "Multiplayer network game where teams compete on a resource-tile map — server, AI client, and 2D GUI over a custom protocol.",
     "proj.zappy.about": "Zappy is a real-time strategy game where several AI-controlled teams compete on a shared tile map, gathering resources and performing elevation rituals to win. The project is split into three pieces that only ever agree on a text protocol: a C server that owns the authoritative game state, an AI client written in any language, and a 2D GUI that visualizes the match live.",
     "proj.zappy.role": "Wrote end-to-end Doxygen documentation across the server, AI client, and GUI — reading and accurately documenting three subsystems across two languages — and started the README.",
-    "proj.zappy.stack": "Stack: C, C++",
+    "proj.zappy.stack": "C, C++",
     "proj.arcade.title": "Arcade",
     "proj.arcade.oneliner": "Game engine with dynamically loaded graphics and game modules — swap SDL2, SFML, or ncurses, and Snake, Nibbler, or Solar Fox, at runtime.",
     "proj.arcade.about": "Arcade is built around runtime plugin-loading in C++: the core loads graphics libraries (SDL2, SFML, ncurses) and games (Snake, Nibbler, Solar Fox) as shared libraries via dlopen, so either one can be swapped live without recompiling. A shared IGraphics/IGame interface keeps every graphics backend and every game fully decoupled from the core — the main architectural challenge of the project.",
     "proj.arcade.role": "Implemented the Nibbler game module and kept the codebase documented end-to-end: inline function docs, the README, and the published documentation site.",
-    "proj.arcade.stack": "Stack: C++, dlopen, SDL2, SFML, ncurses",
+    "proj.arcade.stack": "C++, dlopen, SDL2, SFML, ncurses",
     "projectsPage.about": "About the project",
     "proj.raytracer.title": "Raytracer",
     "proj.raytracer.oneliner": "Configurable raytracer rendering spheres and planes with directional and ambient lighting, driven by a scene description file.",
-    "proj.raytracer.stack": "Stack: C++17, libconfig",
+    "proj.raytracer.stack": "C++17, libconfig",
     "proj.jetpack.title": "Jetpack",
     "proj.jetpack.oneliner": "Multiplayer platformer inspired by Jetpack Joyride, with a custom TCP protocol synchronizing client and server in real time.",
-    "proj.jetpack.stack": "Stack: C++, TCP",
+    "proj.jetpack.stack": "C++, TCP",
     "proj.panoramix.title": "Panoramix",
     "proj.panoramix.oneliner": "Concurrent programming simulation modeling villagers and a druid with threads, mutexes, and semaphores (solo project).",
-    "proj.panoramix.stack": "Stack: C, pthreads",
+    "proj.panoramix.stack": "C, pthreads",
     "projectsPage.docs": "Documentation",
     "projectsPage.moreProjects": "More Projects",
-    "projectsPage.fullIndex.title": "Full Coursework Index",
     "projectsPage.fullIndex.body": "Looking for the full trail? Every project I built at EPITECH — including the smaller Year 1 fundamentals — is indexed by year, each entry linking to its own repository.",
-    "experience.kicker": "Professional Path",
-    "experience.title": "Internship Highlights",
-    "experience.kicker.profile": "Experience",
-    "experience.title.profile": "Internship Details",
-    "exp1.meta": "Software Developer Intern | Mar 2026 - Aug 2026 · 6 mos",
-    "exp1.body": "Worked as a developer on an aeronautical maintenance application, developing and maintaining Java features for production, writing clean and testable code, and supporting sprint delivery through code reviews and bug fixing.",
-    "exp1.tools": "Stack: Java, SQL, Neo4j, Python",
-    "exp2.meta": "Internal IT Referent Intern | Sep 2025 - Feb 2026",
-    "exp2.body": "Managed internal IT operations, improved infrastructure reliability, automated recurring support tasks, and contributed to website modernization projects to improve user experience and reduce manual interventions.",
-    "exp2.tools": "Stack: JavaScript, HTML, CSS, SQL, Excel, WordPress",
-    "exp3.meta": "Java Developer Intern | Sep 2024 - Dec 2024",
-    "exp3.body": "Participated in migrating legacy Java components to a more maintainable architecture, improved code quality through refactoring and documentation, and helped stabilize the application with targeted fixes and validation testing.",
-    "exp3.tools": "Stack: Java, SQL, Python, Git, SonarQube, SoapUI",
-    "contact.kicker": "Open To Opportunities",
-    "contact.title": "Let's build something useful.",
-    "contact.body": "I am looking for internships and junior roles in product ownership and tech project management, ideally with international teams.",
-    "contact.email": "Email Me",
-    "contact.github": "View GitHub",
-    "contact.linkedin": "LinkedIn",
-    "footer.text": "© <span id=\"year\"></span> Arnaud Jouan. Built with HTML, CSS, and JavaScript.",
-    "profile.eyebrow": "Detailed Profile",
-    "profile.heroText": "<p><strong>What I Am Building Toward</strong></p><p>I want to work as a Product Owner: the person who turns business and client needs into priorities a development team can deliver. I already do this on Nexum, a five-person Epitech innovation project, and my background covers both halves of the job.</p><p>Born in Singapore with French nationality, I have lived in Singapore, Vietnam, Australia and France, and I am now studying in Canada. I work fluently in English and French.</p><p>On the tech side, I have spent three internships inside development teams: migrating legacy Java components at CPAM des Bouches-du-Rhône, acting as the sole internal IT referent at BARJANE, and developing production Java features for an aeronautical maintenance application at REACTIS Group. I know what sprints, code reviews and technical debt look like from the developer's chair.</p><p>On the business side, as Regional Director and Business Manager for Junior Conseil Taker, I built the Marseille branch from scratch and grew it to 11 members, selling B2B projects and managing client projects end to end. During my term, Taker won the Best Engineering Study award, presented by ALTEN, at the CNJE's national summer congress. As Vice President of the EPITECH Marseille BDE, I led weekly meetings, tracked the budget and set up local company partnerships.</p>",
+    "place.singapore": "Singapore",
+    "place.vietnam": "Vietnam",
+    "place.australia": "Australia",
+    "place.france": "France",
+    "place.montreal": "Montréal",
+    "contact.body": "I'm looking for software engineering internships and junior roles, ideally in teams where developers work closely with product.",
+    "profile.heroText": "<p><strong>What I Am Building Toward</strong></p><p>I'm building a career as a software engineer who understands the product side. On Nexum, a five-person Epitech innovation project, I do both: I own the backlog and I write code.</p><p>Born in Singapore with French nationality, I have lived in Singapore, Vietnam, Australia and France, and I am now studying in Canada. I work fluently in English and French.</p><p>On the tech side, I have spent three internships inside development teams: migrating legacy Java components at CPAM des Bouches-du-Rhône, acting as the sole internal IT referent at BARJANE, and developing production Java features for an aeronautical maintenance application at REACTIS Group. I know what sprints, code reviews and technical debt look like from the developer's chair.</p><p>On the business side, as Regional Director and Business Manager for Junior Conseil Taker, I built the Marseille branch from scratch and grew it to 11 members, selling B2B projects and managing client projects end to end. During my term, Taker won the Best Engineering Study award, presented by ALTEN, at the CNJE's national summer congress. As Vice President of the EPITECH Marseille BDE, I led weekly meetings, tracked the budget and set up local company partnerships.</p>",
     "profile.ctaDownload": "Download CV",
-    "profile.ctaBack": "Back to Portfolio",
-    "profile.ctaLinkedin": "LinkedIn",
-    "education.kicker": "Education",
     "education.title": "Academic Path",
     "education.epitech.location": "Marseille, France",
     "education.epitech.program": "Diplôme d'Établissement - Expert en Technologies de l'information (Bac +5)",
@@ -161,18 +67,16 @@ const translations = {
     "education.hec.status": "Obtained in 2026",
     "education.earlier": "Earlier schooling in Singapore, Australia and France.",
     "experience.reactis.body": "Worked on an aeronautical maintenance application, developing production Java features, and contributing to code quality and sprint delivery with the engineering team.",
-    "experience.reactis.tools": "Stack: Java, SQL, Neo4j, Python",
+    "experience.reactis.tools": "Java, SQL, Neo4j, Python",
     "experience.barjane.body": "Managed IT support operations, improved infrastructure reliability, automated recurring processes, and supported website modernization initiatives.",
-    "experience.barjane.tools": "Stack: JavaScript, HTML, CSS, SQL, Excel, WordPress",
+    "experience.barjane.tools": "JavaScript, HTML, CSS, SQL, Excel, WordPress",
     "experience.cpam.body": "Contributed to legacy-to-modern Java migration, refactoring, documentation, and stabilization with targeted fixes and testing support.",
-    "experience.cpam.tools": "Stack: Java, SQL, Python, Git, SonarQube, SoapUI",
-    "cert.kicker": "Certificates",
+    "experience.cpam.tools": "Java, SQL, Python, Git, SonarQube, SoapUI",
     "cert.title": "Certifications and Test Scores",
     "cert.mantu.meta": "Mantu · Issued Nov 2025",
     "cert.oxford.meta": "Oxford, United Kingdom · Issued Jul 2022",
     "cert.ielts.meta": "IELTS Official · Overall band 7.5 · Issued Jan 2023 · Expired Jan 2025",
     "cert.toefl.meta": "TOEFL iBT · Score 105 · Issued Jun 2025",
-    "community.kicker": "Community",
     "community.title": "Leadership and Volunteering",
     "community.bde.title": "Vice President of the BDE - EPITECH Marseille",
     "community.bde.meta": "EPITECH - European Institute of Technology · May 2025 - Mar 2026 (11 months) · Education",
@@ -192,15 +96,15 @@ const translations = {
     "community.bootcamp.meta": "Since Sep 2018 · Sport and community",
     "projects.jeb.title": "JEB Incubator - Survivor Seminar EPITECH",
     "projects.jeb.meta": "Sep 2025 · Associated with EPITECH - European Institute of Technology",
-    "projects.jeb.body": "Delivered in 21 days a web platform designed to showcase incubator projects and facilitate connections between startups, investors, and partners.",
+    "projects.jeb.body": "A web platform delivered in 21 days for a client brief simulated by EPITECH. It showcases incubator projects and connects startups, investors and partners.",
     "projects.jeb.detail1": "Built project catalog pages, startup spaces, internal messaging, news, and event calendar features.",
     "projects.jeb.detail2": "Implemented a full backend with CRUD operations and synchronized database integration with an existing API.",
     "projects.jeb.detail3": "Developed a responsive, accessibility-focused frontend and an admin back-office for content, user, and statistics management.",
-    "projects.jeb.detail4": "Worked in agile mode with continuous client feedback and evolving requirements on features, priorities, and design.",
+    "projects.jeb.detail4": "Worked in agile mode with regular feedback from the simulated client and changing requirements on features, priorities, and design.",
     "projects.jeb.impact1": "Grade A for the project delivery.",
     "projects.jeb.impact2": "Functional solution delivered within a short timeline.",
     "projects.jeb.impact3": "Strengthened fullstack, UX/UI, client management, and agile collaboration skills.",
-    "projects.jeb.stack": "Stack: Vite, Vue.js, Django, Python, Docker, GitHub Actions",
+    "projects.jeb.stack": "Vite, Vue.js, Django, Python, Docker, GitHub Actions",
     "projects.hackathon.title": "Hackathon KEDGE Business School x EPITECH",
     "projects.hackathon.meta": "Mar 2025 - Apr 2025 · Associated with EPITECH - European Institute of Technology",
     "projects.hackathon.body": "Contributed to solving a real business challenge for Biotech One by combining technical perspective with market and strategic analysis.",
@@ -222,46 +126,34 @@ const translations = {
     "skills.languages.item2": "French (bilingual)",
     "skills.languages.item3": "Spanish (limited working proficiency)",
     "skills.languages.item4": "Chinese (elementary proficiency)",
-    "skills.kicker": "Core Strengths",
     "skills.title": "Skills Snapshot",
-    "footer.profile": "© <span id=\"year\"></span> Arnaud Jouan. Detailed profile page.",
     "meta.title.projects": "Arnaud Jouan | Projects",
     "meta.description.projects": "A detailed look at Arnaud Jouan's EPITECH projects across all three years.",
-    "projectsPage.kicker": "Selected Work",
-    "projectsPage.title": "Project Details",
-    "projectsPage.intro": "A closer look at the products I have led and the projects I built at EPITECH: the problem, how we prioritised, and the parts I owned. Nexum, JEB Incubator and Milo show the product side; the technical projects below show the engineering background I bring to a development team.",
+    "projectsPage.intro": "A closer look at what I've built and the parts I owned. Nexum combines product ownership and code, Meridian is my solo full-stack project, and JEB Incubator, Milo and the EPITECH projects cover web, AI and C++.",
     "projectsPage.whatIBuilt": "My Role",
     "projectsPage.results": "Results",
-    "projectsPage.clientKicker": "Client Project",
-    "projectsPage.viewDetails": "Project Details",
+    "projectsPage.clientKicker": "Simulated Client Project · EPITECH",
     "projectsPage.viewRepo": "View Repository",
     "common.repoLink": "Repository",
-    "footer.projects": "© <span id=\"year\"></span> Arnaud Jouan. Projects page.",
-    "githubPage.kicker": "GitHub",
     "githubPage.title": "Latest on GitHub",
     "githubPage.loading": "Loading repositories…",
-    "contact.formTitle": "Or send a message directly",
-    "contact.copyEmail": "Copy email",
-    "contact.copied": "Copied!",
     "contact.vcard": "Save contact",
-    "form.name": "Name",
-    "form.email": "Email",
-    "form.message": "Message",
-    "form.send": "Send message",
-    "form.sending": "Sending…",
-    "form.success": "Thanks — your message has been sent!",
-    "form.error": "Something went wrong. Please email me directly.",
-    "notfound.eyebrow": "404",
     "notfound.title": "Page Not Found",
     "notfound.body": "The page you're looking for doesn't exist or has moved. Let's get you back on track.",
-    "projectsPage.leadKicker": "Product Lead · Ongoing",
+    "proj.meridian.kicker": "Solo Project · In Progress",
+    "proj.meridian.title": "Meridian",
+    "proj.meridian.oneliner": "A vessel and container management system for small shipping carriers. Vessels, ports, containers and voyages already work end to end, with unit tests and CI.",
+    "proj.meridian.stack": "TypeScript, NestJS, Prisma, PostgreSQL, Next.js, Docker",
+    "proj.meridian.about": "Small and regional carriers often can't justify expensive enterprise logistics software. Meridian is an open-source, self-hostable alternative: a NestJS REST API on PostgreSQL, and a Next.js web app in one TypeScript monorepo, with the database running in Docker.",
+    "proj.meridian.role": "I work on it alone, from the database schema to the web pages. Each feature goes through its own branch and pull request, and CI runs lint, tests and build.",
+    "proj.meridian.status": "Core data and voyages with ordered port calls are done. Next come container tracking events, then a live map.",
     "proj.nexum.title": "Nexum",
     "proj.nexum.oneliner": "A no-code control centre that switches your whole PC setup (volume, brightness, lights, apps, games) in one click. Epitech Innovative Project, built by a team of five from July 2026 to July 2027.",
-    "proj.nexum.meta": "Product Owner and project lead · Jul 2026 - Jul 2027 (ongoing)",
-    "proj.nexum.stack": "Stack: Rust, Tauri 2, React, TypeScript, SQLite, GitHub Projects",
+    "proj.nexum.meta": "Product Owner and developer · Jul 2026 - Jul 2027 (ongoing)",
+    "proj.nexum.stack": "Rust, Tauri 2, React, TypeScript, SQLite, GitHub Projects",
     "projectsPage.problem": "The problem and who it's for",
     "proj.nexum.problem": "Switching from work to gaming, streaming or a quiet evening means adjusting a dozen things by hand, and every hardware brand ships its own app. Nexum is designed around three personas: Léo, a competitive gamer who wants zero setup time; Maxime, a streamer who wants to go live in one click; and Sarah, a remote developer who wants work and personal time clearly separated.",
-    "proj.nexum.role": "I own the roadmap, the backlog and the milestones, run the mentor follow-ups, and split the work across the team. I also contribute code on the front end and on macOS compatibility, including a local voice-command prototype.",
+    "proj.nexum.role": "As Product Owner, I own the roadmap, the backlog and the milestones, and run the mentor follow-ups. As a developer, I work in Rust and TypeScript: macOS system actions (volume, brightness, media, windows), push-to-talk voice commands with local Whisper transcription, and retries and time limits for each action in the engine.",
     "projectsPage.prioritise": "How we prioritise",
     "proj.nexum.prio1": "Every beta feature is ranked with MoSCoW: a Must blocks the beta, a Could is dropped if time runs out.",
     "proj.nexum.prio2": "One scoping rule: 9 features that work 100% live beat 30 half-finished ones. The final jury demo has to run live, and video is not allowed.",
@@ -295,15 +187,6 @@ const translations = {
     "community.taker.impact1": "Taker won the Best Engineering Study award (Prix de la meilleure étude d'ingénierie), presented by ALTEN, at the CNJE's Congrès National d'Été 2026 (5-7 June, 1,200 students from more than 100 schools).",
     "community.taker.impact2": "Took part in the national congresses (CNE and CNH) with the Taker team.",
     "community.taker.impact3": "Left behind a team of 11 and a branch now established in Marseille's business and Junior-Entreprise landscape.",
-    "stats.team": "people in the Nexum product team I lead",
-    "stats.branch": "members in the Junior-Entreprise branch I founded",
-    "stats.client": "to deliver a client platform, graded A",
-    "stats.clientValue": "21 days",
-    "stats.internships": "tech internships inside development teams",
-    "cert.homeTitle": "Education and Certificates",
-    "stats.awardValue": "National award",
-    "stats.award": "Best Engineering Study, CNJE congress 2026 (Taker, presented by ALTEN)",
-    "projects.seeAll": "See all projects",
     "community.planete.body": "Beach and natural-area cleanups along the Côte Bleue, plus environmental awareness sessions for groups of children.",
     "community.bootcamp.body": "Built the bootcamp's website, edited its YouTube videos and ran its social media to grow the community.",
     "projectsPage.businessKicker": "Business Case · Real Client",
@@ -317,93 +200,80 @@ const translations = {
     "proj.milo.detail2": "Product management and AI MVP: designed a functional AI-augmented prototype that automates personalised reminders and eases communication with healthcare providers.",
     "proj.milo.detail3": "Go-to-market and pitch: built a viable business model and delivered the final pitch to a jury of investors on the HEC Paris campus.",
     "education.hec.project": "Project: Milo, an AI e-health MVP",
+    "nav.home": "Home",
+    "nav.back": "Back to the homepage",
+    "nav.fullProfile": "Full profile",
+    "nav.allProjects": "All projects",
+    "projectsPage.title": "Projects",
+    "projectsPage.year1": "Year 1",
+    "projectsPage.year2": "Year 2",
+    "projectsPage.year3": "Year 3",
+    "projectsPage.fullIndex.title": "All coursework",
+    "proj.meridian.shotAlt": "Meridian containers page: a table with type, status, vessel and port",
+    "contact.title": "Next stop: your team?",
+    "contact.email": "Email me",
+    "experience.title.profile": "Internships",
+    "profile.ctaProjects": "See my projects",
+    "experience.reactis.when": "Mar - Aug 2026",
+    "experience.reactis.what": "Software developer",
+    "experience.barjane.when": "Sep 2025 - Feb 2026",
+    "experience.barjane.what": "Internal IT referent",
+    "experience.cpam.when": "Sep - Dec 2024",
+    "experience.cpam.what": "Java developer",
+    "githubPage.error": "Couldn't load the repositories right now.",
+    "githubPage.all": "See them all on GitHub",
   },
   fr: {
-    "meta.description.portfolio": "Arnaud Jouan - étudiant ingénieur qui s'oriente vers le rôle de Product Owner : stages, projets, leadership et contact.",
-    "meta.title.portfolio": "Arnaud Jouan | Portfolio",
     "meta.description.profile": "Profil détaillé d'Arnaud Jouan : formation, stages, certifications et objectifs.",
     "meta.title.profile": "Arnaud Jouan | Profil détaillé",
-    "nav.detailedProfile": "Profil détaillé",
     "nav.profile": "Profil",
     "nav.projects": "Projets",
-    "nav.experience": "Expérience",
     "nav.contact": "Contact",
-    "hero.eyebrow": "Futur Product Owner · Profil ingénieur",
-    "hero.subtitle": "Étudiant ingénieur en 4e année à EPITECH, en échange d'un an en management à McGill University. Trois stages tech m'ont appris comment un logiciel se construit ; lancer l'antenne marseillaise de Junior Conseil Taker m'a appris comment il se vend. Je m'oriente désormais vers le rôle de Product Owner : transformer les besoins client en un backlog qu'une équipe de développement peut livrer.",
-    "hero.ctaProfile": "Voir le profil complet",
-    "hero.ctaGithub": "GitHub",
-    "hero.ctaLinkedin": "LinkedIn",
-    "profile.kicker": "Qui je suis",
-    "profile.title": "Profil",
-    "about.title": "À propos de moi",
-    "about.body": "Je vise des postes de Product Owner et de chef de projet tech. Je suis Product Owner de Nexum, un projet d'innovation Epitech de cinq personnes, et je connais le côté développeur de l'intérieur : j'ai développé du Java en production chez REACTIS Group et à la CPAM, et j'ai été l'unique référent IT interne chez BARJANE. Côté business, j'ai créé l'antenne marseillaise de Junior Conseil Taker et l'ai fait grandir jusqu'à 11 membres en tant que Directeur Régional ; pendant mon mandat, Taker a remporté le Prix de la meilleure étude d'ingénierie, remis par ALTEN, au Congrès National d'Été 2026 de la CNJE (1 200 étudiants). J'ai aussi été Vice-Président du BDE d'EPITECH Marseille. J'ai vécu à Singapour, au Vietnam, en Australie, en France et aujourd'hui au Canada, et je travaille en anglais comme en français. Les produits liés à l'IA et à la cybersécurité m'attirent particulièrement ; à HEC Paris, j'ai co-construit Milo, un MVP e-santé augmenté par l'IA présenté à des investisseurs.",
-    "cert.item1": "<strong>EPITECH</strong> - Diplôme d'établissement en technologies de l'information (Bac +5) - Prévu 2028",
-    "cert.item2": "<strong>MCGILL UNIVERSITY</strong> - Certificat en management (Bachelor) - Prévu 2027",
-    "cert.item3": "<strong>HEC</strong> - Certificat d'entrepreneuriat IA - Obtenu 2026",
-    "cert.item4": "<strong>MANTU</strong> - Programme Manager Mantu (Business Acquisition) - Délivré nov 2025",
-    "cert.item5": "<strong>OXFORD ROYALE ACADEMY</strong> - Certificat d'académie - Délivré juil 2022",
-    "projects.kicker": "Travaux sélectionnés",
-    "projects.title": "Projets en vedette",
+    "proj.nexum.dashboardAlt": "Écran d'accueil de Nexum : le profil Gaming sélectionné, ses actions affichées en constellation",
+    "proj.nexum.studioAlt": "Studio : l'éditeur de profils no-code",
+    "proj.nexum.rulesAlt": "Règles : des profils qui se lancent seuls à l'heure choisie",
+    "proj.nexum.marketplaceAlt": "Marketplace : des profils prêts à l'emploi, chacun avec un niveau de risque",
     "proj.rtype.title": "R-Type",
     "proj.rtype.oneliner": "Remake multijoueur autoritaire du classique d'arcade de 1987, développé en C++20 avec un ECS maison et un protocole binaire UDP.",
     "proj.rtype.about": "R-Type sépare la logique de jeu de l'affichage : un serveur headless fait tourner la simulation autoritaire réelle, tandis qu'un client SFML léger se contente d'afficher et de capter les entrées. Les deux communiquent via un protocole binaire UDP maison avec en-têtes explicites et sérialisation vérifiée, et toute la logique de jeu tourne sur un ECS maison (rtype_engine) partagé par les deux binaires, ce qui garde la simulation déterministe et synchronisée pour chaque joueur connecté.",
-    "proj.rtype.role": "Livraison de fonctionnalités de gameplay côté client — variété des ennemis, comportement des projectiles et des collisions, finitions visuelles — et maintien technique du document d'architecture, de la référence API et du README.",
-    "proj.rtype.stack": "Stack : C++20, SFML, ECS, UDP, CMake",
+    "proj.rtype.role": "Développement d'ennemis et d'armes côté serveur et côté client : deux boss, des ennemis kamikazes avec collisions et explosions, un laser et des roquettes, les animations des ennemis et les premiers effets sonores. J'ai aussi rédigé la référence API.",
+    "proj.rtype.stack": "C++20, SFML, ECS, UDP, CMake",
     "proj.area.title": "AREA",
     "proj.area.oneliner": "Plateforme d'automatisation Action-Réaction (façon IFTTT) connectant GitHub, Microsoft 365, Steam et plus via des workflows OAuth.",
     "proj.area.about": "AREA permet à un utilisateur de connecter des services tiers via OAuth, puis d'enchaîner une Action sur un service à une Réaction sur un autre — le même principe qu'IFTTT ou Zapier. Un backend FastAPI gère les utilisateurs, les identifiants OAuth, les webhooks et les planificateurs en arrière-plan ; une application web Vue 3 et une application Android compagnon offrent deux façons de créer et surveiller ces automatisations, le tout tournant derrière Docker Compose et une base PostgreSQL.",
-    "proj.area.role": "Rédaction des diagrammes d'architecture système et du guide de contribution utilisés par l'équipe, développement de vues frontend (catalogue de services, tableau de bord), et maintien technique du README.",
-    "proj.area.stack": "Stack : FastAPI, Vue 3, PostgreSQL, Docker, Android",
+    "proj.area.role": "Conception des diagrammes d'architecture, rédaction du guide de contribution et du README utilisés par l'équipe, et petites modifications front-end sur le tableau de bord et le catalogue de services.",
+    "proj.area.stack": "FastAPI, Vue 3, PostgreSQL, Docker, Android",
     "proj.zappy.title": "Zappy",
     "proj.zappy.oneliner": "Jeu en réseau multijoueur où des équipes s'affrontent sur une carte de ressources — serveur, IA client et interface 2D via un protocole maison.",
     "proj.zappy.about": "Zappy est un jeu de stratégie en temps réel où plusieurs équipes pilotées par IA s'affrontent sur une carte partagée, récoltant des ressources et effectuant des rituels d'élévation pour gagner. Le projet est découpé en trois parties qui ne s'accordent que sur un protocole texte : un serveur en C qui détient l'état de jeu autoritaire, un client IA écrit dans n'importe quel langage, et une interface 2D qui visualise la partie en direct.",
     "proj.zappy.role": "Rédaction d'une documentation Doxygen de bout en bout sur le serveur, le client IA et l'interface graphique — lecture et documentation précise de trois sous-systèmes dans deux langages — et démarrage du README.",
-    "proj.zappy.stack": "Stack : C, C++",
+    "proj.zappy.stack": "C, C++",
     "proj.arcade.title": "Arcade",
     "proj.arcade.oneliner": "Moteur de jeu à chargement dynamique de bibliothèques graphiques et de jeux — SDL2, SFML ou ncurses, et Snake, Nibbler ou Solar Fox, au choix à l'exécution.",
     "proj.arcade.about": "Arcade repose sur le chargement dynamique de plugins en C++ : le cœur charge les bibliothèques graphiques (SDL2, SFML, ncurses) et les jeux (Snake, Nibbler, Solar Fox) comme bibliothèques partagées via dlopen, permettant de changer l'un ou l'autre à la volée sans recompiler. Une interface commune IGraphics/IGame garde chaque backend graphique et chaque jeu totalement découplé du cœur — le principal défi d'architecture du projet.",
     "proj.arcade.role": "Implémentation du module de jeu Nibbler et maintien d'une documentation de bout en bout : documentation des fonctions, README, et site de documentation publié.",
-    "proj.arcade.stack": "Stack : C++, dlopen, SDL2, SFML, ncurses",
+    "proj.arcade.stack": "C++, dlopen, SDL2, SFML, ncurses",
     "proj.raytracer.title": "Raytracer",
     "proj.raytracer.oneliner": "Raytracer configurable rendant sphères et plans avec éclairage directionnel et ambiant, piloté par un fichier de scène.",
-    "proj.raytracer.stack": "Stack : C++17, libconfig",
+    "proj.raytracer.stack": "C++17, libconfig",
     "proj.jetpack.title": "Jetpack",
     "proj.jetpack.oneliner": "Jeu de plateforme multijoueur inspiré de Jetpack Joyride, avec un protocole TCP maison synchronisant client et serveur en temps réel.",
-    "proj.jetpack.stack": "Stack : C++, TCP",
+    "proj.jetpack.stack": "C++, TCP",
     "proj.panoramix.title": "Panoramix",
     "proj.panoramix.oneliner": "Simulation de programmation concurrente modélisant des villageois et un druide avec threads, mutex et sémaphores (projet solo).",
-    "proj.panoramix.stack": "Stack : C, pthreads",
+    "proj.panoramix.stack": "C, pthreads",
     "projectsPage.docs": "Documentation",
     "projectsPage.about": "À propos du projet",
     "projectsPage.moreProjects": "Plus de projets",
-    "projectsPage.fullIndex.title": "Index complet des projets EPITECH",
     "projectsPage.fullIndex.body": "Vous cherchez la trace complète ? Tous les projets réalisés à EPITECH — y compris les fondamentaux de première année — sont indexés par année, chaque entrée renvoyant vers son propre dépôt.",
-    "experience.kicker": "Parcours professionnel",
-    "experience.title": "Temps forts des stages",
-    "experience.kicker.profile": "Expérience",
-    "experience.title.profile": "Détails des stages",
-    "exp1.meta": "Stagiaire développeur logiciel | mars 2026 - août 2026 · 6 mois",
-    "exp1.body": "Développement d'une application de maintenance aéronautique, création de fonctionnalités Java en production et contribution à la qualité et aux sprints.",
-    "exp1.tools": "Stack : Java, SQL, Neo4j, Python",
-    "exp2.meta": "Stagiaire référent IT interne | sept 2025 - fév 2026",
-    "exp2.body": "Gestion du support IT interne, amélioration de la fiabilité, automatisation des tâches et soutien à la modernisation du site.",
-    "exp2.tools": "Stack : JavaScript, HTML, CSS, SQL, Excel, WordPress",
-    "exp3.meta": "Stagiaire développeur Java | sept 2024 - déc 2024",
-    "exp3.body": "Migration de composants Java, refactorisation, documentation et stabilisation avec des correctifs ciblés.",
-    "exp3.tools": "Stack : Java, SQL, Python, Git, SonarQube, SoapUI",
-    "contact.kicker": "Ouvert aux opportunités",
-    "contact.title": "Construisons quelque chose d'utile.",
-    "contact.body": "Je recherche des stages et des postes juniors en tant que Product Owner ou chef de projet tech, idéalement au sein d'équipes internationales.",
-    "contact.email": "M'écrire",
-    "contact.github": "Voir GitHub",
-    "contact.linkedin": "LinkedIn",
-    "footer.text": "© <span id=\"year\"></span> Arnaud Jouan. Construit avec HTML, CSS et JavaScript.",
-    "profile.eyebrow": "Profil détaillé",
-    "profile.heroText": "<p><strong>Ce que je construis</strong></p><p>Je veux devenir Product Owner : la personne qui transforme les besoins business et client en priorités qu'une équipe de développement peut livrer. Je le fais déjà sur Nexum, un projet d'innovation Epitech de cinq personnes, et mon parcours couvre les deux moitiés du métier.</p><p>Né à Singapour, de nationalité française, j'ai vécu à Singapour, au Vietnam, en Australie et en France, et j'étudie aujourd'hui au Canada. Je travaille couramment en anglais et en français.</p><p>Côté tech, j'ai passé trois stages au sein d'équipes de développement : migration de composants Java legacy à la CPAM des Bouches-du-Rhône, rôle d'unique référent IT interne chez BARJANE, et développement de fonctionnalités Java en production pour une application de maintenance aéronautique chez REACTIS Group. Je sais à quoi ressemblent les sprints, les revues de code et la dette technique côté développeur.</p><p>Côté business, en tant que Directeur Régional et Business Manager de Junior Conseil Taker, j'ai créé l'antenne de Marseille de zéro et l'ai fait grandir jusqu'à 11 membres, en vendant des projets B2B et en pilotant des projets client de bout en bout. Pendant mon mandat, Taker a remporté le Prix de la meilleure étude d'ingénierie, remis par ALTEN, au Congrès National d'Été de la CNJE. En tant que Vice-Président du BDE d'EPITECH Marseille, j'ai animé les réunions hebdomadaires, suivi le budget et mis en place des partenariats avec des entreprises locales.</p>",
+    "place.singapore": "Singapour",
+    "place.vietnam": "Vietnam",
+    "place.australia": "Australie",
+    "place.france": "France",
+    "place.montreal": "Montréal",
+    "contact.body": "Je recherche des stages et des postes juniors en développement logiciel, idéalement dans des équipes où les développeurs travaillent de près avec le produit.",
+    "profile.heroText": "<p><strong>Ce que je construis</strong></p><p>Je construis un parcours d'ingénieur logiciel qui comprend aussi le côté produit. Sur Nexum, un projet d'innovation Epitech à cinq, je fais les deux : je porte le backlog et j'écris du code.</p><p>Né à Singapour, de nationalité française, j'ai vécu à Singapour, au Vietnam, en Australie et en France, et j'étudie aujourd'hui au Canada. Je travaille couramment en anglais et en français.</p><p>Côté tech, j'ai passé trois stages au sein d'équipes de développement : migration de composants Java legacy à la CPAM des Bouches-du-Rhône, rôle d'unique référent IT interne chez BARJANE, et développement de fonctionnalités Java en production pour une application de maintenance aéronautique chez REACTIS Group. Je sais à quoi ressemblent les sprints, les revues de code et la dette technique côté développeur.</p><p>Côté business, en tant que Directeur Régional et Business Manager de Junior Conseil Taker, j'ai créé l'antenne de Marseille de zéro et l'ai fait grandir jusqu'à 11 membres, en vendant des projets B2B et en pilotant des projets client de bout en bout. Pendant mon mandat, Taker a remporté le Prix de la meilleure étude d'ingénierie, remis par ALTEN, au Congrès National d'Été de la CNJE. En tant que Vice-Président du BDE d'EPITECH Marseille, j'ai animé les réunions hebdomadaires, suivi le budget et mis en place des partenariats avec des entreprises locales.</p>",
     "profile.ctaDownload": "Télécharger le CV",
-    "profile.ctaBack": "Retour au portfolio",
-    "profile.ctaLinkedin": "LinkedIn",
-    "education.kicker": "Formation",
     "education.title": "Parcours académique",
     "education.epitech.location": "Marseille, France",
     "education.epitech.program": "Diplôme d'établissement - Expert en Technologies de l'information (Bac +5)",
@@ -416,18 +286,16 @@ const translations = {
     "education.hec.status": "Obtenu en 2026",
     "education.earlier": "Scolarité antérieure à Singapour, en Australie et en France.",
     "experience.reactis.body": "Travail sur une application de maintenance aéronautique, développement de fonctionnalités Java en production et contribution à la qualité et aux sprints.",
-    "experience.reactis.tools": "Stack : Java, SQL, Neo4j, Python",
+    "experience.reactis.tools": "Java, SQL, Neo4j, Python",
     "experience.barjane.body": "Gestion du support IT, amélioration de la fiabilité, automatisation des processus et soutien à la modernisation du site.",
-    "experience.barjane.tools": "Stack : JavaScript, HTML, CSS, SQL, Excel, WordPress",
+    "experience.barjane.tools": "JavaScript, HTML, CSS, SQL, Excel, WordPress",
     "experience.cpam.body": "Contribution à la migration Java, refactorisation, documentation et stabilisation avec des correctifs ciblés.",
-    "experience.cpam.tools": "Stack : Java, SQL, Python, Git, SonarQube, SoapUI",
-    "cert.kicker": "Certificats",
+    "experience.cpam.tools": "Java, SQL, Python, Git, SonarQube, SoapUI",
     "cert.title": "Certifications et résultats",
     "cert.mantu.meta": "Mantu · Délivré nov 2025",
     "cert.oxford.meta": "Oxford, Royaume-Uni · Délivré juil 2022",
     "cert.ielts.meta": "IELTS Official · Score global 7,5 · Délivré jan 2023 · Expiré jan 2025",
     "cert.toefl.meta": "TOEFL iBT · Score 105 · Délivré juin 2025",
-    "community.kicker": "Communauté",
     "community.title": "Leadership et bénévolat",
     "community.bde.title": "Vice-président du BDE - EPITECH Marseille",
     "community.bde.meta": "EPITECH - Institut européen de technologie · mai 2025 - mars 2026 (11 mois) · Éducation",
@@ -447,15 +315,15 @@ const translations = {
     "community.bootcamp.meta": "Depuis sept. 2018 · Sport et vie associative",
     "projects.jeb.title": "JEB Incubator - Survivor Seminar EPITECH",
     "projects.jeb.meta": "sept 2025 · Associé à EPITECH - Institut européen de technologie",
-    "projects.jeb.body": "Livraison en 21 jours d'une plateforme web pour valoriser les projets d'incubateur et faciliter les connexions entre startups, investisseurs et partenaires.",
+    "projects.jeb.body": "Une plateforme web livrée en 21 jours pour un brief client simulé par EPITECH. Elle valorise les projets d'un incubateur et met en relation startups, investisseurs et partenaires.",
     "projects.jeb.detail1": "Création de pages catalogue, espaces startup, messagerie interne, actualités et calendrier d'événements.",
     "projects.jeb.detail2": "Implémentation d'un backend complet avec opérations CRUD et intégration base de données avec une API existante.",
     "projects.jeb.detail3": "Développement d'un frontend responsive et accessible, avec back-office admin pour contenu, utilisateurs et statistiques.",
-    "projects.jeb.detail4": "Travail en mode agile avec retours client continus et évolution des exigences.",
+    "projects.jeb.detail4": "Travail en mode agile avec des retours réguliers du client simulé et des exigences qui évoluaient.",
     "projects.jeb.impact1": "Note A pour la livraison du projet.",
     "projects.jeb.impact2": "Solution fonctionnelle livrée dans un délai court.",
     "projects.jeb.impact3": "Renforcement des compétences fullstack, UX/UI, gestion client et collaboration agile.",
-    "projects.jeb.stack": "Stack : Vite, Vue.js, Django, Python, Docker, GitHub Actions",
+    "projects.jeb.stack": "Vite, Vue.js, Django, Python, Docker, GitHub Actions",
     "projects.hackathon.title": "Hackathon KEDGE Business School x EPITECH",
     "projects.hackathon.meta": "mars 2025 - avril 2025 · Associé à EPITECH - Institut européen de technologie",
     "projects.hackathon.body": "Contribution à la résolution d'un challenge business pour Biotech One en combinant technique, analyse de marché et stratégie.",
@@ -477,46 +345,34 @@ const translations = {
     "skills.languages.item2": "Français (bilingue)",
     "skills.languages.item3": "Espagnol (niveau professionnel limité)",
     "skills.languages.item4": "Chinois (niveau débutant)",
-    "skills.kicker": "Forces clés",
     "skills.title": "Aperçu des compétences",
-    "footer.profile": "© <span id=\"year\"></span> Arnaud Jouan. Page de profil détaillée.",
     "meta.title.projects": "Arnaud Jouan | Projets",
     "meta.description.projects": "Un aperçu détaillé des projets EPITECH d'Arnaud Jouan sur les trois années.",
-    "projectsPage.kicker": "Travaux sélectionnés",
-    "projectsPage.title": "Détails des projets",
-    "projectsPage.intro": "Un aperçu des produits que j'ai pilotés et des projets réalisés à EPITECH : le problème, nos priorités et la partie dont je me suis occupé. Nexum, JEB Incubator et Milo montrent le côté produit ; les projets techniques plus bas montrent le bagage d'ingénieur que j'apporte à une équipe de développement.",
+    "projectsPage.intro": "Un aperçu de ce que j'ai construit et de la partie dont je me suis occupé. Nexum mêle rôle de Product Owner et code, Meridian est mon projet full-stack en solo, et JEB Incubator, Milo et les projets EPITECH couvrent le web, l'IA et le C++.",
     "projectsPage.whatIBuilt": "Mon rôle",
     "projectsPage.results": "Résultats",
-    "projectsPage.clientKicker": "Projet client",
-    "projectsPage.viewDetails": "Détails du projet",
+    "projectsPage.clientKicker": "Projet client simulé · EPITECH",
     "projectsPage.viewRepo": "Voir le dépôt",
     "common.repoLink": "Dépôt",
-    "footer.projects": "© <span id=\"year\"></span> Arnaud Jouan. Page des projets.",
-    "githubPage.kicker": "GitHub",
     "githubPage.title": "Derniers dépôts GitHub",
     "githubPage.loading": "Chargement des dépôts…",
-    "contact.formTitle": "Ou envoyez-moi un message directement",
-    "contact.copyEmail": "Copier l'e-mail",
-    "contact.copied": "Copié !",
     "contact.vcard": "Enregistrer le contact",
-    "form.name": "Nom",
-    "form.email": "E-mail",
-    "form.message": "Message",
-    "form.send": "Envoyer le message",
-    "form.sending": "Envoi…",
-    "form.success": "Merci — votre message a été envoyé !",
-    "form.error": "Une erreur est survenue. Écrivez-moi directement par e-mail.",
-    "notfound.eyebrow": "404",
     "notfound.title": "Page introuvable",
     "notfound.body": "La page que vous cherchez n'existe pas ou a été déplacée. Revenons sur la bonne voie.",
-    "projectsPage.leadKicker": "Product Lead · En cours",
+    "proj.meridian.kicker": "Projet solo · En cours",
+    "proj.meridian.title": "Meridian",
+    "proj.meridian.oneliner": "Un système de gestion de navires et de conteneurs pour les petits transporteurs maritimes. Navires, ports, conteneurs et voyages fonctionnent déjà de bout en bout, avec tests unitaires et CI.",
+    "proj.meridian.stack": "TypeScript, NestJS, Prisma, PostgreSQL, Next.js, Docker",
+    "proj.meridian.about": "Les petits transporteurs régionaux peuvent rarement justifier un logiciel de logistique d'entreprise coûteux. Meridian est une alternative open source et auto-hébergeable : une API REST NestJS sur PostgreSQL, et une application web Next.js dans un même monorepo TypeScript, avec la base de données sous Docker.",
+    "proj.meridian.role": "J'y travaille seul, du schéma de base de données aux pages web. Chaque fonctionnalité passe par sa propre branche et sa pull request, et la CI lance le lint, les tests et le build.",
+    "proj.meridian.status": "Les données de base et les voyages avec escales ordonnées sont terminés. Prochaines étapes : les événements de suivi des conteneurs, puis une carte en direct.",
     "proj.nexum.title": "Nexum",
     "proj.nexum.oneliner": "Un centre de contrôle no-code qui bascule tout ton setup PC (volume, luminosité, lumières, applis, jeux) en un clic. Projet innovant Epitech (EIP), mené par une équipe de cinq de juillet 2026 à juillet 2027.",
-    "proj.nexum.meta": "Product Owner et chef de projet · juil. 2026 - juil. 2027 (en cours)",
-    "proj.nexum.stack": "Stack : Rust, Tauri 2, React, TypeScript, SQLite, GitHub Projects",
+    "proj.nexum.meta": "Product Owner et développeur · juil. 2026 - juil. 2027 (en cours)",
+    "proj.nexum.stack": "Rust, Tauri 2, React, TypeScript, SQLite, GitHub Projects",
     "projectsPage.problem": "Le problème et pour qui",
     "proj.nexum.problem": "Passer du travail au jeu, au stream ou à une soirée calme oblige à régler une dizaine de choses à la main, et chaque marque impose sa propre appli. Nexum est conçu autour de trois personas : Léo, joueur compétitif qui veut zéro temps de préparation ; Maxime, streamer qui veut lancer son live en un clic ; et Sarah, développeuse en télétravail qui veut séparer nettement pro et perso.",
-    "proj.nexum.role": "Je porte la roadmap, le backlog et les jalons, je mène les suivis avec le mentor et je répartis le travail dans l'équipe. Je contribue aussi au code côté front et compatibilité macOS, dont un prototype de commande vocale en local.",
+    "proj.nexum.role": "En tant que Product Owner, je porte la roadmap, le backlog et les jalons, et je mène les suivis avec le mentor. En tant que développeur, je travaille en Rust et en TypeScript : actions système sur macOS (volume, luminosité, médias, fenêtres), commandes vocales push-to-talk avec transcription Whisper en local, et nouvelles tentatives et délais maximaux pour chaque action dans le moteur.",
     "projectsPage.prioritise": "Comment on priorise",
     "proj.nexum.prio1": "Chaque fonctionnalité de la bêta est classée en MoSCoW : un Must bloque la bêta, un Could saute si le temps manque.",
     "proj.nexum.prio2": "Une règle de cadrage : mieux vaut 9 fonctionnalités qui marchent à 100 % en live que 30 à moitié. La démo finale devant le jury se fait en direct, la vidéo est interdite.",
@@ -550,15 +406,6 @@ const translations = {
     "community.taker.impact1": "Taker a remporté le Prix de la meilleure étude d'ingénierie, remis par ALTEN, au Congrès National d'Été 2026 de la CNJE (5-7 juin, 1 200 étudiants de plus de 100 écoles).",
     "community.taker.impact2": "Participation aux congrès nationaux (CNE et CNH) avec l'équipe Taker.",
     "community.taker.impact3": "Une équipe de 11 membres et une antenne désormais installée dans le paysage économique et Junior-Entreprise marseillais.",
-    "stats.team": "personnes dans l'équipe produit Nexum que je dirige",
-    "stats.branch": "membres dans l'antenne de Junior-Entreprise que j'ai créée",
-    "stats.client": "pour livrer une plateforme client, notée A",
-    "stats.clientValue": "21 jours",
-    "stats.internships": "stages tech au sein d'équipes de développement",
-    "cert.homeTitle": "Formation et certificats",
-    "stats.awardValue": "Prix national",
-    "stats.award": "Meilleure étude d'ingénierie, congrès CNJE 2026 (Taker, remis par ALTEN)",
-    "projects.seeAll": "Voir tous les projets",
     "community.planete.body": "Nettoyages de plages et d'espaces naturels sur la Côte Bleue, et sensibilisation de groupes d'enfants à l'environnement.",
     "community.bootcamp.body": "Création du site du bootcamp, montage de ses vidéos YouTube et gestion de ses réseaux sociaux pour faire grandir la communauté.",
     "projectsPage.businessKicker": "Cas business · Client réel",
@@ -572,891 +419,280 @@ const translations = {
     "proj.milo.detail2": "Product management et MVP IA : conception d'un prototype fonctionnel augmenté par l'IA qui automatise les rappels personnalisés et facilite la communication avec les soignants.",
     "proj.milo.detail3": "Go-to-market et pitch : modélisation d'un business model viable et soutenance du pitch final devant un jury d'investisseurs sur le campus d'HEC Paris.",
     "education.hec.project": "Projet : Milo, un MVP e-santé augmenté par l'IA",
+    "nav.home": "Accueil",
+    "nav.back": "Retour à l'accueil",
+    "nav.fullProfile": "Profil complet",
+    "nav.allProjects": "Tous les projets",
+    "projectsPage.title": "Projets",
+    "projectsPage.year1": "1re année",
+    "projectsPage.year2": "2e année",
+    "projectsPage.year3": "3e année",
+    "projectsPage.fullIndex.title": "Tous les projets EPITECH",
+    "proj.meridian.shotAlt": "Page des conteneurs de Meridian : un tableau avec leur type, leur statut, leur navire et leur port",
+    "contact.title": "Prochaine étape : votre équipe ?",
+    "contact.email": "M'écrire",
+    "experience.title.profile": "Stages",
+    "profile.ctaProjects": "Voir mes projets",
+    "experience.reactis.when": "Mars - août 2026",
+    "experience.reactis.what": "Développeur logiciel",
+    "experience.barjane.when": "Sept. 2025 - fév. 2026",
+    "experience.barjane.what": "Référent IT interne",
+    "experience.cpam.when": "Sept. - déc. 2024",
+    "experience.cpam.what": "Développeur Java",
+    "githubPage.error": "Impossible de charger les dépôts pour le moment.",
+    "githubPage.all": "Voir tous les dépôts sur GitHub",
   },
 };
 
 // Look up a translation for the language currently applied to <html>.
-function tr(key, fallback) {
-  const dict = translations[document.documentElement.lang] || translations.en;
-  return dict[key] || fallback || key;
-}
-
-function updateYear() {
-  const yearEl = document.getElementById("year");
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
-}
-
-// Turn a "Label: A, B, C" string into a row of chip elements.
-function renderTechChips() {
-  document.querySelectorAll(".tech-chips").forEach((el) => {
-    const text = el.textContent;
-    if (!text) {
-      return;
-    }
-    const colon = text.indexOf(":");
-    const list = colon >= 0 ? text.slice(colon + 1) : text;
-    const items = list
-      .split(/[,·]/)
-      .map((entry) => entry.trim())
-      .filter(Boolean);
-    if (!items.length) {
-      return;
-    }
-    el.innerHTML = items
-      .map((item) => {
-        const safe = item
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;");
-        return `<span class="chip">${safe}</span>`;
-      })
-      .join("");
-  });
+function tr(key) {
+  const text = (translations[document.documentElement.lang] || translations.en)[key] || key;
+  // French keeps a non-breaking space before : ; ? and !
+  return document.documentElement.lang === "fr" ? text.replace(/ ([:;?!])/g, "\u00a0$1") : text;
 }
 
 function applyTranslations(lang) {
-  const dictionary = translations[lang] || translations.en;
   document.documentElement.lang = lang;
-
   document.querySelectorAll("[data-i18n]").forEach((el) => {
-    if (el.hasAttribute("data-i18n-attr")) {
-      return; // these translate an attribute (e.g. placeholder), handled below
-    }
-    const key = el.dataset.i18n;
-    const value = dictionary[key];
-    if (value) {
-      el.textContent = value;
+    if (el.dataset.i18nAttr) {
+      el.setAttribute(el.dataset.i18nAttr, tr(el.dataset.i18n));
+    } else {
+      el.textContent = tr(el.dataset.i18n);
     }
   });
-
   document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-    const key = el.dataset.i18nHtml;
-    const value = dictionary[key];
-    if (value) {
-      el.innerHTML = value;
-    }
+    el.innerHTML = tr(el.dataset.i18nHtml);
   });
-
-  document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
-    const key = el.dataset.i18n;
-    const attr = el.dataset.i18nAttr;
-    const value = dictionary[key];
-    if (value && attr) {
-      el.setAttribute(attr, value);
-    }
+  // Screenshots that exist in both languages.
+  document.querySelectorAll("img[data-src-fr]").forEach((img) => {
+    const src = lang === "fr" ? img.dataset.srcFr : img.dataset.srcEn;
+    if (img.getAttribute("src") !== src) img.src = src;
   });
-
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    const isActive = btn.dataset.lang === lang;
-    btn.classList.toggle("is-active", isActive);
-    btn.setAttribute("aria-pressed", String(isActive));
+  // Each language has its own CV.
+  document.querySelectorAll("a[data-href-fr]").forEach((a) => { a.href = lang === "fr" ? a.dataset.hrefFr : a.dataset.hrefEn; });
+  document.querySelectorAll("[data-lang]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
   });
-
-  updateYear();
-  renderTechChips();
 }
 
-function detectInitialLang() {
-  const stored = localStorage.getItem(LANGUAGE_KEY);
-  if (stored === "en" || stored === "fr") {
-    return stored;
-  }
-  // No saved preference yet: fall back to the visitor's browser language.
-  const browserLang =
-    (navigator.languages && navigator.languages[0]) || navigator.language || "en";
-  return browserLang.toLowerCase().startsWith("fr") ? "fr" : "en";
+let savedLang = null;
+try {
+  savedLang = localStorage.getItem(LANGUAGE_KEY);
+} catch {}
+if (savedLang !== "en" && savedLang !== "fr") {
+  savedLang = navigator.language.toLowerCase().startsWith("fr") ? "fr" : "en";
 }
-
-const savedLang = detectInitialLang();
 applyTranslations(savedLang);
 
-document.querySelectorAll(".lang-btn").forEach((btn) => {
+document.querySelectorAll("[data-lang]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    const lang = btn.dataset.lang || "en";
-    localStorage.setItem(LANGUAGE_KEY, lang);
-    applyTranslations(lang);
+    applyTranslations(btn.dataset.lang);
+    try {
+      localStorage.setItem(LANGUAGE_KEY, btn.dataset.lang);
+    } catch {}
   });
 });
 
-const navEl = document.querySelector(".nav");
-const navToggle = document.querySelector(".nav-toggle");
-if (navEl && navToggle) {
-  const setOpen = (open) => {
-    navEl.classList.toggle("is-open", open);
-    navToggle.setAttribute("aria-expanded", String(open));
-  };
-
-  navToggle.addEventListener("click", () => {
-    setOpen(!navEl.classList.contains("is-open"));
-  });
-
-  const navLinks = document.getElementById("primary-nav");
-  if (navLinks) {
-    navLinks.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        setOpen(false);
-      }
-    });
-  }
-}
-
-const revealElements = document.querySelectorAll(".reveal");
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0 }
-);
-
-revealElements.forEach((el) => observer.observe(el));
-
-// Scroll-spy: highlight the nav link for the section currently in view.
-// Matches the "#fragment" of any nav link (works for same-page "#x" links on
-// the home page and cross-page "index.html#x" links on the profile page), then
-// only observes sections whose id actually exists on the current page.
-const spyLinks = document.querySelectorAll('.nav-links a[href*="#"]');
-if (spyLinks.length) {
-  const linkFor = {};
-  spyLinks.forEach((link) => {
-    const id = link.getAttribute("href").split("#")[1];
-    if (id) {
-      linkFor[id] = link;
-    }
-  });
-
-  const spy = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-        const link = linkFor[entry.target.id];
-        if (!link) {
-          return;
-        }
-        spyLinks.forEach((other) => other.classList.remove("is-current"));
-        link.classList.add("is-current");
-      });
-    },
-    { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
-  );
-
-  Object.keys(linkFor).forEach((id) => {
-    const section = document.getElementById(id);
-    if (section) {
-      spy.observe(section);
-    }
-  });
-}
-
-function initEarthGlobe() {
+// Profile globe: the homepage's night globe, small and turning. Drag to spin it.
+(function initGlobe() {
   const canvas = document.getElementById("earthGlobe");
-  if (!canvas) {
-    return;
-  }
-
+  if (!canvas) return;
   const ctx = canvas.getContext("2d");
-  if (!ctx) {
-    return;
-  }
-
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let rotation = 0;
-  let frameHandle = 0;
-  const autoRotateSpeed = 0.0018;
-  const dragSensitivity = 0.008;
-  const tiltSensitivity = 0.004;
-  const maxTilt = (75 * Math.PI) / 180;
-  let isDragging = false;
-  let activePointerId = null;
-  let lastPointerX = 0;
-  let lastPointerY = 0;
-
-  canvas.style.cursor = "grab";
-  canvas.style.touchAction = "none";
-
-  let centerLat = (15 * Math.PI) / 180;
-
-  const countries = [
-    { name: "Singapore", lat: 1.3521, lon: 103.8198 },
-    { name: "Vietnam", lat: 14.0583, lon: 108.2772 },
-    { name: "Australia", lat: -35.2809, lon: 149.13 },
-    { name: "France", lat: 48.8566, lon: 2.3522 },
-    { name: "Canada", lat: 45.4215, lon: -75.6972 },
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const RAD = Math.PI / 180;
+  const vec = (lon, lat) => [
+    Math.cos(lat * RAD) * Math.cos(lon * RAD),
+    Math.cos(lat * RAD) * Math.sin(lon * RAD),
+    Math.sin(lat * RAD),
   ];
-
-  let worldFeatures = [];
-
-  const fallbackContinents = [
-    [
-      [71, -156], [64, -110], [53, -95], [49, -125], [31, -117], [23, -103], [9, -86],
-      [20, -74], [36, -83], [47, -67], [57, -63], [67, -90],
-    ],
-    [
-      [59, -10], [56, 8], [52, 22], [48, 36], [43, 44], [41, 30], [38, 14], [45, 2],
-    ],
-    [
-      [37, -17], [32, 4], [19, 17], [5, 10], [-14, 16], [-35, 18], [-27, 32], [5, 39],
-      [20, 45], [33, 34],
-    ],
-    [
-      [70, 40], [59, 78], [50, 116], [44, 141], [30, 120], [15, 105], [7, 77], [24, 58],
-      [39, 55], [50, 62], [58, 52],
-    ],
-    [
-      [-11, 114], [-24, 113], [-34, 132], [-28, 152], [-18, 147],
-    ],
+  const STOPS = [
+    ["singapore", vec(103.82, 1.35), 14],
+    ["vietnam", vec(108.28, 14.06), -12],
+    ["australia", vec(149.13, -35.28), 12],
+    ["france", vec(5.37, 43.3), 12],
+    ["montreal", vec(-73.57, 45.5), 12],
   ];
-
-  function project(latDeg, lonDeg, radius) {
-    const lat = (latDeg * Math.PI) / 180;
-    const lon = (lonDeg * Math.PI) / 180;
-    const deltaLon = lon - rotation;
-    const sinLat = Math.sin(lat);
-    const cosLat = Math.cos(lat);
-    const cosDeltaLon = Math.cos(deltaLon);
-    const sinCenterLat = Math.sin(centerLat);
-    const cosCenterLat = Math.cos(centerLat);
-    const visibility = sinCenterLat * sinLat + cosCenterLat * cosLat * cosDeltaLon;
-
-    if (visibility <= 0) {
-      return null;
+  const land = ((window.WORLD_GEOJSON || {}).features || []).flatMap(({ geometry }) =>
+    (geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates).map((rings) =>
+      rings[0].map(([lon, lat]) => vec(lon, lat))
+    )
+  );
+  // The route, as points along the great circles between the stops.
+  const track = [];
+  STOPS.slice(1).forEach(([, b], i) => {
+    const a = STOPS[i][1];
+    const angle = Math.acos(a[0] * b[0] + a[1] * b[1] + a[2] * b[2]);
+    for (let k = 0; k <= 48; k += 1) {
+      const wa = Math.sin((1 - k / 48) * angle) / Math.sin(angle);
+      const wb = Math.sin((k / 48) * angle) / Math.sin(angle);
+      track.push(a.map((v, j) => v * wa + b[j] * wb));
     }
+  });
 
-    return {
-      x: radius * cosLat * Math.sin(deltaLon),
-      y: -radius * (cosCenterLat * sinLat - sinCenterLat * cosLat * cosDeltaLon),
-      visibility,
-    };
-  }
+  let lon = 112;
+  let lat = 12;
+  let grab = null;
 
-  function drawGraticule(radius) {
-    ctx.strokeStyle = "rgba(239, 247, 255, 0.14)";
-    ctx.lineWidth = 1;
+  function draw() {
+    const size = canvas.clientWidth;
+    if (!size) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(size * dpr)) {
+      canvas.width = canvas.height = Math.round(size * dpr);
+    }
+    const c = size / 2;
+    const R = size * 0.41;
+    const [fx, fy, fz] = vec(lon, lat);
+    const rx = -Math.sin(lon * RAD);
+    const ry = Math.cos(lon * RAD);
+    const ux = -Math.sin(lat * RAD) * Math.cos(lon * RAD);
+    const uy = -Math.sin(lat * RAD) * Math.sin(lon * RAD);
+    const uz = Math.cos(lat * RAD);
+    const depth = (v) => v[0] * fx + v[1] * fy + v[2] * fz;
+    const px = (v) => v[0] * rx + v[1] * ry;
+    const py = (v) => v[0] * ux + v[1] * uy + v[2] * uz;
 
-    for (let lat = -60; lat <= 60; lat += 30) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+    const dawn = ctx.createRadialGradient(c, c, R * 0.98, c, c, c);
+    dawn.addColorStop(0, "rgba(255,150,40,0.55)");
+    dawn.addColorStop(0.35, "rgba(230,110,30,0.16)");
+    dawn.addColorStop(1, "rgba(230,110,30,0)");
+    ctx.fillStyle = dawn;
+    ctx.fillRect(0, 0, size, size);
+    ctx.beginPath();
+    ctx.arc(c, c, R, 0, Math.PI * 2);
+    ctx.fillStyle = "#100d08";
+    ctx.fill();
+
+    ctx.lineJoin = ctx.lineCap = "round";
+    ctx.fillStyle = "rgba(255,178,36,0.17)";
+    ctx.strokeStyle = "rgba(255,200,110,0.5)";
+    ctx.lineWidth = 0.8;
+    land.forEach((ring) => {
+      let any = false;
       ctx.beginPath();
-      let started = false;
-      for (let lon = -180; lon <= 180; lon += 4) {
-        const p = project(lat, lon, radius);
-        if (!p) {
-          started = false;
-          continue;
-        }
-        const px = canvas.width / 2 + p.x;
-        const py = canvas.height / 2 + p.y;
-        if (!started) {
-          ctx.moveTo(px, py);
-          started = true;
+      ring.forEach((v) => {
+        let x = px(v);
+        let y = py(v);
+        if (depth(v) > 0) {
+          any = true;
         } else {
-          ctx.lineTo(px, py);
+          // Past the horizon: slide the point onto the edge so shapes stay closed.
+          const l = Math.hypot(x, y) || 1;
+          x /= l;
+          y /= l;
         }
-      }
-      ctx.stroke();
-    }
-
-    for (let lon = -150; lon <= 180; lon += 30) {
-      ctx.beginPath();
-      let started = false;
-      for (let lat = -85; lat <= 85; lat += 3) {
-        const p = project(lat, lon, radius);
-        if (!p) {
-          started = false;
-          continue;
-        }
-        const px = canvas.width / 2 + p.x;
-        const py = canvas.height / 2 + p.y;
-        if (!started) {
-          ctx.moveTo(px, py);
-          started = true;
-        } else {
-          ctx.lineTo(px, py);
-        }
-      }
-      ctx.stroke();
-    }
-  }
-
-  function drawVisibleRingPath(ring, radius) {
-    let hasStroke = false;
-    let segmentOpen = false;
-
-    ring.forEach(([lon, lat]) => {
-      const p = project(lat, lon, radius);
-      if (!p || p.visibility <= 0) {
-        segmentOpen = false;
-        return;
-      }
-
-      const px = canvas.width / 2 + p.x;
-      const py = canvas.height / 2 + p.y;
-      if (!segmentOpen) {
-        ctx.moveTo(px, py);
-        segmentOpen = true;
-        hasStroke = true;
-      } else {
-        ctx.lineTo(px, py);
-      }
-    });
-
-    return hasStroke;
-  }
-
-  function drawRealCountryOutlines(radius) {
-    if (!worldFeatures.length) {
-      return false;
-    }
-
-    ctx.strokeStyle = "rgba(98, 208, 149, 0.9)";
-    ctx.lineWidth = Math.max(0.8, canvas.width * 0.0028);
-
-    worldFeatures.forEach((feature) => {
-      const geometry = feature.geometry;
-      if (!geometry) {
-        return;
-      }
-
-      if (geometry.type === "Polygon") {
-        ctx.beginPath();
-        let hasPath = false;
-        geometry.coordinates.forEach((ring) => {
-          if (drawVisibleRingPath(ring, radius)) {
-            hasPath = true;
-          }
-        });
-        if (hasPath) {
-          ctx.stroke();
-        }
-        return;
-      }
-
-      if (geometry.type === "MultiPolygon") {
-        geometry.coordinates.forEach((polygon) => {
-          ctx.beginPath();
-          let hasPath = false;
-          polygon.forEach((ring) => {
-            if (drawVisibleRingPath(ring, radius)) {
-              hasPath = true;
-            }
-          });
-          if (hasPath) {
-            ctx.stroke();
-          }
-        });
-      }
-    });
-
-    return true;
-  }
-
-  function drawFallbackContinents(radius) {
-    ctx.fillStyle = "rgba(42, 139, 99, 0.82)";
-    ctx.strokeStyle = "rgba(172, 234, 204, 0.3)";
-    ctx.lineWidth = 1;
-
-    fallbackContinents.forEach((shape) => {
-      ctx.beginPath();
-      let started = false;
-      shape.forEach(([lat, lon]) => {
-        const p = project(lat, lon, radius);
-        if (!p) {
-          return;
-        }
-
-        const px = canvas.width / 2 + p.x;
-        const py = canvas.height / 2 + p.y;
-        if (!started) {
-          ctx.moveTo(px, py);
-          started = true;
-        } else {
-          ctx.lineTo(px, py);
-        }
+        ctx.lineTo(c + R * x, c - R * y);
       });
-
-      if (started) {
+      if (any) {
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
       }
     });
-  }
 
-  function loadWorldGeometry() {
-    // GeoJSON is bundled as a <script> (assets/world-geo.js) that sets
-    // window.WORLD_GEOJSON. Loading it this way works both over http and
-    // when the page is opened directly from disk (file://), unlike fetch().
-    const data = window.WORLD_GEOJSON;
-    if (data && Array.isArray(data.features)) {
-      worldFeatures = data.features;
-      drawGlobe();
-    } else {
-      // Keep fallback continent rendering if the geometry is unavailable.
-      console.warn("World geometry unavailable, using fallback land shapes.");
-    }
-  }
+    ctx.beginPath();
+    let open = false;
+    track.forEach((v) => {
+      const seen = depth(v) > 0;
+      if (seen) ctx[open ? "lineTo" : "moveTo"](c + R * px(v), c - R * py(v));
+      open = seen;
+    });
+    ctx.strokeStyle = "#ffb224";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
 
-  function drawCountryDots(radius) {
-    countries.forEach((country) => {
-      const p = project(country.lat, country.lon, radius);
-      if (!p) {
-        return;
-      }
-
-      const px = canvas.width / 2 + p.x;
-      const py = canvas.height / 2 + p.y;
-
+    ctx.font = '600 15px "Space Grotesk", sans-serif';
+    ctx.textBaseline = "middle";
+    STOPS.forEach(([name, v, lift]) => {
+      if (depth(v) < 0.08) return;
+      const x = c + R * px(v);
+      const y = c - R * py(v);
       ctx.beginPath();
-      ctx.fillStyle = "rgba(253, 224, 71, 0.98)";
-      ctx.arc(px, py, 4, 0, Math.PI * 2);
+      ctx.arc(x, y, 5, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffb224";
       ctx.fill();
-
-      ctx.beginPath();
-      ctx.strokeStyle = "rgba(253, 224, 71, 0.45)";
-      ctx.lineWidth = 2;
-      ctx.arc(px, py, 7, 0, Math.PI * 2);
-      ctx.stroke();
-
-      const labelOffset = p.x >= 0 ? 10 : -10;
-      const labelX = px + labelOffset;
-      const labelY = py - 10;
-
-      ctx.font = `${Math.max(10, canvas.width * 0.028)}px "Sora", sans-serif`;
-      ctx.textAlign = p.x >= 0 ? "left" : "right";
-      ctx.textBaseline = "middle";
-
-      const textWidth = ctx.measureText(country.name).width;
-      const paddingX = 5;
-      const boxWidth = textWidth + paddingX * 2;
-      const boxHeight = Math.max(14, canvas.width * 0.04);
-      const boxLeft = p.x >= 0 ? labelX - paddingX : labelX - boxWidth + paddingX;
-      const boxTop = labelY - boxHeight / 2;
-
-      ctx.fillStyle = "rgba(6, 20, 33, 0.75)";
-      ctx.fillRect(boxLeft, boxTop, boxWidth, boxHeight);
-
-      ctx.fillStyle = "rgba(239, 247, 255, 0.95)";
-      ctx.fillText(country.name, labelX, labelY);
+      const left = x > size * 0.66;
+      ctx.textAlign = left ? "right" : "left";
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#100d08";
+      ctx.strokeText(tr("place." + name), x + (left ? -12 : 12), y + lift);
+      ctx.fillStyle = "#f5efe4";
+      ctx.fillText(tr("place." + name), x + (left ? -12 : 12), y + lift);
     });
   }
 
-  function drawGlobe() {
-    const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    const size = Math.min(rect.width, rect.height);
-    const target = Math.max(1, Math.floor(size * dpr));
-
-    if (canvas.width !== target || canvas.height !== target) {
-      canvas.width = target;
-      canvas.height = target;
-    }
-
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    const radius = canvas.width * 0.46;
-    const cx = canvas.width / 2;
-    const cy = canvas.height / 2;
-
-    const oceanGradient = ctx.createRadialGradient(
-      cx - radius * 0.35,
-      cy - radius * 0.4,
-      radius * 0.1,
-      cx,
-      cy,
-      radius
-    );
-    oceanGradient.addColorStop(0, "#5ec4ff");
-    oceanGradient.addColorStop(0.5, "#1178b6");
-    oceanGradient.addColorStop(1, "#0a2f4d");
-
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-    ctx.fillStyle = oceanGradient;
-    ctx.fill();
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-    ctx.clip();
-
-    drawGraticule(radius);
-    const hasRealOutlines = drawRealCountryOutlines(radius);
-    if (!hasRealOutlines) {
-      drawFallbackContinents(radius);
-    }
-    drawCountryDots(radius);
-
-    const shadeGradient = ctx.createRadialGradient(
-      cx + radius * 0.55,
-      cy - radius * 0.2,
-      radius * 0.25,
-      cx,
-      cy,
-      radius * 1.2
-    );
-    shadeGradient.addColorStop(0, "rgba(255, 255, 255, 0)");
-    shadeGradient.addColorStop(1, "rgba(0, 0, 0, 0.44)");
-    ctx.fillStyle = shadeGradient;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.restore();
-
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(239, 247, 255, 0.34)";
-    ctx.lineWidth = Math.max(1, canvas.width * 0.006);
-    ctx.stroke();
+  let visible = false;
+  let frame = 0;
+  let last = 0;
+  function tick(now) {
+    frame = visible && !reduced.matches ? requestAnimationFrame(tick) : 0;
+    if (now - last < 30) return; // about 30 frames a second is enough here
+    if (!grab) lon += Math.min(now - last, 60) * 0.006;
+    last = now;
+    draw();
   }
+  new IntersectionObserver((entries) => {
+    visible = entries[entries.length - 1].isIntersecting;
+    if (visible && !frame) frame = requestAnimationFrame(tick);
+  }).observe(canvas);
 
-  let running = false;
-  let lastFrameTime = 0;
-  const frameInterval = 1000 / 30; // cap the globe at ~30fps to save CPU
-
-  function renderFrame(now) {
-    if (!running) {
-      return;
-    }
-    frameHandle = window.requestAnimationFrame(renderFrame);
-
-    if (!lastFrameTime) {
-      lastFrameTime = now;
-    }
-    const elapsed = now - lastFrameTime;
-    if (elapsed < frameInterval) {
-      return;
-    }
-    lastFrameTime = now - (elapsed % frameInterval);
-
-    if (!isDragging) {
-      // Advance by real elapsed time so speed is independent of frame rate.
-      rotation += autoRotateSpeed * (elapsed / 16.6667);
-    }
-    drawGlobe();
-  }
-
-  function startGlobe() {
-    if (running || prefersReducedMotion) {
-      return;
-    }
-    running = true;
-    lastFrameTime = 0;
-    frameHandle = window.requestAnimationFrame(renderFrame);
-  }
-
-  function stopGlobe() {
-    running = false;
-    if (frameHandle) {
-      window.cancelAnimationFrame(frameHandle);
-      frameHandle = 0;
-    }
-  }
-
-  function onPointerDown(event) {
-    isDragging = true;
-    activePointerId = event.pointerId;
-    lastPointerX = event.clientX;
-    lastPointerY = event.clientY;
-    canvas.style.cursor = "grabbing";
-    canvas.setPointerCapture(event.pointerId);
-  }
-
-  function onPointerMove(event) {
-    if (!isDragging || event.pointerId !== activePointerId) {
-      return;
-    }
-
-    const deltaX = event.clientX - lastPointerX;
-    const deltaY = event.clientY - lastPointerY;
-    lastPointerX = event.clientX;
-    lastPointerY = event.clientY;
-    rotation -= deltaX * dragSensitivity;
-    centerLat += deltaY * tiltSensitivity;
-    centerLat = Math.max(-maxTilt, Math.min(maxTilt, centerLat));
-
-    if (prefersReducedMotion) {
-      drawGlobe();
-    }
-  }
-
-  function endPointerDrag(event) {
-    if (event.pointerId !== activePointerId) {
-      return;
-    }
-
-    isDragging = false;
-    activePointerId = null;
-    canvas.style.cursor = "grab";
-    canvas.releasePointerCapture(event.pointerId);
-  }
-
-  drawGlobe();
-  loadWorldGeometry();
-
-  // Only animate while the globe is actually visible on screen — this stops
-  // the per-frame world redraw from burning CPU while reading the rest of the page.
-  if ("IntersectionObserver" in window) {
-    const visibilityObserver = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          startGlobe();
-        } else {
-          stopGlobe();
-        }
-      },
-      { threshold: 0.05 }
-    );
-    visibilityObserver.observe(canvas);
-  } else {
-    startGlobe();
-  }
-
-  canvas.addEventListener("pointerdown", onPointerDown);
-  canvas.addEventListener("pointermove", onPointerMove);
-  canvas.addEventListener("pointerup", endPointerDrag);
-  canvas.addEventListener("pointercancel", endPointerDrag);
-
-  window.addEventListener("resize", drawGlobe);
-  window.addEventListener("pagehide", () => {
-    stopGlobe();
-
-    canvas.removeEventListener("pointerdown", onPointerDown);
-    canvas.removeEventListener("pointermove", onPointerMove);
-    canvas.removeEventListener("pointerup", endPointerDrag);
-    canvas.removeEventListener("pointercancel", endPointerDrag);
+  canvas.addEventListener("pointerdown", (e) => {
+    grab = [e.clientX, e.clientY];
+    canvas.setPointerCapture(e.pointerId);
   });
-}
-
-initEarthGlobe();
-
-// --- Scroll progress bar ---
-(function () {
-  const bar = document.createElement("div");
-  bar.className = "scroll-progress";
-  bar.setAttribute("aria-hidden", "true");
-  document.body.appendChild(bar);
-  const update = () => {
-    const doc = document.documentElement;
-    const max = doc.scrollHeight - doc.clientHeight;
-    bar.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + "%";
-  };
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update, { passive: true });
-  update();
+  canvas.addEventListener("pointermove", (e) => {
+    if (!grab) return;
+    lon -= (e.clientX - grab[0]) * 0.3;
+    lat = Math.max(-70, Math.min(70, lat + (e.clientY - grab[1]) * 0.2));
+    grab = [e.clientX, e.clientY];
+    if (reduced.matches) draw();
+  });
+  ["pointerup", "pointercancel"].forEach((type) => canvas.addEventListener(type, () => (grab = null)));
+  addEventListener("resize", draw);
+  new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ["lang"] });
+  document.fonts.ready.then(draw);
 })();
 
-// --- Light/dark theme toggle (button injected next to the language toggle) ---
-(function () {
-  const root = document.documentElement;
-  const host = document.querySelector(".lang-toggle");
-  if (!host) {
-    return;
-  }
-  const moon =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
-  const sun =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "theme-btn";
-  btn.setAttribute("aria-label", "Toggle light or dark theme");
-  const sync = () => {
-    const isLight = root.getAttribute("data-theme") === "light";
-    btn.innerHTML = isLight ? sun : moon;
-    btn.setAttribute("aria-pressed", String(isLight));
+// Live list of recent repositories (projects.html).
+(function initRepos() {
+  const list = document.getElementById("github-repos");
+  if (!list) return;
+  const make = (tag, text, cls) => {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
   };
-  btn.addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-    root.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch (e) {}
-    sync();
-  });
-  sync();
-  host.appendChild(btn);
-})();
-
-// --- Live GitHub repositories (only where a #github-repos container exists) ---
-(function () {
-  const container = document.getElementById("github-repos");
-  if (!container) {
-    return;
-  }
-  const esc = (s) =>
-    String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const link = (href, key) => {
+    const a = make("a", tr(key));
+    a.href = href;
+    a.dataset.i18n = key;
+    return a;
+  };
   fetch("https://api.github.com/users/Arjouan/repos?sort=updated&per_page=6")
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((repos) => {
-      if (!Array.isArray(repos) || !repos.length) {
-        container.innerHTML = '<p class="muted">No public repositories to show yet.</p>';
-        return;
-      }
-      container.innerHTML = repos
-        .map((repo) => {
-          const desc = repo.description ? "<p>" + esc(repo.description) + "</p>" : "";
-          const lang = repo.language ? esc(repo.language) : "";
-          const stars = repo.stargazers_count ? " · ★ " + repo.stargazers_count : "";
-          return (
-            '<article class="card">' +
-            "<h3>" + esc(repo.name) + "</h3>" +
-            desc +
-            '<p class="meta">' + lang + stars + "</p>" +
-            '<div class="card-links"><a href="' + repo.html_url +
-            '" target="_blank" rel="noreferrer">' + tr("common.repoLink", "Repository") + "</a></div>" +
-            "</article>"
-          );
+      list.replaceChildren(
+        ...repos.map((repo) => {
+          const row = make("article", "", "row");
+          const text = make("div");
+          if (repo.description) text.append(make("p", repo.description));
+          if (repo.language) text.append(make("p", repo.language, "tools"));
+          row.append(make("h3", repo.name), text, link(repo.html_url, "common.repoLink"));
+          return row;
         })
-        .join("");
+      );
     })
     .catch(() => {
-      container.innerHTML =
-        '<p class="muted">Couldn\'t load repositories right now — visit <a href="https://github.com/Arjouan" target="_blank" rel="noreferrer">github.com/Arjouan</a>.</p>';
+      const note = make("p", tr("githubPage.error"));
+      note.dataset.i18n = "githubPage.error";
+      list.replaceChildren(note, link("https://github.com/Arjouan", "githubPage.all"));
     });
 })();
 
-// --- Contact form (Web3Forms) ---
-(function () {
-  const form = document.getElementById("contact-form");
-  if (!form) {
-    return;
-  }
-  const status = form.querySelector(".form-status");
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    status.className = "form-status";
-    status.textContent = tr("form.sending", "Sending…");
-    const data = Object.fromEntries(new FormData(form).entries());
-    fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(data),
-    })
-      .then((r) => r.json())
-      .then((res) => {
-        if (res.success) {
-          status.textContent = tr("form.success", "Thanks — your message has been sent!");
-          status.classList.add("is-success");
-          form.reset();
-        } else {
-          status.textContent = tr("form.error", "Something went wrong. Please email me directly.");
-          status.classList.add("is-error");
-        }
-      })
-      .catch(() => {
-        status.textContent = tr("form.error", "Something went wrong. Please email me directly.");
-        status.classList.add("is-error");
-      });
-  });
-})();
-
-// --- Copy-to-clipboard email ---
-(function () {
-  const btn = document.querySelector(".copy-email");
-  if (!btn) {
-    return;
-  }
-  const label = btn.querySelector(".copy-email-label");
-  const email = btn.dataset.email || "";
-  let timer;
-  const confirm = () => {
-    if (label) {
-      label.textContent = tr("contact.copied", "Copied!");
-    }
-    window.clearTimeout(timer);
-    timer = window.setTimeout(() => {
-      if (label) {
-        label.textContent = tr("contact.copyEmail", "Copy email");
-      }
-    }, 2000);
-  };
-  const legacyCopy = () => {
-    const ta = document.createElement("textarea");
-    ta.value = email;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "absolute";
-    ta.style.left = "-9999px";
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand("copy");
-    } catch (e) {}
-    document.body.removeChild(ta);
-    confirm();
-  };
-  btn.addEventListener("click", () => {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(confirm).catch(legacyCopy);
-    } else {
-      legacyCopy();
-    }
-  });
-})();
-
-// --- Plane transition into the detailed profile (once per session) ---
-(function () {
-  const links = document.querySelectorAll('a[href="profile.html"]');
-  if (!links.length) {
-    return;
-  }
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return; // respect reduced motion — navigate normally
-  }
-  let alreadyFlown = false;
-  try {
-    alreadyFlown = sessionStorage.getItem("planeShown") === "1";
-  } catch (e) {}
-  if (alreadyFlown) {
-    return; // only play once per browsing session
-  }
-
-  const planeSvg =
-    '<div class="plane-fly">' +
-    '<div class="plane3d">' +
-    '<span class="wing wing-l"></span>' +
-    '<span class="wing wing-r"></span>' +
-    '</div></div>';
-
-  links.forEach((link) => {
-    link.addEventListener("click", (event) => {
-      // Let modified clicks (open in new tab, etc.) behave normally.
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) {
-        return;
-      }
-      event.preventDefault();
-      const href = link.getAttribute("href");
-      try {
-        sessionStorage.setItem("planeShown", "1");
-      } catch (e) {}
-
-      const overlay = document.createElement("div");
-      overlay.className = "plane-transition";
-      overlay.setAttribute("aria-hidden", "true");
-      overlay.innerHTML = planeSvg;
-      document.body.appendChild(overlay);
-      window.requestAnimationFrame(() => overlay.classList.add("is-active"));
-
-      window.setTimeout(() => {
-        window.location.href = href;
-      }, 1750);
-    });
-  });
-})();
-
-// --- Service worker (PWA). Only registers in a secure context (https/localhost). ---
-(function () {
-  if (!("serviceWorker" in navigator)) {
-    return;
-  }
-  if (location.protocol !== "https:" && location.hostname !== "localhost") {
-    return;
-  }
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
-  });
-})();
+// Offline cache (https or localhost only).
+if ("serviceWorker" in navigator && isSecureContext) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}

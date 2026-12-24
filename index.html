@@ -3,19 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#061421" />
-  <script>
-    document.documentElement.classList.add("js");
-    try {
-      if (localStorage.getItem("introSeen")) {
-        document.documentElement.classList.add("intro-seen");
-      }
-      var theme = localStorage.getItem("theme") || "dark";
-      document.documentElement.setAttribute("data-theme", theme);
-    } catch (e) {}
-  </script>
-  <meta name="description" content="Arnaud Jouan - engineering student moving into product ownership: internships, projects, leadership and contact." data-i18n="meta.description.portfolio" data-i18n-attr="content" />
-  <title data-i18n="meta.title.portfolio">Arnaud Jouan | Portfolio</title>
+  <meta name="theme-color" content="#0b0a08" />
+  <meta name="description" content="Arnaud Jouan - software engineer with product ownership experience: projects, internships, leadership and contact." />
+  <title>Arnaud Jouan | Portfolio</title>
 
   <!-- Favicons -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -29,13 +19,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://arjouan.github.io/Portfolio/" />
   <meta property="og:title" content="Arnaud Jouan | Portfolio" />
-  <meta property="og:description" content="Engineering student moving into product ownership, with a background in software development and business leadership." />
+  <meta property="og:description" content="Software engineer with product ownership experience: production Java, Rust and TypeScript projects, and business leadership." />
   <meta property="og:image" content="https://arjouan.github.io/Portfolio/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Arnaud Jouan | Portfolio" />
-  <meta name="twitter:description" content="Engineering student moving into product ownership, with a background in software development and business leadership." />
+  <meta name="twitter:description" content="Software engineer with product ownership experience: production Java, Rust and TypeScript projects, and business leadership." />
   <meta name="twitter:image" content="https://arjouan.github.io/Portfolio/assets/og-image.png" />
 
   <!-- Structured data so search engines understand who this page is about. -->
@@ -46,7 +36,7 @@
     "name": "Arnaud Jouan",
     "url": "https://arjouan.github.io/Portfolio/",
     "image": "https://arjouan.github.io/Portfolio/assets/og-image.png",
-    "jobTitle": "Engineering Student, aspiring Product Owner",
+    "jobTitle": "Software Engineering Student",
     "email": "mailto:arnaud.jouan@epitech.eu",
     "nationality": "French",
     "alumniOf": [
@@ -56,7 +46,7 @@
     "knowsLanguage": ["en", "fr", "es", "zh"],
     "sameAs": [
       "https://github.com/Arjouan",
-      "https://www.linkedin.com/in/arnaud-jouan-613a53263"
+      "https://www.linkedin.com/in/arnaudjouan"
     ]
   }
   </script>
@@ -65,247 +55,167 @@
   <link rel="preload" href="assets/fonts/xMQ9uFFYT72X5wkB_18qmnndmSdSnh2BAfO5mnuyOo1lfiQwV6-x.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home.css" />
 </head>
 <body>
-  <div class="page-loader" aria-hidden="true">
-    <div class="page-loader-badge">AJ</div>
-  </div>
+<div class="stage" id="stage"><div class="pin">
 
-  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
-
-  <header class="site-header section">
-    <nav class="nav">
-      <a href="#top" class="brand">AJ</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
-        <span class="nav-toggle-bar"></span>
-      </button>
-      <div class="nav-links" id="primary-nav">
-        <a href="profile.html" data-i18n="nav.detailedProfile">Detailed Profile</a>
-        <a href="#profile" data-i18n="nav.profile">Profile</a>
-        <a href="#projects" data-i18n="nav.projects">Projects</a>
-        <a href="#experience" data-i18n="nav.experience">Experience</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
+  <section class="hero" id="top">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas id="land" aria-hidden="true"></canvas>
+    <canvas id="route" aria-hidden="true"></canvas>
+    <div class="hero-ui" id="heroUi">
+      <div class="bar">
+        <nav aria-label="Main">
+          <a href="#nexum" data-t="nav.work">Work</a>
+          <a href="#internships" data-t="nav.intern">Internships</a>
+          <a href="#contact" data-t="nav.contact">Contact</a>
+          <a href="profile.html" data-t="nav.profile">Profile</a>
+        </nav>
+        <nav aria-label="Profiles">
+          <a href="https://github.com/Arjouan">GitHub</a>
+          <a href="https://www.linkedin.com/in/arnaudjouan">LinkedIn</a>
+          <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button></span>
+        </nav>
       </div>
-      <div class="lang-toggle" role="group" aria-label="Language selector">
-        <button class="lang-btn" type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
-        <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button>
-      </div>
-    </nav>
-
-    <section id="top" class="hero">
-      <p class="eyebrow" data-i18n="hero.eyebrow">Aspiring Product Owner · Engineering background</p>
       <h1>Arnaud Jouan</h1>
-      <p class="hero-text" data-i18n="hero.subtitle">
-        4th-year engineering student at EPITECH, on a one-year management exchange at McGill University. Three tech internships showed me how software gets built; launching the Marseille branch of Junior Conseil Taker showed me how it gets sold. I am now moving into product ownership: turning client needs into a backlog a development team can deliver.
-      </p>
-      <ul class="hero-stats">
-        <li><strong>5</strong><span data-i18n="stats.team">people in the Nexum product team I lead</span></li>
-        <li><strong>11</strong><span data-i18n="stats.branch">members in the Junior-Entreprise branch I founded</span></li>
-        <li><strong data-i18n="stats.clientValue">21 days</strong><span data-i18n="stats.client">to deliver a client platform, graded A</span></li>
-        <li><strong data-i18n="stats.awardValue">National award</strong><span data-i18n="stats.award">Best Engineering Study, CNJE congress 2026 (Taker, presented by ALTEN)</span></li>
-      </ul>
-      <div class="hero-actions">
-        <a class="btn btn-secondary" href="profile.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          <span data-i18n="hero.ctaProfile">Read Full Profile</span>
-        </a>
-        <a class="btn btn-secondary" href="assets/CV/CV%20Arnaud%20Jouan.pdf" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
-          <span data-i18n="profile.ctaDownload">Download CV</span>
-        </a>
-        <a class="btn btn-primary" href="https://github.com/Arjouan" target="_blank" rel="noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17 4.7 18 5 18 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-          <span data-i18n="hero.ctaGithub">GitHub</span>
-        </a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/arnaud-jouan-613a53263" target="_blank" rel="noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5V9h3v10zM6.5 7.7a1.8 1.8 0 110-3.6 1.8 1.8 0 010 3.6zM19 19h-3v-5.3c0-1.3-.5-2.1-1.6-2.1-.9 0-1.4.6-1.6 1.2-.1.2-.1.5-.1.8V19h-3V9h3v1.4c.4-.6 1.1-1.5 2.7-1.5 2 0 3.5 1.3 3.5 4.1V19z"/></svg>
-          <span data-i18n="hero.ctaLinkedin">LinkedIn</span>
-        </a>
-      </div>
-    </section>
-  </header>
-
-  <main>
-    <section id="profile" class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="profile.kicker">Who I Am</p>
-        <h2 data-i18n="profile.title">Profile</h2>
-      </div>
-      <div class="profile-grid">
-        <article class="profile-panel">
-          <h3 data-i18n="about.title">About Me</h3>
-          <p data-i18n="about.body">
-            I am aiming for Product Owner and tech project management roles. I am the Product Owner of Nexum, a five-person Epitech innovation project, and I know the developer side first-hand: I developed production Java at REACTIS Group and CPAM, and was the sole internal IT referent at BARJANE. On the business side, I founded the Marseille branch of Junior Conseil Taker and grew it to 11 members as Regional Director; during my term, Taker won the Best Engineering Study award, presented by ALTEN, at the CNJE's 2026 national summer congress (1,200 students). I also served as Vice President of the EPITECH Marseille student union (BDE). I have lived in Singapore, Vietnam, Australia, France and now Canada, and I work in English and French. I am particularly drawn to AI and cybersecurity products; at HEC Paris I co-built Milo, an AI-assisted e-health MVP pitched to investors.
-          </p>
-        </article>
-
-
-        <article class="profile-panel profile-cert-panel">
-          <h3 data-i18n="cert.homeTitle">Education and Certificates</h3>
-          <ul class="profile-list profile-cert-list">
-            <li>
-              <img class="profile-cert-logo" width="42" height="42" src="assets/logos/epitech%20logo.png" alt="EPITECH logo" loading="lazy" />
-              <span data-i18n-html="cert.item1"><strong>EPITECH</strong> - Institutional Degree in Information Technology (Bac +5) - Expected 2028</span>
-            </li>
-            <li>
-              <img class="profile-cert-logo" width="42" height="42" src="assets/logos/mcgill%20logo.png" alt="McGill University logo" loading="lazy" />
-              <span data-i18n-html="cert.item2"><strong>MCGILL UNIVERSITY</strong> - Certificate in Management (Bachelor Degree) - Expected 2027</span>
-            </li>
-            <li>
-              <img class="profile-cert-logo" width="42" height="42" src="assets/logos/HEC%20logo.png" alt="HEC logo" loading="lazy" />
-              <span data-i18n-html="cert.item3"><strong>HEC</strong> - AI Entrepreneurship Certificate - Issued 2026</span>
-            </li>
-            <li>
-              <img class="profile-cert-logo" width="42" height="42" src="assets/logos/mantu%20logo.png" alt="Mantu logo" loading="lazy" />
-              <span data-i18n-html="cert.item4"><strong>MANTU</strong> - The Mantu Manager Program (Business Acquisition) - Issued Nov 2025</span>
-            </li>
-            <li>
-              <img class="profile-cert-logo" width="42" height="42" src="assets/logos/oxford%20royal.jpg" alt="Oxford Royale logo" loading="lazy" />
-              <span data-i18n-html="cert.item5"><strong>OXFORD ROYALE ACADEMY</strong> - Academy certificate - Issued Jul 2022</span>
-            </li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section id="projects" class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="projects.kicker">Selected Work</p>
-        <h2 data-i18n="projects.title">Featured Projects</h2>
-      </div>
-      <div class="project-grid">
-        <article class="card">
-          <h3 data-i18n="proj.nexum.title">Nexum</h3>
-          <p data-i18n="proj.nexum.oneliner">A no-code control centre that switches your whole PC setup (volume, brightness, lights, apps, games) in one click. Epitech Innovative Project, built by a team of five from July 2026 to July 2027.</p>
-          <p class="meta tech-chips" data-i18n="proj.nexum.stack">Stack: Rust, Tauri 2, React, TypeScript, SQLite, GitHub Projects</p>
-          <div class="card-links">
-            <a href="projects.html#nexum" data-i18n="projectsPage.viewDetails">Project Details</a>
-            <a href="https://github.com/TeamNexum/Nexum" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
-          </div>
-        </article>
-        <article class="card">
-          <h3 data-i18n="projects.jeb.title">JEB Incubator - Survivor Seminar EPITECH</h3>
-          <p data-i18n="projects.jeb.body">Delivered in 21 days a web platform designed to showcase incubator projects and facilitate connections between startups, investors, and partners.</p>
-          <p class="meta tech-chips" data-i18n="projects.jeb.stack">Stack: Vite, Vue.js, Django, Python, Docker, GitHub Actions</p>
-          <div class="card-links">
-            <a href="projects.html#jeb" data-i18n="projectsPage.viewDetails">Project Details</a>
-          </div>
-        </article>
-        <article class="card">
-          <h3 data-i18n="proj.rtype.title">R-Type</h3>
-          <p data-i18n="proj.rtype.oneliner">Authoritative C++20 multiplayer remake of the 1987 arcade classic, built with a custom ECS and a UDP-first binary protocol.</p>
-          <p class="meta tech-chips" data-i18n="proj.rtype.stack">Stack: C++20, SFML, ECS, UDP, CMake</p>
-          <div class="card-links">
-            <a href="projects.html#rtype" data-i18n="projectsPage.viewDetails">Project Details</a>
-            <a href="https://github.com/Arjouan/rtype" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3 data-i18n="proj.area.title">AREA</h3>
-          <p data-i18n="proj.area.oneliner">Action-Reaction automation platform (IFTTT-style) connecting GitHub, Microsoft 365, Steam, and more through OAuth-driven workflows.</p>
-          <p class="meta tech-chips" data-i18n="proj.area.stack">Stack: FastAPI, Vue 3, PostgreSQL, Docker, Android</p>
-          <div class="card-links">
-            <a href="projects.html#area" data-i18n="projectsPage.viewDetails">Project Details</a>
-            <a href="https://github.com/Arjouan/area" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
-          </div>
-        </article>
-
-
-      </div>
-      <div class="card-links section-more">
-        <a href="projects.html" data-i18n="projects.seeAll">See all projects</a>
-      </div>
-    </section>
-
-    <section id="experience" class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="experience.kicker">Professional Path</p>
-        <h2 data-i18n="experience.title">Internship Highlights</h2>
-      </div>
-      <div class="timeline">
-        <article class="timeline-item">
-          <div class="timeline-head">
-            <img class="company-logo" width="78" height="78" src="assets/logos/logo_Reactis.svg" alt="REACTIS Group logo" loading="lazy" />
-            <h3>REACTIS Group</h3>
-          </div>
-          <p class="meta" data-i18n="exp1.meta">Software Developer Intern | Mar 2026 - Aug 2026 · 6 mos</p>
-          <p data-i18n="exp1.body">Worked as a developer on an aeronautical maintenance application, developing and maintaining Java features for production, writing clean and testable code, and supporting sprint delivery through code reviews and bug fixing.</p>
-          <p class="meta tech-chips" data-i18n="exp1.tools">Stack: Java, SQL, Neo4j, Python</p>
-        </article>
-
-        <article class="timeline-item">
-          <div class="timeline-head">
-            <img class="company-logo" width="78" height="78" src="assets/logos/Logo-BARJANE.svg" alt="BARJANE logo" loading="lazy" />
-            <h3>BARJANE</h3>
-          </div>
-          <p class="meta" data-i18n="exp2.meta">Internal IT Referent Intern | Sep 2025 - Feb 2026</p>
-          <p data-i18n="exp2.body">Managed internal IT operations, improved infrastructure reliability, automated recurring support tasks, and contributed to website modernization projects to improve user experience and reduce manual interventions.</p>
-          <p class="meta tech-chips" data-i18n="exp2.tools">Stack: JavaScript, HTML, CSS, SQL, Excel, WordPress</p>
-        </article>
-
-        <article class="timeline-item">
-          <div class="timeline-head">
-            <img class="company-logo" width="78" height="78" src="assets/logos/logo_CPAM.svg" alt="CPAM logo" loading="lazy" />
-            <h3>CPAM (Assurance Maladie)</h3>
-          </div>
-          <p class="meta" data-i18n="exp3.meta">Java Developer Intern | Sep 2024 - Dec 2024</p>
-          <p data-i18n="exp3.body">Participated in migrating legacy Java components to a more maintainable architecture, improved code quality through refactoring and documentation, and helped stabilize the application with targeted fixes and validation testing.</p>
-          <p class="meta tech-chips" data-i18n="exp3.tools">Stack: Java, SQL, Python, Git, SonarQube, SoapUI</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact" class="section reveal">
-      <div class="contact-card">
-        <p class="section-kicker" data-i18n="contact.kicker">Open To Opportunities</p>
-        <h2 data-i18n="contact.title">Let's build something useful.</h2>
-        <p data-i18n="contact.body">I am looking for internships and junior roles in product ownership and tech project management, ideally with international teams.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="mailto:arnaud.jouan@epitech.eu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            <span data-i18n="contact.email">Email Me</span>
-          </a>
-          <a class="btn btn-secondary" href="https://github.com/Arjouan" target="_blank" rel="noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17 4.7 18 5 18 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-            <span data-i18n="contact.github">View GitHub</span>
-          </a>
-          <a class="btn btn-secondary" href="https://www.linkedin.com/in/arnaud-jouan-613a53263" target="_blank" rel="noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5V9h3v10zM6.5 7.7a1.8 1.8 0 110-3.6 1.8 1.8 0 010 3.6zM19 19h-3v-5.3c0-1.3-.5-2.1-1.6-2.1-.9 0-1.4.6-1.6 1.2-.1.2-.1.5-.1.8V19h-3V9h3v1.4c.4-.6 1.1-1.5 2.7-1.5 2 0 3.5 1.3 3.5 4.1V19z"/></svg>
-            <span data-i18n="contact.linkedin">LinkedIn</span>
-          </a>
-          <button type="button" class="btn btn-secondary copy-email" data-email="arnaud.jouan@epitech.eu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-            <span class="copy-email-label" data-i18n="contact.copyEmail">Copy email</span>
-          </button>
-          <a class="btn btn-secondary" href="assets/arnaud-jouan.vcf" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span data-i18n="contact.vcard">Save contact</span>
-          </a>
+      <div class="hero-row">
+        <p class="role"><strong data-t="hero.lead">Software engineer who cares what gets built, and why.</strong>
+          <span data-t="hero.text">4th-year EPITECH student, on exchange at McGill in Montréal until summer 2027.</span></p>
+        <div class="actions">
+          <a class="btn btn-main" href="#nexum" data-t="hero.work">See my work</a>
+          <a class="btn" href="assets/CV/CV%20Arnaud%20Jouan%20-%20EN.pdf" data-href-en="assets/CV/CV%20Arnaud%20Jouan%20-%20EN.pdf" data-href-fr="assets/CV/CV%20Arnaud%20Jouan.pdf" download data-t="hero.cv">Download CV</a>
         </div>
-
-        <h3 data-i18n="contact.formTitle">Or send a message directly</h3>
-        <form id="contact-form" class="contact-form" novalidate>
-          <input type="hidden" name="access_key" value="0f3dcb63-96db-4162-8c72-e87cc3d8b474" />
-          <input type="hidden" name="subject" value="New message from your portfolio" />
-          <input type="checkbox" name="botcheck" style="display: none" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <input type="text" name="name" required placeholder="Name" aria-label="Name" data-i18n="form.name" data-i18n-attr="placeholder" />
-          <input type="email" name="email" required placeholder="Email" aria-label="Email" data-i18n="form.email" data-i18n-attr="placeholder" />
-          <textarea name="message" required placeholder="Message" aria-label="Message" data-i18n="form.message" data-i18n-attr="placeholder"></textarea>
-          <button type="submit" class="btn btn-primary" data-i18n="form.send">Send message</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer class="section footer">
-    <p data-i18n-html="footer.text">© <span id="year"></span> Arnaud Jouan. Built with HTML, CSS, and JavaScript.</p>
-  </footer>
+  <div class="iris" id="iris" aria-hidden="true"></div>
 
-  <script defer src="script.js"></script>
+  <section class="nexum" id="nexum" aria-labelledby="nexumTitle">
+    <canvas class="galaxy" id="galaxy" aria-hidden="true"></canvas>
+    <div class="nexum-ui">
+      <h2 id="nexumTitle">Nexum</h2>
+      <div class="side" id="side">
+        <p class="pitch"><span data-t="nx.pitch">One click sets up your whole PC. I'm Product Owner and developer in a team of five: I own the backlog and write Rust and TypeScript.</span>
+          <a href="projects.html#nexum" data-t="case">Read the case study</a></p>
+        <div class="profiles" role="group" aria-label="Try a Nexum profile" data-t-label="nx.group">
+          <button type="button" data-p="gaming" aria-pressed="true" style="--own:#b79cff">Gaming</button>
+          <button type="button" data-p="focus" aria-pressed="false" style="--own:#f0ddb0">Focus</button>
+          <button type="button" data-p="stream" aria-pressed="false" style="--own:#ff8ac8">Streaming</button>
+          <button type="button" data-p="chill" aria-pressed="false" style="--own:#ffae6b">Chill</button>
+        </div>
+      </div>
+      <div class="window" id="window">
+        <div class="screen">
+          <img class="on" data-p="gaming" src="assets/projects/nexum/home-en.webp" width="1400" height="875" alt="Nexum home screen with the Gaming profile selected" />
+          <img data-p="focus" src="assets/projects/nexum/home-focus-en.webp" width="1400" height="875" alt="" />
+          <img data-p="stream" src="assets/projects/nexum/home-stream-en.webp" width="1400" height="875" alt="" />
+          <img data-p="chill" src="assets/projects/nexum/home-chill-en.webp" width="1400" height="875" alt="" />
+        </div>
+        <dl class="readout" aria-live="polite">
+          <div><dt data-t="nx.volume">Volume</dt><dd id="rVolume">80%</dd></div>
+          <div><dt data-t="nx.screen">Screen</dt><dd id="rScreen">100%</dd></div>
+          <div><dt data-t="nx.lights">Lights</dt><dd id="rLights">Purple Night</dd></div>
+          <div><dt data-t="nx.opens">Opens</dt><dd id="rOpens">Steam</dd></div>
+        </dl>
+        <p class="note" data-t="nx.note">In the app, this changes your PC. Here, it only changes the page.</p>
+      </div>
+    </div>
+  </section>
+</div></div>
+
+<section class="meridian" id="meridian" aria-labelledby="meridianTitle"><div class="view">
+  <canvas id="chart" aria-hidden="true"></canvas>
+  <div class="ui">
+    <h2 id="meridianTitle">Meridian</h2>
+    <div class="note-card">
+      <p data-t="mer.pitch">A vessel and container management system for small shipping carriers. I build it alone, from the database schema to the web pages, with unit tests and CI.</p>
+      <p><a href="projects.html#meridian" data-t="case">Read the case study</a></p>
+      <dl class="log">
+        <dt data-t="mer.vessel">Vessel</dt><dd>MSC Oscar</dd>
+        <dt data-t="mer.voyage">Voyage</dt><dd data-t="mer.route">Singapore to Rotterdam</dd>
+        <dt data-t="mer.planned">Planned</dt><dd class="live" id="logDate">2 Sep 2026</dd>
+      </dl>
+    </div>
+    <figure class="app-shot" id="appShot">
+      <img src="assets/projects/meridian/containers.webp" width="1400" height="620" loading="lazy" alt="Meridian containers page: a table with type, status, vessel and port" data-t-alt="mer.alt" />
+      <figcaption data-t="mer.note">The app today. This chart plays a voyage from its sample data; a live map is next on the roadmap.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="rtype" id="rtype" aria-labelledby="rtypeTitle">
+  <canvas id="arcade" aria-hidden="true"></canvas>
+  <div class="ui">
+    <h2 id="rtypeTitle">R-Type</h2>
+    <div class="story">
+      <p><span data-t="rt.pitch">A multiplayer remake of the 1987 arcade game in C++20, with a custom ECS and UDP protocol. In a team of five, I built two bosses, the kamikaze enemies, and the laser and rocket weapons.</span>
+        <a href="projects.html#rtype" data-t="case">Read the case study</a></p>
+      <p class="note"><span class="fly" data-t="rt.fly">Move your pointer to fly.</span> <span data-t="rt.note">I drew this little scene for the page; it isn't footage of the game.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="more" aria-label="More projects" data-t-label="more.label">
+  <ul>
+    <li><a href="projects.html#jeb"><b>JEB Incubator</b><span data-t="more.jeb">A web platform delivered in 21 days as a team, for a client simulated by EPITECH. Graded A.</span></a></li>
+    <li><a href="projects.html#milo"><b>Milo</b><span data-t="more.milo">An e-health app that helps people with chronic diseases keep taking their medication. HEC Paris.</span></a></li>
+    <li><a href="projects.html#area"><b>AREA</b><span data-t="more.area">An automation platform that connects GitHub, Microsoft 365, Steam and more.</span></a></li>
+    <li><a href="projects.html"><b data-t="more.all">All projects</b><span data-t="more.allText">My role, the stack and the details for each one.</span></a></li>
+  </ul>
+</section>
+
+<section class="log-book" id="internships" aria-labelledby="internTitle">
+  <h2 id="internTitle" data-t="in.title">Internships</h2>
+  <article class="entry">
+    <p class="when" data-t="in.1.when">Mar - Aug 2026</p>
+    <div><h3>REACTIS Group</h3><p class="what" data-t="in.1.what">Software developer</p></div>
+    <div><p data-t="in.1.text">Built and maintained production Java features for an aeronautical maintenance application, with code reviews and bug fixing in an agile team.</p><p class="tools">Java, SQL, Neo4j, Python</p></div>
+  </article>
+  <article class="entry">
+    <p class="when" data-t="in.2.when">Sep 2025 - Feb 2026</p>
+    <div><h3>BARJANE</h3><p class="what" data-t="in.2.what">Internal IT referent</p></div>
+    <div><p data-t="in.2.text">Ran internal IT as the only IT referent: made the infrastructure more reliable, automated recurring support tasks and helped modernize the company's websites.</p><p class="tools">JavaScript, SQL, Excel, WordPress</p></div>
+  </article>
+  <article class="entry">
+    <p class="when" data-t="in.3.when">Sep - Dec 2024</p>
+    <div><h3>CPAM (Assurance Maladie)</h3><p class="what" data-t="in.3.what">Java developer</p></div>
+    <div><p data-t="in.3.text">Helped migrate legacy Java components to a more maintainable architecture, with refactoring, targeted fixes and validation testing.</p><p class="tools">Java, SQL, Python, SonarQube, SoapUI</p></div>
+  </article>
+
+  <h3 class="also" data-t="al.title">Also on board</h3>
+  <article class="entry">
+    <p class="when" data-t="al.1.when">Until summer 2027</p>
+    <div><h3>McGill University</h3><p class="what">Montréal</p></div>
+    <p data-t="al.1.text">Certificate in Management, on exchange from EPITECH, where I'm in 4th year.</p>
+  </article>
+  <article class="entry">
+    <p class="when">2026</p>
+    <div><h3>Junior Conseil Taker</h3><p class="what">Marseille</p></div>
+    <p data-t="al.2.text">I founded the Marseille branch and grew it to 11 members. Taker won Best Engineering Study at the 2026 CNJE congress, an award presented by ALTEN.</p>
+  </article>
+  <article class="entry">
+    <p class="when">2026</p>
+    <div><h3>HEC Paris</h3><p class="what" data-t="al.3.what">Certificate</p></div>
+    <p data-t="al.3.text">AI Entrepreneurship Certificate, where Milo was built.</p>
+  </article>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contactTitle">
+  <h2 id="contactTitle" data-t="co.title">Next stop: your team?</h2>
+  <p class="ask" data-t="co.text">I'm looking for software engineering internships and junior roles, ideally in teams where developers work closely with product.</p>
+  <div class="links">
+    <a class="btn btn-main" href="mailto:arnaud.jouan@epitech.eu" data-t="co.mail">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/arnaudjouan">LinkedIn</a>
+    <a class="btn" href="https://github.com/Arjouan">GitHub</a>
+    <a class="btn" href="assets/arnaud-jouan.vcf" download data-t="co.card">Save contact</a>
+  </div>
+  <p class="foot"><a href="#top" data-t="co.top">Back to Singapore</a><a href="profile.html" data-t="co.profile">Full profile</a></p>
+</section>
+
+<script defer src="assets/world-geo.js"></script>
+<script type="module" src="home.js"></script>
 
   <!-- Privacy-friendly analytics (GoatCounter). Dashboard: https://arjouan.goatcounter.com -->
   <script data-goatcounter="https://arjouan.goatcounter.com/count"

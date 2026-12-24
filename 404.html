@@ -3,17 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#061421" />
-  <script>
-    document.documentElement.classList.add("js");
-    try {
-      if (localStorage.getItem("introSeen")) {
-        document.documentElement.classList.add("intro-seen");
-      }
-      var theme = localStorage.getItem("theme") || "dark";
-      document.documentElement.setAttribute("data-theme", theme);
-    } catch (e) {}
-  </script>
+  <meta name="theme-color" content="#0b0a08" />
   <meta name="robots" content="noindex" />
   <title data-i18n="notfound.title">Page Not Found | Arnaud Jouan</title>
 
@@ -27,43 +17,27 @@
   <link rel="preload" href="/Portfolio/assets/fonts/xMQ9uFFYT72X5wkB_18qmnndmSdSnh2BAfO5mnuyOo1lfiQwV6-x.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/Portfolio/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/Portfolio/styles.css" />
+  <link rel="stylesheet" href="/Portfolio/pages.css" />
 </head>
 <body>
-  <div class="page-loader" aria-hidden="true">
-    <div class="page-loader-badge">AJ</div>
-  </div>
-
-  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
-
-  <header class="site-header section">
-    <nav class="nav">
-      <a href="/Portfolio/index.html" class="brand">AJ</a>
-      <div class="lang-toggle" role="group" aria-label="Language selector">
-        <button class="lang-btn" type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
-        <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button>
-      </div>
+<main class="page-hero lost">
+  <div class="bar">
+    <nav aria-label="Main">
+      <a href="/Portfolio/index.html" data-i18n="nav.home">Home</a>
+      <a href="/Portfolio/projects.html" data-i18n="nav.projects">Projects</a>
+      <a href="/Portfolio/profile.html" data-i18n="nav.profile">Profile</a>
+      <a href="/Portfolio/index.html#contact" data-i18n="nav.contact">Contact</a>
     </nav>
-
-    <section class="hero reveal">
-      <p class="eyebrow" data-i18n="notfound.eyebrow">404</p>
-      <h1 data-i18n="notfound.title">Page Not Found</h1>
-      <p class="hero-text" data-i18n="notfound.body">
-        The page you're looking for doesn't exist or has moved. Let's get you back on track.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/Portfolio/index.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
-          <span data-i18n="profile.ctaBack">Back to Portfolio</span>
-        </a>
-      </div>
-    </section>
-  </header>
-
-  <footer class="section footer">
-    <p data-i18n-html="footer.text"><span id="year"></span> Arnaud Jouan. Built with HTML, CSS, and JavaScript.</p>
-  </footer>
+    <nav aria-label="Profiles">
+      <a href="https://github.com/Arjouan">GitHub</a>
+      <a href="https://www.linkedin.com/in/arnaudjouan">LinkedIn</a>
+      <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button></span>
+    </nav>
+  </div>
+  <h1 data-i18n="notfound.title">Page Not Found</h1>
+  <p class="intro" data-i18n="notfound.body">The page you're looking for doesn't exist or has moved. Let's get you back on track.</p>
+  <div class="hero-links"><a class="btn btn-main" href="/Portfolio/index.html" data-i18n="nav.back">Back to the homepage</a></div>
+</main>
 
   <script defer src="/Portfolio/script.js"></script>
 

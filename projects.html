@@ -3,17 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#061421" />
-  <script>
-    document.documentElement.classList.add("js");
-    try {
-      if (localStorage.getItem("introSeen")) {
-        document.documentElement.classList.add("intro-seen");
-      }
-      var theme = localStorage.getItem("theme") || "dark";
-      document.documentElement.setAttribute("data-theme", theme);
-    } catch (e) {}
-  </script>
+  <meta name="theme-color" content="#0b0a08" />
   <meta name="description" content="A detailed look at Arnaud Jouan's EPITECH projects across all three years." data-i18n="meta.description.projects" data-i18n-attr="content" />
   <title data-i18n="meta.title.projects">Arnaud Jouan | Projects</title>
 
@@ -42,417 +32,331 @@
   <link rel="preload" href="assets/fonts/xMQ9uFFYT72X5wkB_18qmnndmSdSnh2BAfO5mnuyOo1lfiQwV6-x.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css" />
-  <style>
-    .section-block {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      backdrop-filter: blur(6px);
-      padding: 1.2rem;
-    }
-
-    .section-block h3 {
-      margin-top: 1.1rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .detail-list {
-      margin: 0.7rem 0 0;
-      padding-left: 1.1rem;
-      color: var(--muted);
-      display: grid;
-      gap: 0.4rem;
-    }
-
-    .section-block .card-links {
-      margin-top: 1.1rem;
-    }
-    .shot {
-      margin: 1rem 0 0;
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: #080808;
-    }
-
-    .shot img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .shot-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.8rem;
-      margin-top: 1.1rem;
-    }
-
-    .shot-grid .shot {
-      margin: 0;
-    }
-
-    .story-list {
-      display: grid;
-      gap: 0.7rem;
-      margin-top: 0.7rem;
-    }
-
-    .story {
-      border-left: 3px solid var(--accent-2);
-      padding: 0.2rem 0 0.2rem 0.9rem;
-    }
-
-    .story p {
-      margin: 0;
-    }
-
-    .story .meta {
-      margin-top: 0.3rem;
-    }
-  </style>
+  <link rel="stylesheet" href="pages.css" />
 </head>
 <body>
-  <div class="page-loader" aria-hidden="true">
-    <div class="page-loader-badge">AJ</div>
-  </div>
-
-  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
-
-  <header class="site-header section">
-    <nav class="nav">
-      <a href="index.html" class="brand">AJ</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
-        <span class="nav-toggle-bar"></span>
-      </button>
-      <div class="nav-links" id="primary-nav">
-        <a href="profile.html" data-i18n="nav.detailedProfile">Detailed Profile</a>
-        <a href="index.html#profile" data-i18n="nav.profile">Profile</a>
-        <a href="index.html#experience" data-i18n="nav.experience">Experience</a>
-        <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
-      </div>
-      <div class="lang-toggle" role="group" aria-label="Language selector">
-        <button class="lang-btn" type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
-        <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button>
-      </div>
+<header class="page-hero">
+  <div class="bar">
+    <nav aria-label="Main">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="projects.html" aria-current="page" data-i18n="nav.projects">Projects</a>
+      <a href="profile.html" data-i18n="nav.profile">Profile</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
+    <nav aria-label="Profiles">
+      <a href="https://github.com/Arjouan">GitHub</a>
+      <a href="https://www.linkedin.com/in/arnaudjouan">LinkedIn</a>
+      <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button></span>
+    </nav>
+  </div>
+  <h1 data-i18n="projectsPage.title">Projects</h1>
+  <p class="intro" data-i18n="projectsPage.intro">A closer look at what I've built and the parts I owned. Nexum combines product ownership and code, Meridian is my solo full-stack project, and JEB Incubator, Milo and the EPITECH projects cover web, AI and C++.</p>
+  <nav class="index" aria-label="Projects">
+    <ul>
+      <li><a href="#nexum">Nexum</a></li>
+      <li><a href="#meridian">Meridian</a></li>
+      <li><a href="#jeb">JEB Incubator</a></li>
+      <li><a href="#milo">Milo</a></li>
+      <li><a href="#hackathon">KEDGE x EPITECH</a></li>
+      <li><a href="#rtype">R-Type</a></li>
+      <li><a href="#area">AREA</a></li>
+      <li><a href="#zappy">Zappy</a></li>
+      <li><a href="#arcade">Arcade</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <section class="hero">
-      <p class="eyebrow" data-i18n="projectsPage.kicker">Selected Work</p>
-      <h1 data-i18n="projectsPage.title">Project Details</h1>
-      <p class="hero-text" data-i18n="projectsPage.intro">A closer look at the products I have led and the projects I built at EPITECH: the problem, how we prioritised, and the parts I owned. Nexum, JEB Incubator and Milo show the product side; the technical projects below show the engineering background I bring to a development team.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="index.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
-          <span data-i18n="profile.ctaBack">Back to Portfolio</span>
-        </a>
-      </div>
-    </section>
-  </header>
-
-  <main>
-    <section id="nexum" class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="projectsPage.leadKicker">Product Lead · Ongoing</p>
-        <h2 data-i18n="proj.nexum.title">Nexum</h2>
-      </div>
-      <article class="section-block">
-        <p class="muted" data-i18n="proj.nexum.oneliner">A no-code control centre that switches your whole PC setup (volume, brightness, lights, apps, games) in one click. Epitech Innovative Project, built by a team of five from July 2026 to July 2027.</p>
-        <p class="meta" data-i18n="proj.nexum.meta">Product Owner and project lead · Jul 2026 - Jul 2027 (ongoing)</p>
-        <p class="meta tech-chips" data-i18n="proj.nexum.stack">Stack: Rust, Tauri 2, React, TypeScript, SQLite, GitHub Projects</p>
-
-        <figure class="shot shot-hero">
-          <img src="assets/projects/nexum/dashboard.jpg" width="1400" height="875" alt="Nexum home screen: one card per mode, each activated in one click" loading="lazy" />
+<main>
+<section class="project flagship" id="nexum" aria-labelledby="nexumTitle">
+  <h2 id="nexumTitle" data-i18n="proj.nexum.title">Nexum</h2>
+  <figure class="shot">
+          <img src="assets/projects/nexum/home-en.webp" data-src-en="assets/projects/nexum/home-en.webp" data-src-fr="assets/projects/nexum/home-fr.webp" width="1400" height="875" alt="Nexum home screen: the Gaming profile selected, with its actions shown as a constellation" data-i18n="proj.nexum.dashboardAlt" data-i18n-attr="alt" loading="lazy" />
         </figure>
-
-        <h3 data-i18n="projectsPage.problem">The problem and who it's for</h3>
-        <p class="muted" data-i18n="proj.nexum.problem">Switching from work to gaming, streaming or a quiet evening means adjusting a dozen things by hand, and every hardware brand ships its own app. Nexum is designed around three personas: Léo, a competitive gamer who wants zero setup time; Maxime, a streamer who wants to go live in one click; and Sarah, a remote developer who wants work and personal time clearly separated.</p>
-
-        <h3 data-i18n="projectsPage.whatIBuilt">My Role</h3>
-        <p class="muted" data-i18n="proj.nexum.role">I own the roadmap, the backlog and the milestones, run the mentor follow-ups, and split the work across the team. I also contribute code on the front end and on macOS compatibility, including a local voice-command prototype.</p>
-
-        <h3 data-i18n="projectsPage.prioritise">How we prioritise</h3>
-        <ul class="detail-list">
-          <li data-i18n="proj.nexum.prio1">Every beta feature is ranked with MoSCoW: a Must blocks the beta, a Could is dropped if time runs out.</li>
-          <li data-i18n="proj.nexum.prio2">One scoping rule: 9 features that work 100% live beat 30 half-finished ones. The final jury demo has to run live, and video is not allowed.</li>
-          <li data-i18n="proj.nexum.prio3">Deliberately cut from the beta: macOS support, real RGB peripherals, marketplace payments, the full mobile app and the Epic/GOG launchers. Philips Hue stays as the one real hardware effect in the demo.</li>
-        </ul>
-
-        <h3 data-i18n="projectsPage.backlog">From the backlog</h3>
-        <div class="story-list">
-          <div class="story">
-            <p data-i18n-html="proj.nexum.story1"><strong>As Sarah</strong>, I want to build a Chill mode without writing code, so my evening setup is one click away.</p>
-            <p class="meta" data-i18n="proj.nexum.story1.ac">Acceptance: a new user creates and saves a mode with 3+ steps in under 3 minutes · the mode survives an app restart · the editor only offers allowlisted actions, so no code can be injected.</p>
-          </div>
-          <div class="story">
-            <p data-i18n-html="proj.nexum.story2"><strong>As Maxime</strong>, I want my Live mode to switch my Philips Hue lights, so my stream scene is set in one click.</p>
-            <p class="meta" data-i18n="proj.nexum.story2.ac">Acceptance: activating the mode physically changes a real Hue lamp in front of the jury · without a Hue bridge the step is flagged as incompatible, with no crash · under 2 seconds between activation and the light change.</p>
-          </div>
-          <div class="story">
-            <p data-i18n-html="proj.nexum.story3"><strong>As Léo</strong>, I want to describe a session in one sentence and get a ready-to-use mode.</p>
-            <p class="meta" data-i18n="proj.nexum.story3.ac">Acceptance: “set me up for a quiet Valorant session tonight” produces a coherent mode with valid actions · the generated mode passes the allowlist check before it can run · no AI output runs without going through validation.</p>
-          </div>
+  <div class="split">
+    <div class="ident">
+      <p class="when" data-i18n="proj.nexum.meta">Product Owner and developer · Jul 2026 - Jul 2027 (ongoing)</p>
+      <p class="tools" data-i18n="proj.nexum.stack">Rust, Tauri 2, React, TypeScript, SQLite, GitHub Projects</p>
+      <div class="card-links">
+        <a href="https://teamnexum.github.io/NexumWebsite/" target="_blank" rel="noreferrer" data-i18n="projectsPage.website">Website</a>
+      </div>
+    </div>
+    <div class="body">
+      <p class="lead" data-i18n="proj.nexum.oneliner">A no-code control centre that switches your whole PC setup (volume, brightness, lights, apps, games) in one click. Epitech Innovative Project, built by a team of five from July 2026 to July 2027.</p>
+      <h3 data-i18n="projectsPage.problem">The problem and who it's for</h3>
+      <p data-i18n="proj.nexum.problem">Switching from work to gaming, streaming or a quiet evening means adjusting a dozen things by hand, and every hardware brand ships its own app. Nexum is designed around three personas: Léo, a competitive gamer who wants zero setup time; Maxime, a streamer who wants to go live in one click; and Sarah, a remote developer who wants work and personal time clearly separated.</p>
+      <h3 data-i18n="projectsPage.whatIBuilt">My Role</h3>
+      <p data-i18n="proj.nexum.role">As Product Owner, I own the roadmap, the backlog and the milestones, and run the mentor follow-ups. As a developer, I work in Rust and TypeScript: macOS system actions (volume, brightness, media, windows), push-to-talk voice commands with local Whisper transcription, and retries and time limits for each action in the engine.</p>
+      <h3 data-i18n="projectsPage.prioritise">How we prioritise</h3>
+      <ul>
+        <li data-i18n="proj.nexum.prio1">Every beta feature is ranked with MoSCoW: a Must blocks the beta, a Could is dropped if time runs out.</li>
+        <li data-i18n="proj.nexum.prio2">One scoping rule: 9 features that work 100% live beat 30 half-finished ones. The final jury demo has to run live, and video is not allowed.</li>
+        <li data-i18n="proj.nexum.prio3">Deliberately cut from the beta: macOS support, real RGB peripherals, marketplace payments, the full mobile app and the Epic/GOG launchers. Philips Hue stays as the one real hardware effect in the demo.</li>
+      </ul>
+      <h3 data-i18n="projectsPage.backlog">From the backlog</h3>
+      <div class="story-list">
+        <div class="story">
+          <p data-i18n-html="proj.nexum.story1"><strong>As Sarah</strong>, I want to build a Chill mode without writing code, so my evening setup is one click away.</p>
+          <p class="accept" data-i18n="proj.nexum.story1.ac">Acceptance: a new user creates and saves a mode with 3+ steps in under 3 minutes · the mode survives an app restart · the editor only offers allowlisted actions, so no code can be injected.</p>
         </div>
-
-        <h3 data-i18n="projectsPage.teamWork">How the team works</h3>
-        <ul class="detail-list">
-          <li data-i18n="proj.nexum.team1">I set up the GitHub Projects board (To do, In progress, Review, Done) with four milestones that mirror the EIP phases. The backlog holds 109 issues, each with a named owner.</li>
-          <li data-i18n="proj.nexum.team2">Every task gets its own branch, and nothing reaches main without a review and one approval from another teammate.</li>
-          <li data-i18n="proj.nexum.team3">Clear ownership: one main front-end developer, two back-end developers, one business and KPI owner, and me as Product Owner.</li>
-          <li data-i18n="proj.nexum.team4">Mentor follow-ups every six weeks, each one expected to show measurable progress.</li>
-        </ul>
-
-        <h3 data-i18n="projectsPage.aiSecurity">AI and security by design</h3>
-        <ul class="detail-list">
-          <li data-i18n="proj.nexum.ai1">Mode-as-Code: users describe a mode in a sentence. The AI only returns declarative data, which is checked against an allowlist before anything runs. It never generates executable code.</li>
-          <li data-i18n="proj.nexum.ai2">Modes shared on the marketplace go through static analysis and get a risk score before anyone can import them.</li>
-          <li data-i18n="proj.nexum.ai3">For voice commands I chose local Whisper transcription: free, offline, and no audio ever leaves the user's computer.</li>
-        </ul>
-
-        <div class="shot-grid">
-          <figure class="shot"><img src="assets/projects/nexum/studio.jpg" width="1400" height="875" alt="Studio: the no-code mode editor" loading="lazy" /></figure>
-          <figure class="shot"><img src="assets/projects/nexum/rules.jpg" width="1400" height="875" alt="Rules: an automation that switches to Chill at 18:00" loading="lazy" /></figure>
-          <figure class="shot"><img src="assets/projects/nexum/marketplace.jpg" width="1400" height="875" alt="Discover: shared modes, each with a risk level" loading="lazy" /></figure>
+        <div class="story">
+          <p data-i18n-html="proj.nexum.story2"><strong>As Maxime</strong>, I want my Live mode to switch my Philips Hue lights, so my stream scene is set in one click.</p>
+          <p class="accept" data-i18n="proj.nexum.story2.ac">Acceptance: activating the mode physically changes a real Hue lamp in front of the jury · without a Hue bridge the step is flagged as incompatible, with no crash · under 2 seconds between activation and the light change.</p>
         </div>
-
-        <h3 data-i18n="projectsPage.status">Where it stands</h3>
-        <p class="muted" data-i18n="proj.nexum.status">Phase 0 (foundations and market validation) runs until October 2026: the core app works and user interviews are starting. The first beta test plan is due in February 2027, and the live jury demo is in July 2027.</p>
-
-        <div class="card-links">
-          <a href="https://github.com/TeamNexum/Nexum" target="_blank" rel="noreferrer" data-i18n="projectsPage.viewRepo">View Repository</a>
-          <a href="https://teamnexum.github.io/NexumWebsite/" target="_blank" rel="noreferrer" data-i18n="projectsPage.website">Website</a>
+        <div class="story">
+          <p data-i18n-html="proj.nexum.story3"><strong>As Léo</strong>, I want to describe a session in one sentence and get a ready-to-use mode.</p>
+          <p class="accept" data-i18n="proj.nexum.story3.ac">Acceptance: “set me up for a quiet Valorant session tonight” produces a coherent mode with valid actions · the generated mode passes the allowlist check before it can run · no AI output runs without going through validation.</p>
         </div>
-      </article>
-    </section>
-
-    <section id="jeb" class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="projectsPage.clientKicker">Client Project</p>
-        <h2 data-i18n="projects.jeb.title">JEB Incubator - Survivor Seminar EPITECH</h2>
       </div>
-      <article class="section-block">
-        <p class="muted" data-i18n="projects.jeb.body">Delivered in 21 days a web platform designed to showcase incubator projects and facilitate connections between startups, investors, and partners.</p>
-        <p class="meta" data-i18n="projects.jeb.meta">Sep 2025 · Associated with EPITECH - European Institute of Technology</p>
-        <p class="meta tech-chips" data-i18n="projects.jeb.stack">Stack: Vite, Vue.js, Django, Python, Docker, GitHub Actions</p>
-
-        <h3 data-i18n="projectsPage.whatIBuilt">My Role</h3>
-        <ul class="detail-list">
-          <li data-i18n="projects.jeb.detail4">Worked in agile mode with continuous client feedback and evolving requirements on features, priorities, and design.</li>
-          <li data-i18n="projects.jeb.detail1">Built project catalog pages, startup spaces, internal messaging, news, and event calendar features.</li>
-          <li data-i18n="projects.jeb.detail2">Implemented a full backend with CRUD operations and synchronized database integration with an existing API.</li>
-          <li data-i18n="projects.jeb.detail3">Developed a responsive, accessibility-focused frontend and an admin back-office for content, user, and statistics management.</li>
-        </ul>
-
-        <h3 data-i18n="projectsPage.results">Results</h3>
-        <ul class="detail-list">
-          <li data-i18n="projects.jeb.impact1">Grade A for the project delivery.</li>
-          <li data-i18n="projects.jeb.impact2">Functional solution delivered within a short timeline.</li>
-          <li data-i18n="projects.jeb.impact3">Strengthened fullstack, UX/UI, client management, and agile collaboration skills.</li>
-        </ul>
-      </article>
-    </section>
-
-    <section id="milo" class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="projectsPage.aiKicker">AI Product · HEC Paris</p>
-        <h2 data-i18n="proj.milo.title">Milo - e-Health Platform</h2>
-      </div>
-      <article class="section-block">
-        <p class="muted" data-i18n="proj.milo.oneliner">An AI-driven e-health mobile app that tackles medication non-adherence in chronic diseases through automated tracking and smoother care coordination.</p>
-        <p class="meta" data-i18n="proj.milo.meta">2026 · Co-developed in a cross-functional team for the AI Entrepreneurship Certificate at HEC Paris</p>
-
-        <h3 data-i18n="projectsPage.whatIDid">What I did</h3>
-        <ul class="detail-list">
-          <li data-i18n="proj.milo.detail1">User research and Lean Startup: field interviews to map patients' friction points and validate the market need before any development.</li>
-          <li data-i18n="proj.milo.detail2">Product management and AI MVP: designed a functional AI-augmented prototype that automates personalised reminders and eases communication with healthcare providers.</li>
-          <li data-i18n="proj.milo.detail3">Go-to-market and pitch: built a viable business model and delivered the final pitch to a jury of investors on the HEC Paris campus.</li>
-        </ul>
-      </article>
-    </section>
-
-    <section id="hackathon" class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="projectsPage.businessKicker">Business Case · Real Client</p>
-        <h2 data-i18n="projects.hackathon.title">Hackathon KEDGE Business School x EPITECH</h2>
-      </div>
-      <article class="section-block">
-        <p class="muted" data-i18n="projects.hackathon.body">Contributed to solving a real business challenge for Biotech One by combining technical perspective with market and strategic analysis.</p>
-        <p class="meta" data-i18n="projects.hackathon.meta">Mar 2025 - Apr 2025 · Associated with EPITECH - European Institute of Technology</p>
-
-        <h3 data-i18n="projectsPage.whatIDid">What I did</h3>
-        <ul class="detail-list">
-          <li data-i18n="projects.hackathon.detail3">Collected Voice of Customer insights through interviews and field feedback.</li>
-          <li data-i18n="projects.hackathon.detail2">Performed market research and competitive analysis to identify trends, opportunities, and customer needs.</li>
-          <li data-i18n="projects.hackathon.detail1">Analyzed ingredient profitability to recommend the strongest economic option.</li>
-          <li data-i18n="projects.hackathon.detail4">Built a full business model including SWOT, value proposition, target markets, and cost estimations.</li>
-        </ul>
-
-        <h3 data-i18n="projectsPage.results">Results</h3>
-        <ul class="detail-list">
-          <li data-i18n="projects.hackathon.impact1">Delivered a complete strategic report to Biotech One at the end of the hackathon.</li>
-        </ul>
-      </article>
-    </section>
-
-    <section id="rtype" class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="projectsPage.kicker">Selected Work</p>
-        <h2 data-i18n="proj.rtype.title">R-Type</h2>
-      </div>
-      <article class="section-block">
-        <p class="muted" data-i18n="proj.rtype.oneliner">Authoritative C++20 multiplayer remake of the 1987 arcade classic, built with a custom ECS and a UDP-first binary protocol.</p>
-        <p class="meta tech-chips" data-i18n="proj.rtype.stack">Stack: C++20, SFML, ECS, UDP, CMake</p>
-
-        <h3 data-i18n="projectsPage.about">About the project</h3>
-        <p class="muted" data-i18n="proj.rtype.about">R-Type splits gameplay from presentation: a headless server runs the real, authoritative simulation while a thin SFML client only renders and captures input. The two talk over a custom binary UDP protocol with explicit headers and bounds-checked serialization, and all gameplay logic runs on a lightweight custom ECS (rtype_engine) shared by both binaries, so the simulation stays deterministic and in sync across every connected player.</p>
-
-        <h3 data-i18n="projectsPage.whatIBuilt">My Role</h3>
-        <p class="muted" data-i18n="proj.rtype.role">Shipped client-side gameplay features — enemy variety, projectile and collision behavior, visual polish — and kept the architecture doc, API reference, and README technically accurate.</p>
-
-
-        <div class="card-links">
-          <a href="https://github.com/Arjouan/rtype" target="_blank" rel="noreferrer" data-i18n="projectsPage.viewRepo">View Repository</a>
+      <h3 data-i18n="projectsPage.teamWork">How the team works</h3>
+      <ul>
+        <li data-i18n="proj.nexum.team1">I set up the GitHub Projects board (To do, In progress, Review, Done) with four milestones that mirror the EIP phases. The backlog holds 109 issues, each with a named owner.</li>
+        <li data-i18n="proj.nexum.team2">Every task gets its own branch, and nothing reaches main without a review and one approval from another teammate.</li>
+        <li data-i18n="proj.nexum.team3">Clear ownership: one main front-end developer, two back-end developers, one business and KPI owner, and me as Product Owner.</li>
+        <li data-i18n="proj.nexum.team4">Mentor follow-ups every six weeks, each one expected to show measurable progress.</li>
+      </ul>
+      <h3 data-i18n="projectsPage.aiSecurity">AI and security by design</h3>
+      <ul>
+        <li data-i18n="proj.nexum.ai1">Mode-as-Code: users describe a mode in a sentence. The AI only returns declarative data, which is checked against an allowlist before anything runs. It never generates executable code.</li>
+        <li data-i18n="proj.nexum.ai2">Modes shared on the marketplace go through static analysis and get a risk score before anyone can import them.</li>
+        <li data-i18n="proj.nexum.ai3">For voice commands I chose local Whisper transcription: free, offline, and no audio ever leaves the user's computer.</li>
+      </ul>
+      <h3 data-i18n="projectsPage.status">Where it stands</h3>
+      <p data-i18n="proj.nexum.status">Phase 0 (foundations and market validation) runs until October 2026: the core app works and user interviews are starting. The first beta test plan is due in February 2027, and the live jury demo is in July 2027.</p>
+    </div>
+  </div>
+  <div class="shot-grid">
+          <figure class="shot"><img src="assets/projects/nexum/studio-en.webp" data-src-en="assets/projects/nexum/studio-en.webp" data-src-fr="assets/projects/nexum/studio-fr.webp" width="1400" height="875" alt="Studio: the no-code profile editor" data-i18n="proj.nexum.studioAlt" data-i18n-attr="alt" loading="lazy" /></figure>
+          <figure class="shot"><img src="assets/projects/nexum/rules-en.webp" data-src-en="assets/projects/nexum/rules-en.webp" data-src-fr="assets/projects/nexum/rules-fr.webp" width="1400" height="875" alt="Rules: profiles that start on their own at a set time" data-i18n="proj.nexum.rulesAlt" data-i18n-attr="alt" loading="lazy" /></figure>
+          <figure class="shot"><img src="assets/projects/nexum/marketplace-en.webp" data-src-en="assets/projects/nexum/marketplace-en.webp" data-src-fr="assets/projects/nexum/marketplace-fr.webp" width="1400" height="875" alt="Marketplace: ready-made profiles, each with a risk level" data-i18n="proj.nexum.marketplaceAlt" data-i18n-attr="alt" loading="lazy" /></figure>
         </div>
-      </article>
-    </section>
+</section>
 
-    <section id="area" class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="projectsPage.kicker">Selected Work</p>
-        <h2 data-i18n="proj.area.title">AREA</h2>
+<section class="project flagship" id="meridian" aria-labelledby="meridianTitle">
+  <h2 id="meridianTitle" data-i18n="proj.meridian.title">Meridian</h2>
+  <figure class="shot">
+      <img src="assets/projects/meridian/containers.webp" width="1400" height="620" alt="Meridian containers page: a table with type, status, vessel and port" data-i18n="proj.meridian.shotAlt" data-i18n-attr="alt" loading="lazy" />
+    </figure>
+  <div class="split">
+    <div class="ident">
+      <p class="kicker" data-i18n="proj.meridian.kicker">Solo Project · In Progress</p>
+      <p class="tools" data-i18n="proj.meridian.stack">TypeScript, NestJS, Prisma, PostgreSQL, Next.js, Docker</p>
+      <div class="card-links">
+        <a href="https://github.com/Arjouan/Meridian" target="_blank" rel="noreferrer" data-i18n="projectsPage.viewRepo">View Repository</a>
       </div>
-      <article class="section-block">
-        <p class="muted" data-i18n="proj.area.oneliner">Action-Reaction automation platform (IFTTT-style) connecting GitHub, Microsoft 365, Steam, and more through OAuth-driven workflows.</p>
-        <p class="meta tech-chips" data-i18n="proj.area.stack">Stack: FastAPI, Vue 3, PostgreSQL, Docker, Android</p>
+    </div>
+    <div class="body">
+      <p class="lead" data-i18n="proj.meridian.oneliner">A vessel and container management system for small shipping carriers. Vessels, ports, containers and voyages already work end to end, with unit tests and CI.</p>
+      <h3 data-i18n="projectsPage.about">About the project</h3>
+      <p data-i18n="proj.meridian.about">Small and regional carriers often can't justify expensive enterprise logistics software. Meridian is an open-source, self-hostable alternative: a NestJS REST API on PostgreSQL, and a Next.js web app in one TypeScript monorepo, with the database running in Docker.</p>
+      <h3 data-i18n="projectsPage.whatIBuilt">My Role</h3>
+      <p data-i18n="proj.meridian.role">I work on it alone, from the database schema to the web pages. Each feature goes through its own branch and pull request, and CI runs lint, tests and build.</p>
+      <h3 data-i18n="projectsPage.status">Where it stands</h3>
+      <p data-i18n="proj.meridian.status">Core data and voyages with ordered port calls are done. Next come container tracking events, then a live map.</p>
+    </div>
+  </div>
+</section>
 
-        <h3 data-i18n="projectsPage.about">About the project</h3>
-        <p class="muted" data-i18n="proj.area.about">AREA lets a user connect third-party services through OAuth, then chain an Action on one service to a Reaction on another — the same idea as IFTTT or Zapier. A FastAPI backend owns users, OAuth credentials, webhooks, and background schedulers; a Vue 3 web app and an Android companion app give two ways to build and monitor automations, with the whole stack running behind Docker Compose and a PostgreSQL database.</p>
+<section class="project" id="jeb" aria-labelledby="jebTitle">
+  <div class="split">
+    <div class="ident">
+      <h2 id="jebTitle" data-i18n="projects.jeb.title">JEB Incubator - Survivor Seminar EPITECH</h2>
+      <p class="kicker" data-i18n="projectsPage.clientKicker">Simulated Client Project · EPITECH</p>
+      <p class="when" data-i18n="projects.jeb.meta">Sep 2025 · Associated with EPITECH - European Institute of Technology</p>
+      <p class="tools" data-i18n="projects.jeb.stack">Vite, Vue.js, Django, Python, Docker, GitHub Actions</p>
+    </div>
+    <div class="body">
+      <p class="lead" data-i18n="projects.jeb.body">A web platform delivered in 21 days for a client brief simulated by EPITECH. It showcases incubator projects and connects startups, investors and partners.</p>
+      <h3 data-i18n="projectsPage.whatIBuilt">My Role</h3>
+      <ul>
+        <li data-i18n="projects.jeb.detail4">Worked in agile mode with regular feedback from the simulated client and changing requirements on features, priorities, and design.</li>
+        <li data-i18n="projects.jeb.detail1">Built project catalog pages, startup spaces, internal messaging, news, and event calendar features.</li>
+        <li data-i18n="projects.jeb.detail2">Implemented a full backend with CRUD operations and synchronized database integration with an existing API.</li>
+        <li data-i18n="projects.jeb.detail3">Developed a responsive, accessibility-focused frontend and an admin back-office for content, user, and statistics management.</li>
+      </ul>
+      <h3 data-i18n="projectsPage.results">Results</h3>
+      <ul>
+        <li data-i18n="projects.jeb.impact1">Grade A for the project delivery.</li>
+        <li data-i18n="projects.jeb.impact2">Functional solution delivered within a short timeline.</li>
+        <li data-i18n="projects.jeb.impact3">Strengthened fullstack, UX/UI, client management, and agile collaboration skills.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-        <h3 data-i18n="projectsPage.whatIBuilt">My Role</h3>
-        <p class="muted" data-i18n="proj.area.role">Authored the system architecture diagrams and the CONTRIBUTING guide the team built from, built frontend views (services catalog, dashboard), and kept the README technically accurate.</p>
+<section class="project" id="milo" aria-labelledby="miloTitle">
+  <div class="split">
+    <div class="ident">
+      <h2 id="miloTitle" data-i18n="proj.milo.title">Milo - e-Health Platform</h2>
+      <p class="kicker" data-i18n="projectsPage.aiKicker">AI Product · HEC Paris</p>
+      <p class="when" data-i18n="proj.milo.meta">2026 · Co-developed in a cross-functional team for the AI Entrepreneurship Certificate at HEC Paris</p>
+    </div>
+    <div class="body">
+      <p class="lead" data-i18n="proj.milo.oneliner">An AI-driven e-health mobile app that tackles medication non-adherence in chronic diseases through automated tracking and smoother care coordination.</p>
+      <h3 data-i18n="projectsPage.whatIDid">What I did</h3>
+      <ul>
+        <li data-i18n="proj.milo.detail1">User research and Lean Startup: field interviews to map patients' friction points and validate the market need before any development.</li>
+        <li data-i18n="proj.milo.detail2">Product management and AI MVP: designed a functional AI-augmented prototype that automates personalised reminders and eases communication with healthcare providers.</li>
+        <li data-i18n="proj.milo.detail3">Go-to-market and pitch: built a viable business model and delivered the final pitch to a jury of investors on the HEC Paris campus.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
+<section class="project" id="hackathon" aria-labelledby="hackathonTitle">
+  <div class="split">
+    <div class="ident">
+      <h2 id="hackathonTitle" data-i18n="projects.hackathon.title">Hackathon KEDGE Business School x EPITECH</h2>
+      <p class="kicker" data-i18n="projectsPage.businessKicker">Business Case · Real Client</p>
+      <p class="when" data-i18n="projects.hackathon.meta">Mar 2025 - Apr 2025 · Associated with EPITECH - European Institute of Technology</p>
+    </div>
+    <div class="body">
+      <p class="lead" data-i18n="projects.hackathon.body">Contributed to solving a real business challenge for Biotech One by combining technical perspective with market and strategic analysis.</p>
+      <h3 data-i18n="projectsPage.whatIDid">What I did</h3>
+      <ul>
+        <li data-i18n="projects.hackathon.detail3">Collected Voice of Customer insights through interviews and field feedback.</li>
+        <li data-i18n="projects.hackathon.detail2">Performed market research and competitive analysis to identify trends, opportunities, and customer needs.</li>
+        <li data-i18n="projects.hackathon.detail1">Analyzed ingredient profitability to recommend the strongest economic option.</li>
+        <li data-i18n="projects.hackathon.detail4">Built a full business model including SWOT, value proposition, target markets, and cost estimations.</li>
+      </ul>
+      <h3 data-i18n="projectsPage.results">Results</h3>
+      <ul>
+        <li data-i18n="projects.hackathon.impact1">Delivered a complete strategic report to Biotech One at the end of the hackathon.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-        <div class="card-links">
-          <a href="https://github.com/Arjouan/area" target="_blank" rel="noreferrer" data-i18n="projectsPage.viewRepo">View Repository</a>
-        </div>
-      </article>
-    </section>
-
-    <section id="zappy" class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="projectsPage.kicker">Selected Work</p>
-        <h2 data-i18n="proj.zappy.title">Zappy</h2>
+<section class="project flagship" id="rtype" aria-labelledby="rtypeTitle">
+  <h2 id="rtypeTitle" data-i18n="proj.rtype.title">R-Type</h2>
+  <div class="split">
+    <div class="ident">
+      <p class="tools" data-i18n="proj.rtype.stack">C++20, SFML, ECS, UDP, CMake</p>
+      <div class="card-links">
+        <a href="https://github.com/Arjouan/rtype" target="_blank" rel="noreferrer" data-i18n="projectsPage.viewRepo">View Repository</a>
       </div>
-      <article class="section-block">
-        <p class="muted" data-i18n="proj.zappy.oneliner">Multiplayer network game where teams compete on a resource-tile map — server, AI client, and 2D GUI over a custom protocol.</p>
-        <p class="meta tech-chips" data-i18n="proj.zappy.stack">Stack: C, C++</p>
+    </div>
+    <div class="body">
+      <p class="lead" data-i18n="proj.rtype.oneliner">Authoritative C++20 multiplayer remake of the 1987 arcade classic, built with a custom ECS and a UDP-first binary protocol.</p>
+      <h3 data-i18n="projectsPage.about">About the project</h3>
+      <p data-i18n="proj.rtype.about">R-Type splits gameplay from presentation: a headless server runs the real, authoritative simulation while a thin SFML client only renders and captures input. The two talk over a custom binary UDP protocol with explicit headers and bounds-checked serialization, and all gameplay logic runs on a lightweight custom ECS (rtype_engine) shared by both binaries, so the simulation stays deterministic and in sync across every connected player.</p>
+      <h3 data-i18n="projectsPage.whatIBuilt">My Role</h3>
+      <p data-i18n="proj.rtype.role">Built enemies and weapons across the server and the client: two bosses, kamikaze enemies with collisions and explosions, laser and rocket weapons, enemy animations and the first sound effects. I also wrote the API reference.</p>
+    </div>
+  </div>
+</section>
 
-        <h3 data-i18n="projectsPage.about">About the project</h3>
-        <p class="muted" data-i18n="proj.zappy.about">Zappy is a real-time strategy game where several AI-controlled teams compete on a shared tile map, gathering resources and performing elevation rituals to win. The project is split into three pieces that only ever agree on a text protocol: a C server that owns the authoritative game state, an AI client written in any language, and a 2D GUI that visualizes the match live.</p>
-
-        <h3 data-i18n="projectsPage.whatIBuilt">My Role</h3>
-        <p class="muted" data-i18n="proj.zappy.role">Wrote end-to-end Doxygen documentation across the server, AI client, and GUI — reading and accurately documenting three subsystems across two languages — and started the README.</p>
-
-
-        <div class="card-links">
-          <a href="https://github.com/Arjouan/zappy" target="_blank" rel="noreferrer" data-i18n="projectsPage.viewRepo">View Repository</a>
-        </div>
-      </article>
-    </section>
-
-    <section id="arcade" class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="projectsPage.kicker">Selected Work</p>
-        <h2 data-i18n="proj.arcade.title">Arcade</h2>
+<section class="project" id="area" aria-labelledby="areaTitle">
+  <div class="split">
+    <div class="ident">
+      <h2 id="areaTitle" data-i18n="proj.area.title">AREA</h2>
+      <p class="tools" data-i18n="proj.area.stack">FastAPI, Vue 3, PostgreSQL, Docker, Android</p>
+      <div class="card-links">
+        <a href="https://github.com/Arjouan/area" target="_blank" rel="noreferrer" data-i18n="projectsPage.viewRepo">View Repository</a>
       </div>
-      <article class="section-block">
-        <p class="muted" data-i18n="proj.arcade.oneliner">Game engine with dynamically loaded graphics and game modules — swap SDL2, SFML, or ncurses, and Snake, Nibbler, or Solar Fox, at runtime.</p>
-        <p class="meta tech-chips" data-i18n="proj.arcade.stack">Stack: C++, dlopen, SDL2, SFML, ncurses</p>
+    </div>
+    <div class="body">
+      <p class="lead" data-i18n="proj.area.oneliner">Action-Reaction automation platform (IFTTT-style) connecting GitHub, Microsoft 365, Steam, and more through OAuth-driven workflows.</p>
+      <h3 data-i18n="projectsPage.about">About the project</h3>
+      <p data-i18n="proj.area.about">AREA lets a user connect third-party services through OAuth, then chain an Action on one service to a Reaction on another — the same idea as IFTTT or Zapier. A FastAPI backend owns users, OAuth credentials, webhooks, and background schedulers; a Vue 3 web app and an Android companion app give two ways to build and monitor automations, with the whole stack running behind Docker Compose and a PostgreSQL database.</p>
+      <h3 data-i18n="projectsPage.whatIBuilt">My Role</h3>
+      <p data-i18n="proj.area.role">Designed the architecture diagrams and wrote the contribution guide and README the team worked from, with small front-end changes to the dashboard and services catalog.</p>
+    </div>
+  </div>
+</section>
 
-        <h3 data-i18n="projectsPage.about">About the project</h3>
-        <p class="muted" data-i18n="proj.arcade.about">Arcade is built around runtime plugin-loading in C++: the core loads graphics libraries (SDL2, SFML, ncurses) and games (Snake, Nibbler, Solar Fox) as shared libraries via dlopen, so either one can be swapped live without recompiling. A shared IGraphics/IGame interface keeps every graphics backend and every game fully decoupled from the core — the main architectural challenge of the project.</p>
-
-        <h3 data-i18n="projectsPage.whatIBuilt">My Role</h3>
-        <p class="muted" data-i18n="proj.arcade.role">Implemented the Nibbler game module and kept the codebase documented end-to-end: inline function docs, the README, and the published documentation site.</p>
-
-
-        <div class="card-links">
-          <a href="https://github.com/Arjouan/arcade" target="_blank" rel="noreferrer" data-i18n="projectsPage.viewRepo">View Repository</a>
-          <a href="https://arjouan.github.io/Arcade-Epitech-Project/" target="_blank" rel="noreferrer" data-i18n="projectsPage.docs">Documentation</a>
-        </div>
-      </article>
-    </section>
-
-    <section id="more-projects" class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="projectsPage.kicker">Selected Work</p>
-        <h2 data-i18n="projectsPage.moreProjects">More Projects</h2>
+<section class="project" id="zappy" aria-labelledby="zappyTitle">
+  <div class="split">
+    <div class="ident">
+      <h2 id="zappyTitle" data-i18n="proj.zappy.title">Zappy</h2>
+      <p class="tools" data-i18n="proj.zappy.stack">C, C++</p>
+      <div class="card-links">
+        <a href="https://github.com/Arjouan/zappy" target="_blank" rel="noreferrer" data-i18n="projectsPage.viewRepo">View Repository</a>
       </div>
-      <div class="project-grid">
-        <article class="card">
-          <h3 data-i18n="proj.raytracer.title">Raytracer</h3>
-          <p data-i18n="proj.raytracer.oneliner">Configurable raytracer rendering spheres and planes with directional and ambient lighting, driven by a scene description file.</p>
-          <p class="meta tech-chips" data-i18n="proj.raytracer.stack">Stack: C++17, libconfig</p>
-          <div class="card-links">
-            <a href="https://github.com/Arjouan/raytracer" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
-          </div>
-        </article>
+    </div>
+    <div class="body">
+      <p class="lead" data-i18n="proj.zappy.oneliner">Multiplayer network game where teams compete on a resource-tile map — server, AI client, and 2D GUI over a custom protocol.</p>
+      <h3 data-i18n="projectsPage.about">About the project</h3>
+      <p data-i18n="proj.zappy.about">Zappy is a real-time strategy game where several AI-controlled teams compete on a shared tile map, gathering resources and performing elevation rituals to win. The project is split into three pieces that only ever agree on a text protocol: a C server that owns the authoritative game state, an AI client written in any language, and a 2D GUI that visualizes the match live.</p>
+      <h3 data-i18n="projectsPage.whatIBuilt">My Role</h3>
+      <p data-i18n="proj.zappy.role">Wrote end-to-end Doxygen documentation across the server, AI client, and GUI — reading and accurately documenting three subsystems across two languages — and started the README.</p>
+    </div>
+  </div>
+</section>
 
-        <article class="card">
-          <h3 data-i18n="proj.jetpack.title">Jetpack</h3>
-          <p data-i18n="proj.jetpack.oneliner">Multiplayer platformer inspired by Jetpack Joyride, with a custom TCP protocol synchronizing client and server in real time.</p>
-          <p class="meta tech-chips" data-i18n="proj.jetpack.stack">Stack: C++, TCP</p>
-          <div class="card-links">
-            <a href="https://github.com/Arjouan/jetpack" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3 data-i18n="proj.panoramix.title">Panoramix</h3>
-          <p data-i18n="proj.panoramix.oneliner">Concurrent programming simulation modeling villagers and a druid with threads, mutexes, and semaphores (solo project).</p>
-          <p class="meta tech-chips" data-i18n="proj.panoramix.stack">Stack: C, pthreads</p>
-          <div class="card-links">
-            <a href="https://github.com/Arjouan/panoramix" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
-          </div>
-        </article>
+<section class="project" id="arcade" aria-labelledby="arcadeTitle">
+  <div class="split">
+    <div class="ident">
+      <h2 id="arcadeTitle" data-i18n="proj.arcade.title">Arcade</h2>
+      <p class="tools" data-i18n="proj.arcade.stack">C++, dlopen, SDL2, SFML, ncurses</p>
+      <div class="card-links">
+        <a href="https://github.com/Arjouan/arcade" target="_blank" rel="noreferrer" data-i18n="projectsPage.viewRepo">View Repository</a>
+        <a href="https://arjouan.github.io/Arcade-Epitech-Project/" target="_blank" rel="noreferrer" data-i18n="projectsPage.docs">Documentation</a>
       </div>
-    </section>
+    </div>
+    <div class="body">
+      <p class="lead" data-i18n="proj.arcade.oneliner">Game engine with dynamically loaded graphics and game modules — swap SDL2, SFML, or ncurses, and Snake, Nibbler, or Solar Fox, at runtime.</p>
+      <h3 data-i18n="projectsPage.about">About the project</h3>
+      <p data-i18n="proj.arcade.about">Arcade is built around runtime plugin-loading in C++: the core loads graphics libraries (SDL2, SFML, ncurses) and games (Snake, Nibbler, Solar Fox) as shared libraries via dlopen, so either one can be swapped live without recompiling. A shared IGraphics/IGame interface keeps every graphics backend and every game fully decoupled from the core — the main architectural challenge of the project.</p>
+      <h3 data-i18n="projectsPage.whatIBuilt">My Role</h3>
+      <p data-i18n="proj.arcade.role">Implemented the Nibbler game module and kept the codebase documented end-to-end: inline function docs, the README, and the published documentation site.</p>
+    </div>
+  </div>
+</section>
 
-    <section id="coursework" class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="projectsPage.kicker">Selected Work</p>
-        <h2 data-i18n="projectsPage.fullIndex.title">Full Coursework Index</h2>
-      </div>
-      <article class="section-block">
-        <p class="muted" data-i18n="projectsPage.fullIndex.body">Looking for the full trail? Every project I built at EPITECH — including the smaller Year 1 fundamentals — is indexed by year, each entry linking to its own repository.</p>
-        <div class="card-links">
-          <a href="https://github.com/Arjouan/Epitech-Year-1-Projects" target="_blank" rel="noreferrer">Year 1</a>
-          <a href="https://github.com/Arjouan/Epitech-Year-2-Projects" target="_blank" rel="noreferrer">Year 2</a>
-          <a href="https://github.com/Arjouan/Epitech-Year-3-Projects" target="_blank" rel="noreferrer">Year 3</a>
-        </div>
-      </article>
-    </section>
+<section class="project" id="more-projects" aria-labelledby="moreTitle">
+  <h2 id="moreTitle" data-i18n="projectsPage.moreProjects">More Projects</h2>
+  <div class="rows">
+    <article class="row">
+      <h3 data-i18n="proj.raytracer.title">Raytracer</h3>
+      <div><p data-i18n="proj.raytracer.oneliner">Configurable raytracer rendering spheres and planes with directional and ambient lighting, driven by a scene description file.</p><p class="tools" data-i18n="proj.raytracer.stack">C++17, libconfig</p></div>
+      <a href="https://github.com/Arjouan/raytracer" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
+    </article>
+    <article class="row">
+      <h3 data-i18n="proj.jetpack.title">Jetpack</h3>
+      <div><p data-i18n="proj.jetpack.oneliner">Multiplayer platformer inspired by Jetpack Joyride, with a custom TCP protocol synchronizing client and server in real time.</p><p class="tools" data-i18n="proj.jetpack.stack">C++, TCP</p></div>
+      <a href="https://github.com/Arjouan/jetpack" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
+    </article>
+    <article class="row">
+      <h3 data-i18n="proj.panoramix.title">Panoramix</h3>
+      <div><p data-i18n="proj.panoramix.oneliner">Concurrent programming simulation modeling villagers and a druid with threads, mutexes, and semaphores (solo project).</p><p class="tools" data-i18n="proj.panoramix.stack">C, pthreads</p></div>
+      <a href="https://github.com/Arjouan/panoramix" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
+    </article>
+  </div>
+</section>
 
-    <section id="github" class="section reveal">
-      <div class="section-title-wrap">
-        <p class="section-kicker" data-i18n="githubPage.kicker">GitHub</p>
-        <h2 data-i18n="githubPage.title">Latest on GitHub</h2>
+<section class="project" id="coursework" aria-labelledby="courseTitle">
+  <div class="split">
+    <h2 id="courseTitle" data-i18n="projectsPage.fullIndex.title">Full Coursework Index</h2>
+    <div class="body">
+      <p data-i18n="projectsPage.fullIndex.body">Looking for the full trail? Every project I built at EPITECH — including the smaller Year 1 fundamentals — is indexed by year, each entry linking to its own repository.</p>
+      <div class="card-links">
+        <a href="https://github.com/Arjouan/Epitech-Year-1-Projects" target="_blank" rel="noreferrer" data-i18n="projectsPage.year1">Year 1</a>
+        <a href="https://github.com/Arjouan/Epitech-Year-2-Projects" target="_blank" rel="noreferrer" data-i18n="projectsPage.year2">Year 2</a>
+        <a href="https://github.com/Arjouan/Epitech-Year-3-Projects" target="_blank" rel="noreferrer" data-i18n="projectsPage.year3">Year 3</a>
       </div>
-      <div id="github-repos" class="project-grid">
-        <p class="muted" data-i18n="githubPage.loading">Loading repositories…</p>
-      </div>
-    </section>
-  </main>
+    </div>
+  </div>
+</section>
 
-  <footer class="section footer">
-    <p data-i18n-html="footer.projects">© <span id="year"></span> Arnaud Jouan. Projects page.</p>
-  </footer>
+<section class="project" id="github" aria-labelledby="githubTitle">
+  <h2 id="githubTitle" data-i18n="githubPage.title">Latest on GitHub</h2>
+  <div class="rows" id="github-repos">
+    <p data-i18n="githubPage.loading">Loading repositories…</p>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contactTitle">
+  <h2 id="contactTitle" data-i18n="contact.title">Next stop: your team?</h2>
+  <p class="ask" data-i18n="contact.body">I'm looking for software engineering internships and junior roles, ideally in teams where developers work closely with product.</p>
+  <div class="links">
+    <a class="btn btn-main" href="mailto:arnaud.jouan@epitech.eu" data-i18n="contact.email">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/arnaudjouan">LinkedIn</a>
+    <a class="btn" href="https://github.com/Arjouan">GitHub</a>
+    <a class="btn" href="assets/arnaud-jouan.vcf" download data-i18n="contact.vcard">Save contact</a>
+  </div>
+  <p class="foot"><a href="index.html" data-i18n="nav.back">Back to the homepage</a><a href="profile.html" data-i18n="nav.fullProfile">Full profile</a></p>
+</section>
+</main>
 
   <script defer src="script.js"></script>
 
