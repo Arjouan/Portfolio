@@ -59,8 +59,8 @@
 #meridian { --ink: #15294c; --soft: #4d5d78; --rule: #15294c; background: #f3f6f2; border-bottom: 14px solid; border-image: repeating-linear-gradient(90deg, #15294c 0 28px, #f3f6f2 28px 56px) 14; }
 
 #jeb, #milo, #hackathon { --ink: #17130c; --soft: #5d5342; --rule: #17130c; background: var(--paper); }
-#milo, #hackathon, #zappy, #arcade, #more-projects, #coursework, #github, #skills { position: relative; }
-:is(#milo, #hackathon, #zappy, #arcade, #more-projects, #coursework, #github, #skills)::before {
+#milo, #hackathon, #more-projects, #github, #skills { position: relative; }
+:is(#milo, #hackathon, #more-projects, #github, #skills)::before {
   content: "";
   position: absolute;
   inset: 0 var(--edge) auto;
@@ -75,9 +75,16 @@
 
 /* ---------- Rows: small projects, repositories, certificates ---------- */
 .rows { margin-top: 2.6rem; }
-.row { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.05fr) auto; gap: 0.4rem clamp(2rem, 4vw, 4rem); align-items: baseline; padding: 1.4rem 0; border-top: 1px solid var(--rule); }
+.row { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.05fr) minmax(8rem, auto); gap: 0.4rem clamp(2rem, 4vw, 4rem); align-items: baseline; padding: 1.4rem 0; border-top: 1px solid var(--rule); }
 .row h3 { overflow-wrap: anywhere; }
 .row .tools { margin-top: 0.3rem; }
+.row .card-links { flex-direction: column; margin-top: 0; }
+.all-repos { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 1.6rem; }
+.all-repos a { font-weight: 700; text-underline-offset: 0.25em; }
+.more-detail { margin-top: 2.4rem; }
+.more-detail summary { padding: 0.8rem 0; font-weight: 700; color: var(--amber); cursor: pointer; }
+.more-detail summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.more-detail[open] h3:first-of-type { margin-top: 1.4rem; }
 
 /* ---------- Profile ---------- */
 .profile-hero h1 { font-size: min(14.1vw, 40vh); white-space: nowrap; }

@@ -25,16 +25,6 @@ const translations = {
     "proj.area.about": "AREA lets a user connect third-party services through OAuth, then chain an Action on one service to a Reaction on another — the same idea as IFTTT or Zapier. A FastAPI backend owns users, OAuth credentials, webhooks, and background schedulers; a Vue 3 web app and an Android companion app give two ways to build and monitor automations, with the whole stack running behind Docker Compose and a PostgreSQL database.",
     "proj.area.role": "Designed the architecture diagrams and wrote the contribution guide and README the team worked from, with small front-end changes to the dashboard and services catalog.",
     "proj.area.stack": "FastAPI, Vue 3, PostgreSQL, Docker, Android",
-    "proj.zappy.title": "Zappy",
-    "proj.zappy.oneliner": "Multiplayer network game where teams compete on a resource-tile map — server, AI client, and 2D GUI over a custom protocol.",
-    "proj.zappy.about": "Zappy is a real-time strategy game where several AI-controlled teams compete on a shared tile map, gathering resources and performing elevation rituals to win. The project is split into three pieces that only ever agree on a text protocol: a C server that owns the authoritative game state, an AI client written in any language, and a 2D GUI that visualizes the match live.",
-    "proj.zappy.role": "Wrote end-to-end Doxygen documentation across the server, AI client, and GUI — reading and accurately documenting three subsystems across two languages — and started the README.",
-    "proj.zappy.stack": "C, C++",
-    "proj.arcade.title": "Arcade",
-    "proj.arcade.oneliner": "Game engine with dynamically loaded graphics and game modules — swap SDL2, SFML, or ncurses, and Snake, Nibbler, or Solar Fox, at runtime.",
-    "proj.arcade.about": "Arcade is built around runtime plugin-loading in C++: the core loads graphics libraries (SDL2, SFML, ncurses) and games (Snake, Nibbler, Solar Fox) as shared libraries via dlopen, so either one can be swapped live without recompiling. A shared IGraphics/IGame interface keeps every graphics backend and every game fully decoupled from the core — the main architectural challenge of the project.",
-    "proj.arcade.role": "Implemented the Nibbler game module and kept the codebase documented end-to-end: inline function docs, the README, and the published documentation site.",
-    "proj.arcade.stack": "C++, dlopen, SDL2, SFML, ncurses",
     "projectsPage.about": "About the project",
     "proj.raytracer.title": "Raytracer",
     "proj.raytracer.oneliner": "Configurable raytracer rendering spheres and planes with directional and ambient lighting, driven by a scene description file.",
@@ -46,8 +36,15 @@ const translations = {
     "proj.panoramix.oneliner": "Concurrent programming simulation modeling villagers and a druid with threads, mutexes, and semaphores (solo project).",
     "proj.panoramix.stack": "C, pthreads",
     "projectsPage.docs": "Documentation",
+    "proj.arcade.short": "A C++ game platform that swaps its graphics library or its game while it runs. I built the Nibbler game and wrote the documentation site.",
+    "proj.zappy.short": "A multiplayer strategy game where AI teams compete for resources through a C server and a 2D interface. I documented all three parts of the code and started the README.",
+    "projectsPage.nexumMore": "See the user stories and how the team works",
+    "repo.meridian": "My solo full-stack project, with an API, web pages, unit tests and CI.",
+    "repo.rtype": "Networked C++ game with its own entity system. Look here for the bosses and weapons I built.",
+    "repo.asm": "Core C library functions such as memcpy, strcmp and strstr, rewritten by hand in assembly. Solo project.",
+    "repo.shell": "A small Unix shell that runs programs, changes directories and redirects files. Solo project.",
+    "githubPage.years": "All my EPITECH projects, by year:",
     "projectsPage.moreProjects": "More Projects",
-    "projectsPage.fullIndex.body": "Looking for the full trail? Every project I built at EPITECH — including the smaller Year 1 fundamentals — is indexed by year, each entry linking to its own repository.",
     "place.singapore": "Singapore",
     "place.vietnam": "Vietnam",
     "place.australia": "Australia",
@@ -135,8 +132,7 @@ const translations = {
     "projectsPage.clientKicker": "Simulated Client Project · EPITECH",
     "projectsPage.viewRepo": "View Repository",
     "common.repoLink": "Repository",
-    "githubPage.title": "Latest on GitHub",
-    "githubPage.loading": "Loading repositories…",
+    "githubPage.title": "Code to read first",
     "contact.vcard": "Save contact",
     "notfound.title": "Page Not Found",
     "notfound.body": "The page you're looking for doesn't exist or has moved. Let's get you back on track.",
@@ -213,7 +209,6 @@ const translations = {
     "projectsPage.year1": "Year 1",
     "projectsPage.year2": "Year 2",
     "projectsPage.year3": "Year 3",
-    "projectsPage.fullIndex.title": "All coursework",
     "proj.meridian.shotAlt": "Meridian containers page: a table with type, status, vessel and port",
     "contact.title": "Next stop: your team?",
     "contact.email": "Email me",
@@ -225,8 +220,6 @@ const translations = {
     "experience.barjane.what": "Internal IT referent",
     "experience.cpam.when": "Sep - Dec 2024",
     "experience.cpam.what": "Java developer",
-    "githubPage.error": "Couldn't load the repositories right now.",
-    "githubPage.all": "See them all on GitHub",
   },
   fr: {
     "meta.description.profile": "Profil détaillé d'Arnaud Jouan : formation, stages, certifications et objectifs.",
@@ -249,16 +242,6 @@ const translations = {
     "proj.area.about": "AREA permet à un utilisateur de connecter des services tiers via OAuth, puis d'enchaîner une Action sur un service à une Réaction sur un autre — le même principe qu'IFTTT ou Zapier. Un backend FastAPI gère les utilisateurs, les identifiants OAuth, les webhooks et les planificateurs en arrière-plan ; une application web Vue 3 et une application Android compagnon offrent deux façons de créer et surveiller ces automatisations, le tout tournant derrière Docker Compose et une base PostgreSQL.",
     "proj.area.role": "Conception des diagrammes d'architecture, rédaction du guide de contribution et du README utilisés par l'équipe, et petites modifications front-end sur le tableau de bord et le catalogue de services.",
     "proj.area.stack": "FastAPI, Vue 3, PostgreSQL, Docker, Android",
-    "proj.zappy.title": "Zappy",
-    "proj.zappy.oneliner": "Jeu en réseau multijoueur où des équipes s'affrontent sur une carte de ressources — serveur, IA client et interface 2D via un protocole maison.",
-    "proj.zappy.about": "Zappy est un jeu de stratégie en temps réel où plusieurs équipes pilotées par IA s'affrontent sur une carte partagée, récoltant des ressources et effectuant des rituels d'élévation pour gagner. Le projet est découpé en trois parties qui ne s'accordent que sur un protocole texte : un serveur en C qui détient l'état de jeu autoritaire, un client IA écrit dans n'importe quel langage, et une interface 2D qui visualise la partie en direct.",
-    "proj.zappy.role": "Rédaction d'une documentation Doxygen de bout en bout sur le serveur, le client IA et l'interface graphique — lecture et documentation précise de trois sous-systèmes dans deux langages — et démarrage du README.",
-    "proj.zappy.stack": "C, C++",
-    "proj.arcade.title": "Arcade",
-    "proj.arcade.oneliner": "Moteur de jeu à chargement dynamique de bibliothèques graphiques et de jeux — SDL2, SFML ou ncurses, et Snake, Nibbler ou Solar Fox, au choix à l'exécution.",
-    "proj.arcade.about": "Arcade repose sur le chargement dynamique de plugins en C++ : le cœur charge les bibliothèques graphiques (SDL2, SFML, ncurses) et les jeux (Snake, Nibbler, Solar Fox) comme bibliothèques partagées via dlopen, permettant de changer l'un ou l'autre à la volée sans recompiler. Une interface commune IGraphics/IGame garde chaque backend graphique et chaque jeu totalement découplé du cœur — le principal défi d'architecture du projet.",
-    "proj.arcade.role": "Implémentation du module de jeu Nibbler et maintien d'une documentation de bout en bout : documentation des fonctions, README, et site de documentation publié.",
-    "proj.arcade.stack": "C++, dlopen, SDL2, SFML, ncurses",
     "proj.raytracer.title": "Raytracer",
     "proj.raytracer.oneliner": "Raytracer configurable rendant sphères et plans avec éclairage directionnel et ambiant, piloté par un fichier de scène.",
     "proj.raytracer.stack": "C++17, libconfig",
@@ -270,8 +253,15 @@ const translations = {
     "proj.panoramix.stack": "C, pthreads",
     "projectsPage.docs": "Documentation",
     "projectsPage.about": "À propos du projet",
+    "proj.arcade.short": "Une plateforme de jeux en C++ qui change de bibliothèque graphique ou de jeu en cours d'exécution. J'ai développé le jeu Nibbler et rédigé le site de documentation.",
+    "proj.zappy.short": "Un jeu de stratégie multijoueur où des équipes d'IA se disputent des ressources, avec un serveur en C et une interface 2D. J'ai documenté les trois parties du code et commencé le README.",
+    "projectsPage.nexumMore": "Voir les user stories et l'organisation de l'équipe",
+    "repo.meridian": "Mon projet full-stack en solo : API, pages web, tests unitaires et CI.",
+    "repo.rtype": "Jeu en réseau en C++ avec son propre système d'entités. On y trouve les boss et les armes que j'ai développés.",
+    "repo.asm": "Des fonctions de la bibliothèque C, comme memcpy, strcmp et strstr, réécrites à la main en assembleur. Projet solo.",
+    "repo.shell": "Un petit shell Unix qui lance des programmes, change de dossier et gère les redirections de fichiers. Projet solo.",
+    "githubPage.years": "Tous mes projets EPITECH, par année :",
     "projectsPage.moreProjects": "Plus de projets",
-    "projectsPage.fullIndex.body": "Vous cherchez la trace complète ? Tous les projets réalisés à EPITECH — y compris les fondamentaux de première année — sont indexés par année, chaque entrée renvoyant vers son propre dépôt.",
     "place.singapore": "Singapour",
     "place.vietnam": "Vietnam",
     "place.australia": "Australie",
@@ -359,8 +349,7 @@ const translations = {
     "projectsPage.clientKicker": "Projet client simulé · EPITECH",
     "projectsPage.viewRepo": "Voir le dépôt",
     "common.repoLink": "Dépôt",
-    "githubPage.title": "Derniers dépôts GitHub",
-    "githubPage.loading": "Chargement des dépôts…",
+    "githubPage.title": "Le code à lire en premier",
     "contact.vcard": "Enregistrer le contact",
     "notfound.title": "Page introuvable",
     "notfound.body": "La page que vous cherchez n'existe pas ou a été déplacée. Revenons sur la bonne voie.",
@@ -437,7 +426,6 @@ const translations = {
     "projectsPage.year1": "1re année",
     "projectsPage.year2": "2e année",
     "projectsPage.year3": "3e année",
-    "projectsPage.fullIndex.title": "Tous les projets EPITECH",
     "proj.meridian.shotAlt": "Page des conteneurs de Meridian : un tableau avec leur type, leur statut, leur navire et leur port",
     "contact.title": "Prochaine étape : votre équipe ?",
     "contact.email": "M'écrire",
@@ -449,8 +437,6 @@ const translations = {
     "experience.barjane.what": "Référent IT interne",
     "experience.cpam.when": "Sept. - déc. 2024",
     "experience.cpam.what": "Développeur Java",
-    "githubPage.error": "Impossible de charger les dépôts pour le moment.",
-    "githubPage.all": "Voir tous les dépôts sur GitHub",
   },
 };
 
@@ -663,43 +649,6 @@ document.querySelectorAll("[data-lang]").forEach((btn) => {
   addEventListener("resize", draw);
   new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ["lang"] });
   document.fonts.ready.then(draw);
-})();
-
-// Live list of recent repositories (projects.html).
-(function initRepos() {
-  const list = document.getElementById("github-repos");
-  if (!list) return;
-  const make = (tag, text, cls) => {
-    const el = document.createElement(tag);
-    if (text) el.textContent = text;
-    if (cls) el.className = cls;
-    return el;
-  };
-  const link = (href, key) => {
-    const a = make("a", tr(key));
-    a.href = href;
-    a.dataset.i18n = key;
-    return a;
-  };
-  fetch("https://api.github.com/users/Arjouan/repos?sort=updated&per_page=6")
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((repos) => {
-      list.replaceChildren(
-        ...repos.map((repo) => {
-          const row = make("article", "", "row");
-          const text = make("div");
-          if (repo.description) text.append(make("p", repo.description));
-          if (repo.language) text.append(make("p", repo.language, "tools"));
-          row.append(make("h3", repo.name), text, link(repo.html_url, "common.repoLink"));
-          return row;
-        })
-      );
-    })
-    .catch(() => {
-      const note = make("p", tr("githubPage.error"));
-      note.dataset.i18n = "githubPage.error";
-      list.replaceChildren(note, link("https://github.com/Arjouan", "githubPage.all"));
-    });
 })();
 
 // Offline cache (https or localhost only).

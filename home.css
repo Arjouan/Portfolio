@@ -84,7 +84,7 @@ h1 {
 .note { margin-top: 0.9rem; color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; }
 
 /* ---------- Wide screens: one pinned scene driven by scroll ---------- */
-.cinema .stage { height: 560vh; }
+.cinema .stage { height: 460vh; }
 .cinema .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .cinema .hero, .cinema .nexum, .cinema .iris { position: absolute; inset: 0; }
 .cinema .iris { display: block; background: var(--amber); }

@@ -107,7 +107,7 @@ function drawGlobe(p, time, dt) {
   const leg = t >= 4 ? 4 : i + span(t - i, 0.12, 0.92);
   const plane = onRoute(leg);
 
-  const dive = cinema ? span(p, 0.03, 0.36) : 0;
+  const dive = cinema ? span(p, 0.03, 0.3) : 0;
   if (dive === 0 && !spin.grab) {
     if (leg >= 4 && !reduced.matches) {
       spin.settle = clamp(spin.settle + dt / 5000);
@@ -230,7 +230,7 @@ function drawGalaxy(p, time, dt) {
   const [cr, cg, cb] = now.color;
   const put = (x, y, r, g, b) => { if (x < 0 || y < 0 || x >= w || y >= h) return; const i = ((y | 0) * w + (x | 0)) * 4; out[i] += r; out[i + 1] += g; out[i + 2] += b; };
   for (let i = 3; i < out.length; i += 4) out[i] = 255;
-  const settle = cinema ? span(p, 0.58, 0.78) : 0, calm = cinema ? mix(1, 0.4, settle) : 0.45;
+  const settle = cinema ? span(p, 0.55, 0.78) : 0, calm = cinema ? mix(1, 0.4, settle) : 0.45;
   STARS.forEach(([x, y, s]) => { const v = (70 + s * 130) * calm; put(x * w, y * h, v, v, v); });
 
   const size = cinema ? Math.max(w * 0.5, h * 0.8) * mix(1.02, 0.86, settle) : w * (wide.matches ? 0.5 : 0.62);
@@ -299,17 +299,17 @@ function tick(t) {
   shown += (target - shown) * (1 - Math.exp(-dt / 90));
   const p = shown, w = innerWidth, h = innerHeight, full = Math.hypot(w, h) / 2 + 60;
 
-  const away = span(p, 0.03, 0.13);
+  const away = span(p, 0.03, 0.16);
   heroUi.style.opacity = 1 - away;
   heroUi.style.transform = `translateY(${-away * 90}px)`;
-  const open = Math.pow(span(p, 0.3, 0.47), 1.6) * full;
+  const open = Math.pow(span(p, 0.22, 0.43), 1.6) * full;
   nexum.style.clipPath = pixelCircle(open, w, h);
-  iris.style.clipPath = pixelCircle(open > 0 && open < full ? open + 34 : span(p, 0.27, 0.3) * 30, w, h);
+  iris.style.clipPath = pixelCircle(open > 0 && open < full ? open + 34 : span(p, 0.18, 0.22) * 30, w, h);
 
-  const settle = span(p, 0.58, 0.78);
+  const settle = span(p, 0.55, 0.78);
   const small = mix(1, 0.36, settle);
   title.style.transform = `translateY(${-settle * (h * 0.97 - title.offsetHeight * small - h * 0.07)}px) scale(${small})`;
-  side.style.opacity = win.style.opacity = span(p, 0.66, 0.78);
+  side.style.opacity = win.style.opacity = span(p, 0.65, 0.78);
   side.style.transform = `translateY(${(1 - settle) * 60}px)`;
   win.style.transform = `translateY(${(1 - settle) * h * 0.7}px)`;
 

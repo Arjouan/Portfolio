@@ -60,8 +60,7 @@
       <li><a href="#hackathon">KEDGE x EPITECH</a></li>
       <li><a href="#rtype">R-Type</a></li>
       <li><a href="#area">AREA</a></li>
-      <li><a href="#zappy">Zappy</a></li>
-      <li><a href="#arcade">Arcade</a></li>
+      <li><a href="#more-projects" data-i18n="projectsPage.moreProjects">More Projects</a></li>
     </ul>
   </nav>
 </header>
@@ -92,6 +91,8 @@
         <li data-i18n="proj.nexum.prio2">One scoping rule: 9 features that work 100% live beat 30 half-finished ones. The final jury demo has to run live, and video is not allowed.</li>
         <li data-i18n="proj.nexum.prio3">Deliberately cut from the beta: macOS support, real RGB peripherals, marketplace payments, the full mobile app and the Epic/GOG launchers. Philips Hue stays as the one real hardware effect in the demo.</li>
       </ul>
+      <details class="more-detail">
+      <summary data-i18n="projectsPage.nexumMore">See the user stories and how the team works</summary>
       <h3 data-i18n="projectsPage.backlog">From the backlog</h3>
       <div class="story-list">
         <div class="story">
@@ -114,6 +115,7 @@
         <li data-i18n="proj.nexum.team3">Clear ownership: one main front-end developer, two back-end developers, one business and KPI owner, and me as Product Owner.</li>
         <li data-i18n="proj.nexum.team4">Mentor follow-ups every six weeks, each one expected to show measurable progress.</li>
       </ul>
+      </details>
       <h3 data-i18n="projectsPage.aiSecurity">AI and security by design</h3>
       <ul>
         <li data-i18n="proj.nexum.ai1">Mode-as-Code: users describe a mode in a sentence. The AI only returns declarative data, which is checked against an allowlist before anything runs. It never generates executable code.</li>
@@ -265,48 +267,19 @@
   </div>
 </section>
 
-<section class="project" id="zappy" aria-labelledby="zappyTitle">
-  <div class="split">
-    <div class="ident">
-      <h2 id="zappyTitle" data-i18n="proj.zappy.title">Zappy</h2>
-      <p class="tools" data-i18n="proj.zappy.stack">C, C++</p>
-      <div class="card-links">
-        <a href="https://github.com/Arjouan/zappy" target="_blank" rel="noreferrer" data-i18n="projectsPage.viewRepo">View Repository</a>
-      </div>
-    </div>
-    <div class="body">
-      <p class="lead" data-i18n="proj.zappy.oneliner">Multiplayer network game where teams compete on a resource-tile map — server, AI client, and 2D GUI over a custom protocol.</p>
-      <h3 data-i18n="projectsPage.about">About the project</h3>
-      <p data-i18n="proj.zappy.about">Zappy is a real-time strategy game where several AI-controlled teams compete on a shared tile map, gathering resources and performing elevation rituals to win. The project is split into three pieces that only ever agree on a text protocol: a C server that owns the authoritative game state, an AI client written in any language, and a 2D GUI that visualizes the match live.</p>
-      <h3 data-i18n="projectsPage.whatIBuilt">My Role</h3>
-      <p data-i18n="proj.zappy.role">Wrote end-to-end Doxygen documentation across the server, AI client, and GUI — reading and accurately documenting three subsystems across two languages — and started the README.</p>
-    </div>
-  </div>
-</section>
-
-<section class="project" id="arcade" aria-labelledby="arcadeTitle">
-  <div class="split">
-    <div class="ident">
-      <h2 id="arcadeTitle" data-i18n="proj.arcade.title">Arcade</h2>
-      <p class="tools" data-i18n="proj.arcade.stack">C++, dlopen, SDL2, SFML, ncurses</p>
-      <div class="card-links">
-        <a href="https://github.com/Arjouan/arcade" target="_blank" rel="noreferrer" data-i18n="projectsPage.viewRepo">View Repository</a>
-        <a href="https://arjouan.github.io/Arcade-Epitech-Project/" target="_blank" rel="noreferrer" data-i18n="projectsPage.docs">Documentation</a>
-      </div>
-    </div>
-    <div class="body">
-      <p class="lead" data-i18n="proj.arcade.oneliner">Game engine with dynamically loaded graphics and game modules — swap SDL2, SFML, or ncurses, and Snake, Nibbler, or Solar Fox, at runtime.</p>
-      <h3 data-i18n="projectsPage.about">About the project</h3>
-      <p data-i18n="proj.arcade.about">Arcade is built around runtime plugin-loading in C++: the core loads graphics libraries (SDL2, SFML, ncurses) and games (Snake, Nibbler, Solar Fox) as shared libraries via dlopen, so either one can be swapped live without recompiling. A shared IGraphics/IGame interface keeps every graphics backend and every game fully decoupled from the core — the main architectural challenge of the project.</p>
-      <h3 data-i18n="projectsPage.whatIBuilt">My Role</h3>
-      <p data-i18n="proj.arcade.role">Implemented the Nibbler game module and kept the codebase documented end-to-end: inline function docs, the README, and the published documentation site.</p>
-    </div>
-  </div>
-</section>
-
 <section class="project" id="more-projects" aria-labelledby="moreTitle">
   <h2 id="moreTitle" data-i18n="projectsPage.moreProjects">More Projects</h2>
   <div class="rows">
+    <article class="row" id="arcade">
+      <h3>Arcade</h3>
+      <div><p data-i18n="proj.arcade.short">A C++ game platform that swaps its graphics library or its game while it runs. I built the Nibbler game and wrote the documentation site.</p><p class="tools">C++, dlopen, SDL2, SFML, ncurses</p></div>
+      <div class="card-links"><a href="https://github.com/Arjouan/arcade" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a> <a href="https://arjouan.github.io/Arcade-Epitech-Project/" target="_blank" rel="noreferrer" data-i18n="projectsPage.docs">Documentation</a></div>
+    </article>
+    <article class="row" id="zappy">
+      <h3>Zappy</h3>
+      <div><p data-i18n="proj.zappy.short">A multiplayer strategy game where AI teams compete for resources through a C server and a 2D interface. I documented all three parts of the code and started the README.</p><p class="tools">C, C++</p></div>
+      <a href="https://github.com/Arjouan/zappy" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
+    </article>
     <article class="row">
       <h3 data-i18n="proj.raytracer.title">Raytracer</h3>
       <div><p data-i18n="proj.raytracer.oneliner">Configurable raytracer rendering spheres and planes with directional and ambient lighting, driven by a scene description file.</p><p class="tools" data-i18n="proj.raytracer.stack">C++17, libconfig</p></div>
@@ -325,25 +298,34 @@
   </div>
 </section>
 
-<section class="project" id="coursework" aria-labelledby="courseTitle">
-  <div class="split">
-    <h2 id="courseTitle" data-i18n="projectsPage.fullIndex.title">Full Coursework Index</h2>
-    <div class="body">
-      <p data-i18n="projectsPage.fullIndex.body">Looking for the full trail? Every project I built at EPITECH — including the smaller Year 1 fundamentals — is indexed by year, each entry linking to its own repository.</p>
-      <div class="card-links">
-        <a href="https://github.com/Arjouan/Epitech-Year-1-Projects" target="_blank" rel="noreferrer" data-i18n="projectsPage.year1">Year 1</a>
-        <a href="https://github.com/Arjouan/Epitech-Year-2-Projects" target="_blank" rel="noreferrer" data-i18n="projectsPage.year2">Year 2</a>
-        <a href="https://github.com/Arjouan/Epitech-Year-3-Projects" target="_blank" rel="noreferrer" data-i18n="projectsPage.year3">Year 3</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="project" id="github" aria-labelledby="githubTitle">
-  <h2 id="githubTitle" data-i18n="githubPage.title">Latest on GitHub</h2>
-  <div class="rows" id="github-repos">
-    <p data-i18n="githubPage.loading">Loading repositories…</p>
+  <h2 id="githubTitle" data-i18n="githubPage.title">Code to read first</h2>
+  <div class="rows">
+    <article class="row">
+      <h3>Meridian</h3>
+      <div><p data-i18n="repo.meridian">My solo full-stack project, with an API, web pages, unit tests and CI.</p><p class="tools">TypeScript, NestJS, Next.js, PostgreSQL</p></div>
+      <a href="https://github.com/Arjouan/Meridian" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
+    </article>
+    <article class="row">
+      <h3>R-Type</h3>
+      <div><p data-i18n="repo.rtype">Networked C++ game with its own entity system. Look here for the bosses and weapons I built.</p><p class="tools">C++20, SFML</p></div>
+      <a href="https://github.com/Arjouan/rtype" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
+    </article>
+    <article class="row">
+      <h3>AsmMiniLibC</h3>
+      <div><p data-i18n="repo.asm">Core C library functions such as memcpy, strcmp and strstr, rewritten by hand in assembly. Solo project.</p><p class="tools">x86-64 ASM</p></div>
+      <a href="https://github.com/Arjouan/asmminilibc" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
+    </article>
+    <article class="row">
+      <h3>Minishell2</h3>
+      <div><p data-i18n="repo.shell">A small Unix shell that runs programs, changes directories and redirects files. Solo project.</p><p class="tools">C</p></div>
+      <a href="https://github.com/Arjouan/minishell2" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
+    </article>
   </div>
+  <p class="all-repos"><span data-i18n="githubPage.years">All my EPITECH projects, by year:</span>
+    <a href="https://github.com/Arjouan/Epitech-Year-1-Projects" target="_blank" rel="noreferrer" data-i18n="projectsPage.year1">Year 1</a>
+    <a href="https://github.com/Arjouan/Epitech-Year-2-Projects" target="_blank" rel="noreferrer" data-i18n="projectsPage.year2">Year 2</a>
+    <a href="https://github.com/Arjouan/Epitech-Year-3-Projects" target="_blank" rel="noreferrer" data-i18n="projectsPage.year3">Year 3</a></p>
 </section>
 
 <section class="contact" id="contact" aria-labelledby="contactTitle">
