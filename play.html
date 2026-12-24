@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#04050d" />
+  <meta name="description" content="Fly through Arnaud Jouan's real year on GitHub. Each enemy is a day of contributions, and the bosses are the two busiest days." />
+  <title>Arnaud Jouan | Play my year on GitHub</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="canonical" href="https://arjouan.github.io/Portfolio/play.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://arjouan.github.io/Portfolio/play.html" />
+  <meta property="og:title" content="Play my year on GitHub" />
+  <meta property="og:description" content="Each enemy is a day I contributed. The bosses are my two busiest days." />
+  <meta property="og:image" content="https://arjouan.github.io/Portfolio/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="play.css" />
+</head>
+<body>
+<header class="bar">
+  <a href="index.html" data-t="home">Portfolio</a>
+  <div>
+    <button type="button" id="sound" aria-pressed="false" data-t="sound">Sound</button>
+    <button type="button" id="pause" data-t="pause" hidden>Pause</button>
+    <span role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button></span>
+  </div>
+</header>
+<main>
+  <canvas id="screen" role="img" aria-label="Pixel-art space shooter"></canvas>
+  <button type="button" id="rocket" hidden><span data-t="rocket">Rocket</span> <b id="rockets">3</b></button>
+  <section class="ticket" id="panel" aria-live="polite">
+    <div class="top">
+      <h1 id="title">Play my year on GitHub</h1>
+      <p id="text">Each enemy is a day I contributed. The bosses are my two busiest days.</p>
+      <dl id="keys"></dl>
+    </div>
+    <div class="stub">
+      <button type="button" id="go">Play</button>
+      <p id="note"></p>
+    </div>
+  </section>
+  <noscript><p class="nojs">This little game needs JavaScript. <a href="index.html">Back to the portfolio</a></p></noscript>
+</main>
+<script src="play.js"></script>
+</body>
+</html>
