@@ -1,6 +1,6 @@
 // Offline cache for the portfolio. HTML, CSS and JS are network-first, so a
 // deploy shows up on the next load; bump CACHE only to drop old cached files.
-const CACHE = "aj-portfolio-v8";
+const CACHE = "aj-portfolio-v9";
 const CORE = [
   "./index.html",
   "./profile.html",

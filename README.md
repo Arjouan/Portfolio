@@ -29,7 +29,7 @@ For a detailed breakdown of how everything fits together, see [ARCHITECTURE.md](
 - `sw.js` — service worker (offline cache)
 - `manifest.webmanifest` — PWA manifest
 - `sitemap.xml`, `robots.txt` — SEO
-- `favicon.svg`, `favicon.png`, `apple-touch-icon.png` — icons
+- `favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `icon-maskable.png` — icons
 - `assets/`
   - `fonts/` — self-hosted Space Grotesk & Sora (woff2 + `fonts.css`)
   - `logos/` — company, school, and certification logos
