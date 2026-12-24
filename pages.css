@@ -45,8 +45,10 @@
 .story { padding: 1.1rem 0; border-top: 1px solid var(--rule); }
 .story .accept { margin-top: 0.4rem; }
 .shot { margin: 0; }
-.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.shot img, .shot video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.shot-note { margin-top: 0.8rem; font-size: 0.95rem; }
 .shot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 4rem; }
+.shot-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .flagship { padding-top: 3rem; overflow: clip; }
 .flagship h2 { font-size: min(19.5vw, 60vh); line-height: 0.95; margin: 0 0 0.12em -0.05em; white-space: nowrap; }
@@ -104,7 +106,7 @@
 .project h2.second { margin-top: 6rem; }
 
 @media (max-width: 860px) {
-  .split, .row, .thirds, .shot-grid, .hero-split { grid-template-columns: minmax(0, 1fr); }
+  .split, .row, .thirds, .shot-grid, .shot-grid.two, .hero-split { grid-template-columns: minmax(0, 1fr); }
   .ident { position: static; }
   #earthGlobe { order: -1; }
   .page-hero h1 { font-size: 21vw; }

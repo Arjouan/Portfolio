@@ -1,6 +1,6 @@
 /* The R-Type level from my GitHub profile, playable.
-   Each enemy is a day I contributed, and the two busiest days are the bosses.
-   My profile's daily job writes the data; assets/year.json is a copy for when it can't be reached. */
+   Each enemy is a day I contributed, and the two busiest days are the bosses, named after what I was building.
+   The background goes from Marseille to Montréal, like I did. My profile's daily job writes the data; assets/year.json is a copy for when it can't be reached. */
 "use strict";
 const $ = (id) => document.getElementById(id);
 const LIVE = "https://raw.githubusercontent.com/Arjouan/Arjouan/main/assets/level/year.json";
@@ -9,8 +9,8 @@ const LIVE = "https://raw.githubusercontent.com/Arjouan/Arjouan/main/assets/leve
 const TEXT = {
   en: {
     page: "Arnaud Jouan | Play my year on GitHub", home: "Portfolio", sound: "Sound", pause: "Pause", rocket: "Rocket",
-    months: "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC", boss: (n, d) => `BOSS: ${n} ON ${d}`, ready: "BOSS AHEAD",
-    startTitle: "Play my year on GitHub", start: "Each enemy is a day I contributed. The bosses are my two busiest days.", go: "Play",
+    months: "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC", boss: (n, d, name = "BOSS") => `${name}: ${n} ON ${d}`, ready: "BOSS AHEAD",
+    startTitle: "Play my year on GitHub", start: "Each enemy is a day I contributed. The bosses are my two busiest days.", story: "Fly from Marseille to Montréal. Each enemy is a day I contributed, and the bosses are my two busiest days, named after what I was building.", go: "Play",
     keys: [["Move", "Mouse or arrow keys"], ["Rocket", "Click or Space"], ["Laser", "Fires by itself"]], touch: [["Move", "Drag anywhere"], ["Rocket", "Round button"], ["Laser", "Fires by itself"]],
     total: (n, d) => `${n} contributions over ${d} days`, best: (n) => `Your best: ${n}`,
     pausedTitle: "Paused", paused: (d) => `You're in ${d}.`, resume: "Resume",
@@ -21,8 +21,8 @@ const TEXT = {
   },
   fr: {
     page: "Arnaud Jouan | Jouer mon année GitHub", home: "Portfolio", sound: "Son", pause: "Pause", rocket: "Roquette",
-    months: "JANV FÉVR MARS AVR MAI JUIN JUIL AOÛT SEPT OCT NOV DÉC", boss: (n, d) => `BOSS : ${n} LE ${d}`, ready: "BOSS EN VUE",
-    startTitle: "Jouez mon année GitHub", start: "Chaque ennemi est un jour où j'ai contribué. Les boss sont mes deux jours les plus chargés.", go: "Jouer",
+    months: "JANV FÉVR MARS AVR MAI JUIN JUIL AOÛT SEPT OCT NOV DÉC", boss: (n, d, name = "BOSS") => `${name}: ${n} LE ${d}`, ready: "BOSS EN VUE",
+    startTitle: "Jouez mon année GitHub", start: "Chaque ennemi est un jour où j'ai contribué. Les boss sont mes deux jours les plus chargés.", story: "Volez de Marseille à Montréal. Chaque ennemi est un jour où j'ai contribué, et les boss sont mes deux jours les plus chargés, avec le nom de ce que je construisais.", go: "Jouer",
     keys: [["Bouger", "Souris ou flèches"], ["Roquette", "Clic ou Espace"], ["Laser", "Tire tout seul"]], touch: [["Bouger", "Glissez le doigt"], ["Roquette", "Bouton rond"], ["Laser", "Tire tout seul"]],
     total: (n, d) => `${n} contributions sur ${d} jours`, best: (n) => `Votre record : ${n}`,
     pausedTitle: "Pause", paused: (d) => `Vous êtes en ${d}.`, resume: "Reprendre",
@@ -38,7 +38,7 @@ const t = () => TEXT[lang];
 const coarse = matchMedia("(pointer: coarse)"), calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 /* ---------- Pixel art, shared with the profile's level ---------- */
-const COLORS = { w: "#e9edf5", c: "#5fe1ff", g: "#7d8799", G: "#4a5266", r: "#e5383b", R: "#8f1d2c", o: "#ff9f1c", y: "#fff27a", p: "#a06bff", P: "#5a35a8", a: "#ffb224", A: "#b06a12", t: "#38c7a0", T: "#1b6f62", k: "#17130c" };
+const COLORS = { w: "#e9edf5", c: "#5fe1ff", g: "#7d8799", G: "#4a5266", r: "#e5383b", R: "#8f1d2c", o: "#ff9f1c", y: "#fff27a", p: "#a06bff", P: "#5a35a8", a: "#ffb224", A: "#b06a12", t: "#38c7a0", T: "#1b6f62", k: "#17130c", 1: "#111631", 2: "#1f2750", 3: "#4a568c", 4: "#8a6a2c" };
 const mirror = (rows) => [...rows, ...rows.slice(0, -1).reverse()];
 const ART = {
   ship: ["....ww..........", "...wwww.........", "rr.wwwwwwcc.....", "orrwwwwwwwccww..", "orrgwwwwwwwwwwww", "rr.gggggggww....", "...ggg..........", "....g..........."],
@@ -95,6 +95,8 @@ function write(text, x, y, { size = 1, align = "left", color = "#f5efe4" } = {})
     const [base, accent] = ch.normalize("NFD"), dot = (i, j) => ctx.fillRect(x + i * size, y + j * size, size, size);
     (FONT[base] || []).forEach((bits, i) => { for (let j = 0; j < 7; j++) if (bits >> j & 1) dot(i, j); });
     if (accent === "\u0301") { dot(2, -2); dot(3, -3); }
+    if (accent === "\u0300") { dot(2, -2); dot(1, -3); }
+    if (ch === "'") { dot(2, 0); dot(2, 1); }
     if (accent === "\u0302") { dot(1, -2); dot(2, -3); dot(3, -2); }
     x += 6 * size;
   }
@@ -131,7 +133,7 @@ function resize() {
 const STARS = Array.from({ length: 90 }, () => [Math.random(), Math.random(), Math.random()]);
 
 /* ---------- Game ---------- */
-let year = { days: [], total: 0, bosses: [], weeks: 0, start: 0 };
+let year = { days: [], total: 0, bosses: [], weeks: 0, start: 0, scenes: [], captions: [] };
 const HP = [0, 1, 2, 4, 6], BOSS_HP = [80, 110], SHIELDS = 4, ROCKETS = 3;
 const game = { state: "start", x: 60, y: 120, tx: 60, ty: 120, foes: [], shots: [], rockets: [], hostile: [], bits: [], tags: [], boss: null, scroll: 0, time: 0, score: 0, shield: SHIELDS, ammo: ROCKETS, safe: 0, cool: 0, stage: 0, wait: 0, shake: 0, beam: null, end: 0, won: false, pace: 1 };
 const held = new Set();
@@ -142,7 +144,14 @@ function load(data) {
   const bosses = [...all].sort((a, b) => b.count - a.count || (a.date < b.date ? 1 : -1)).slice(0, 2).sort((a, b) => a.date < b.date ? -1 : 1);
   const DAY = 864e5, first = Date.parse(all[0].date), start = first - new Date(first).getUTCDay() * DAY;
   all.forEach((d) => { const n = Math.round((Date.parse(d.date) - start) / DAY); d.week = Math.floor(n / 7); d.row = n % 7; });
-  year = { days: all.filter((d) => !bosses.includes(d)), active: all.length, total: all.reduce((n, d) => n + d.count, 0), bosses, weeks: all.at(-1).week + 1, start };
+  year = { days: all.filter((d) => !bosses.includes(d)), active: all.length, total: all.reduce((n, d) => n + d.count, 0), bosses, weeks: all.at(-1).week + 1, start, scenes: [], captions: [], shore: Infinity };
+  // What the dates mean to me. Without it, the level is the plain one.
+  const story = data.story; if (!story) return;
+  const weekOf = (iso) => Math.floor((Date.parse(iso) - start) / DAY / 7);
+  bosses.forEach((b) => { const [name, art] = story.bosses[b.date] || []; if (story.art[art]) { b.name = name; b.look = { 2: both(story.art[art], 2), 3: both(story.art[art], 3) }; } });
+  year.scenes = story.scenes.map(([date, id]) => ({ week: weekOf(date), img: bake(story.art[id], 3) })).filter((q) => q.week >= 0);
+  year.captions = story.captions.map(([date, en, fr]) => ({ week: weekOf(date), en, fr })).filter((q) => q.week >= 0);
+  year.shore = weekOf(story.arrival);
 }
 const month = (date) => t().months.split(" ")[+date.slice(5, 7) - 1];
 const pretty = (date) => `${+date.slice(8)} ${month(date)}`;
@@ -216,7 +225,7 @@ function step(s) {
   /* Bosses, once the last week has gone by */
   if (!g.foes.length && !g.boss && g.stage < year.bosses.length && !g.end) {
     g.wait += g.stage || g.wait ? 0 : 1.6; g.wait -= s;
-    if (g.wait <= 0) { const size = W < 300 ? 2 : 3, art = BOSS[size][g.stage], d = year.bosses[g.stage]; g.boss = { ...d, boss: true, art, w: art.w, h: art.h, x: W + art.w, y: H / 2, hp: BOSS_HP[g.stage] * g.pace, full: BOSS_HP[g.stage] * g.pace, lit: 0, clock: 1.6, turn: 0, age: 0 }; }
+    if (g.wait <= 0) { const size = W < 300 ? 2 : 3, d = year.bosses[g.stage], art = d.look?.[size] || BOSS[size][g.stage]; g.boss = { ...d, boss: true, art, w: art.w, h: art.h, x: W + art.w, y: H / 2, hp: BOSS_HP[g.stage] * g.pace, full: BOSS_HP[g.stage] * g.pace, lit: 0, clock: 1.6, turn: 0, age: 0 }; }
   }
   if (g.boss) bossStep(g.boss, s);
 
@@ -277,6 +286,12 @@ function draw() {
 
   /* The contribution graph: one dot per day, months underneath */
   const x0 = W * 0.62 - g.scroll, from = Math.max(0, Math.floor(-x0 / CELL)), to = Math.min(year.weeks - 1, Math.ceil((W - x0) / CELL));
+  if (year.scenes.length) {
+    const ground = H - 17, beach = Math.round(x0 + year.shore * CELL);
+    year.scenes.forEach((q) => { const x = Math.round(x0 + q.week * CELL); if (x < W && x + q.img.width > 0) ctx.drawImage(q.img, x, ground - q.img.height + 4); });
+    ctx.fillStyle = "#1f2f5e"; for (let x = Math.floor(-x0 / 15), v = x0 + x * 15; v < Math.min(W, beach); x++, v += 15) ctx.fillRect(Math.round(v), ground + (x & 1) * 3, 9, 1);
+    if (beach < W) { ctx.fillStyle = "#4a568c"; ctx.fillRect(Math.max(0, beach), ground, W, 2); }
+  }
   for (let w = from; w <= to; w++) {
     const x = Math.round(x0 + w * CELL); ctx.fillStyle = "#262d58"; for (let r = 0; r < 7; r++) ctx.fillRect(x, Math.round(row(r)), 2, 2);
     const day = new Date(year.start + w * 6048e5); if (day.getUTCDate() < 8) write(t().months.split(" ")[day.getUTCMonth()], x - 4, H - 12, { color: "#8a93b8" });
@@ -302,9 +317,10 @@ function draw() {
   for (let i = 0; i < SHIELDS; i++) { ctx.fillStyle = i < g.shield ? "#38c7a0" : "#262d58"; ctx.fillRect(8 + i * 9, 18, 7, 3); }
   for (let i = 0; i < g.ammo; i++) { ctx.fillStyle = "#e5383b"; ctx.fillRect(52 + i * 6, 18, 4, 3); }
   if (g.boss) {
-    const bar = Math.min(110, W * 0.4); write(t().boss(g.boss.count, pretty(g.boss.date)), W - 8, 8, { align: "right", color: "#ffb224" });
+    const bar = Math.min(110, W * 0.4); write(t().boss(g.boss.count, pretty(g.boss.date), g.boss.name), W - 8, 8, { align: "right", color: "#ffb224" });
     ctx.fillStyle = "#3a2a12"; ctx.fillRect(W - 8 - bar, 18, bar, 3); ctx.fillStyle = "#e5383b"; ctx.fillRect(W - 8 - bar, 18, Math.max(0, bar * g.boss.hp / g.boss.full), 3);
   } else if (g.wait > 0 && !g.end && !g.foes.length) write(t().ready, W / 2, H / 2 - 7, { align: "center", size: 2, color: "#ffb224" });
+  else if (!g.end) { const said = year.captions.filter((q) => x0 + q.week * CELL < W * 0.55).at(-1); if (said) write(said[lang], W - 8, 8, { align: "right", color: "#ffb224" }); }
 }
 
 /* ---------- Panel and flow ---------- */
@@ -328,7 +344,7 @@ function finish() {
 function panel() {
   const m = t(), g = game, best = +store.get("yearBest") || 0, start = g.state === "start";
   $("title").textContent = { start: m.startTitle, pause: m.pausedTitle, over: m.overTitle, win: m.winTitle, play: "" }[g.state];
-  $("text").textContent = start ? m.start : g.state === "pause" ? m.paused(monthName(here())) : g.state === "over" ? m.over(g.score, year.total, monthName(g.last)) : m.win(g.score, year.total);
+  $("text").textContent = start ? (year.scenes.length ? m.story : m.start) : g.state === "pause" ? m.paused(monthName(here())) : g.state === "over" ? m.over(g.score, year.total, monthName(g.last)) : m.win(g.score, year.total);
   $("go").textContent = start ? m.go : g.state === "pause" ? m.resume : g.state === "over" ? m.again : m.replay;
   $("keys").hidden = g.state === "over" || g.state === "win";
   $("keys").innerHTML = (coarse.matches ? m.touch : m.keys).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
