@@ -1,0 +1,17 @@
+/* journey.html adds to play.css: the project card, touch buttons and passport list. */
+.playing canvas { cursor: default; }
+#card { position: absolute; left: 50%; top: 3.6rem; width: min(30rem, calc(100% - 1.5rem)); transform: translateX(-50%); padding: 0.8rem 1.1rem 0.9rem; border-radius: 10px; border-left: 8px solid var(--amber); background: var(--ink); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4); }
+#card h2 { font: 700 1.25rem/1.2 "Sora", sans-serif; letter-spacing: -0.03em; }
+#card p { margin-top: 0.25rem; }
+#card a { display: inline-block; margin-top: 0.35rem; color: var(--amber); font-weight: 700; text-underline-offset: 0.2em; }
+#pad { position: absolute; inset: auto 0 max(1rem, env(safe-area-inset-bottom)); display: flex; gap: 0.7rem; padding: 0 1rem; pointer-events: none; }
+#pad button { width: 4.6rem; height: 4.6rem; border-radius: 50%; background: rgba(255, 178, 36, 0.92); color: var(--ink); font-size: 1.6rem; font-weight: 700; pointer-events: auto; touch-action: none; }
+#pad button:last-child { width: 5.6rem; margin-left: auto; font-size: 1rem; }
+#pad .down { background: #fff0c8; }
+#alt { min-height: 3rem; padding: 0 1.2rem; border: 2px solid var(--ink); border-radius: 8px; font-weight: 700; }
+#alt:hover { background: rgba(23, 19, 12, 0.12); }
+#found { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.5rem; margin-top: 1.1rem; padding: 0; list-style: none; }
+#found li { padding: 0.45rem 0.7rem; border: 2px dashed #5d4c2b; border-radius: 6px; color: #b3a68c; }
+#found li.got { border: 2px solid var(--amber); color: var(--paper); font-weight: 700; }
+#found a { color: inherit; text-underline-offset: 0.2em; }
+@media (max-height: 34rem) { #card { top: 2.4rem; padding: 0.5rem 0.9rem; font-size: 0.92rem; } }

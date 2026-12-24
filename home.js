@@ -548,7 +548,7 @@ const FR = {
   "mer.vessel": "Navire", "mer.voyage": "Voyage", "mer.route": "Singapour à Rotterdam", "mer.planned": "Prévu",
   "mer.alt": "Page des conteneurs de Meridian : un tableau avec leur type, leur statut, leur navire et leur port",
   "mer.note": "L'app aujourd'hui. Cette carte rejoue un voyage de ses données d'exemple ; une carte en direct est prévue dans la roadmap.",
-  "rt.play": "Jouez mon année GitHub", "rt.playNote": "Vous volez de Marseille à Montréal. Chaque ennemi est un jour où j'ai contribué, et mes deux jours les plus chargés sont les boss.",
+  "rt.play": "Jouez mon parcours", "rt.playNote": "Courez de Marseille à Montréal dans ma peau, dans un petit jeu de plateforme que j'ai créé. Chaque projet croisé tamponne votre passeport.",
   "rt.pitch": "Un remake multijoueur du jeu d'arcade de 1987 en C++20, avec un ECS et un protocole UDP maison. Dans une équipe de cinq, j'ai développé deux boss, les ennemis kamikazes, le laser et les roquettes.",
   "rt.fly": "Bougez le pointeur pour piloter.",
   "rt.note": "J'ai dessiné cette petite scène pour la page ; l'étude de cas montre un extrait du vrai jeu.",
