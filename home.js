@@ -539,7 +539,7 @@ const FR = {
   "hero.lead": "Ingénieur logiciel qui veut savoir quoi construire, et pourquoi.",
   "hero.text": "Étudiant en 4e année à EPITECH, en échange à McGill, à Montréal, jusqu'à l'été 2027.",
   "hero.work": "Voir mes projets", "hero.cv": "Télécharger le CV",
-  "case": "Lire l'étude de cas",
+  "case": "Lire l'étude de cas", "demo": "Essayer la démo",
   "nx.pitch": "Un clic prépare tout votre PC. Je suis Product Owner et développeur dans une équipe de cinq : je porte le backlog et j'écris du Rust et du TypeScript.",
   "nx.group": "Essayer un profil Nexum",
   "nx.volume": "Volume", "nx.screen": "Écran", "nx.lights": "Lumières", "nx.opens": "Ouvre",
