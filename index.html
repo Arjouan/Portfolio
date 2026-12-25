@@ -152,7 +152,6 @@
     <div class="story">
       <p><span data-t="rt.pitch">A multiplayer remake of the 1987 arcade game in C++20, with a custom ECS and UDP protocol. In a team of five, I built two bosses, the kamikaze enemies, and the laser and rocket weapons.</span>
         <a href="projects.html#rtype" data-t="case">Read the case study</a></p>
-      <p><a href="journey.html" data-t="rt.play">Play my journey</a> <span data-t="rt.playNote">Run from Marseille to Montréal as me, in a small platform game I made. Each project you pass stamps your passport.</span></p>
       <p class="note"><span class="fly" data-t="rt.fly">Move your pointer to fly.</span> <span data-t="rt.note">I drew this little scene for the page; the case study has footage of the real game.</span></p>
     </div>
   </div>
@@ -160,45 +159,57 @@
 
 <section class="more" aria-label="More projects" data-t-label="more.label">
   <ul>
-    <li><a href="projects.html#jeb"><b>JEB Incubator</b><span data-t="more.jeb">A web platform delivered in 21 days as a team, for a client simulated by EPITECH. Graded A.</span></a></li>
-    <li><a href="projects.html#milo"><b>Milo</b><span data-t="more.milo">An e-health app that helps people with chronic diseases keep taking their medication. HEC Paris.</span></a></li>
-    <li><a href="projects.html#area"><b>AREA</b><span data-t="more.area">An automation platform that connects GitHub, Microsoft 365, Steam and more.</span></a></li>
-    <li><a href="projects.html"><b data-t="more.all">All projects</b><span data-t="more.allText">My role, the stack and the details for each one.</span></a></li>
+    <li><a href="projects.html#jeb"><img src="assets/projects/jeb/catalog.webp" width="1400" height="1050" alt="" loading="lazy" /><b>JEB Incubator</b><span data-t="more.jeb">A web platform delivered in 21 days as a team, for a client simulated by EPITECH. Graded A.</span></a></li>
+    <li><a href="projects.html#milo"><img class="on-white" src="assets/marks/milo.webp" width="640" height="320" alt="" loading="lazy" /><b>Milo</b><span data-t="more.milo">An e-health app that helps people with chronic diseases keep taking their medication. HEC Paris.</span></a></li>
+    <li><a href="projects.html#area"><img src="assets/projects/area/builder.webp" width="1400" height="1050" alt="" loading="lazy" /><b>AREA</b><span data-t="more.area">An automation platform that connects GitHub, Microsoft 365, Steam and more.</span></a></li>
+    <li><a href="projects.html"><span class="four"><img src="assets/projects/small/raytracer.webp" width="640" height="400" alt="" loading="lazy" /><img src="assets/projects/small/zappy.webp" width="640" height="400" alt="" loading="lazy" /><img src="assets/projects/small/jetpack.webp" width="640" height="400" alt="" loading="lazy" /><img src="assets/projects/small/panoramix.webp" width="640" height="400" alt="" loading="lazy" /></span><b data-t="more.all">All projects</b><span data-t="more.allText">My role, the stack and the details for each one.</span></a></li>
   </ul>
+</section>
+
+<section class="journey" id="journey" aria-labelledby="journeyTitle">
+  <div class="film">
+    <video id="film" poster="assets/journey/poster.webp" width="1600" height="800" muted loop playsinline preload="none" aria-label="The game: my pixel character runs and jumps from Marseille to Montréal" data-t-label="jr.film"><source src="assets/journey/run.mp4" type="video/mp4" /></video>
+    <button type="button" id="filmStop" data-t="jr.stop">Pause</button>
+  </div>
+  <div class="stub">
+    <h2 id="journeyTitle" data-t="jr.title">Play my journey</h2>
+    <p data-t="jr.text">Run from Marseille to Montréal as me, in a platform game I made. Each project you pass stamps your passport, and in Montréal the steps are my real weeks on GitHub.</p>
+    <a class="btn" href="journey.html" data-t="jr.go">Play the game</a>
+  </div>
 </section>
 
 <section class="log-book" id="internships" aria-labelledby="internTitle">
   <h2 id="internTitle" data-t="in.title">Internships</h2>
   <article class="entry">
     <p class="when" data-t="in.1.when">Mar - Aug 2026</p>
-    <div><h3>REACTIS Group</h3><p class="what" data-t="in.1.what">Software developer</p></div>
+    <div class="who"><img class="mark" src="assets/marks/reactis.webp" width="88" height="88" alt="" loading="lazy" /><div><h3>REACTIS Group</h3><p class="what" data-t="in.1.what">Software developer</p></div></div>
     <div><p data-t="in.1.text">Built features, improved performance and fixed bugs in a critical aeronautical maintenance application, with unit and integration tests, code reviews and a Product Owner close by.</p><p class="tools">Java, SQL, Neo4j, Python</p></div>
   </article>
   <article class="entry">
     <p class="when" data-t="in.2.when">Sep 2025 - Feb 2026</p>
-    <div><h3>BARJANE</h3><p class="what" data-t="in.2.what">Internal IT referent</p></div>
+    <div class="who"><img class="mark" src="assets/marks/barjane.webp" width="88" height="88" alt="" loading="lazy" /><div><h3>BARJANE</h3><p class="what" data-t="in.2.what">Internal IT referent</p></div></div>
     <div><p data-t="in.2.text">The company's only IT contact: wrote the disaster recovery plan with the IT providers, automated business processes, audited and updated the group's 3 websites and helped launch a new one.</p><p class="tools">Excel VBA, Power Automate, JavaScript, SQL, WordPress</p></div>
   </article>
   <article class="entry">
     <p class="when" data-t="in.3.when">Sep - Dec 2024</p>
-    <div><h3>CPAM (Assurance Maladie)</h3><p class="what" data-t="in.3.what">Java developer</p></div>
+    <div class="who"><img class="mark" src="assets/marks/cpam.webp" width="88" height="88" alt="" loading="lazy" /><div><h3>CPAM (Assurance Maladie)</h3><p class="what" data-t="in.3.what">Java developer</p></div></div>
     <div><p data-t="in.3.text">Migrated a tool that calculates health insurance entitlements from Java 6 to Java 8, fixed vulnerabilities and wrote unit tests, reaching 70% coverage on one module.</p><p class="tools">Java, JUnit, SQL, Python, SonarQube, SoapUI</p></div>
   </article>
 
   <h3 class="also" data-t="al.title">Also on board</h3>
   <article class="entry">
     <p class="when" data-t="al.1.when">Until summer 2027</p>
-    <div><h3>McGill University</h3><p class="what">Montréal</p></div>
+    <div class="who"><img class="mark" src="assets/marks/mcgill.webp" width="88" height="88" alt="" loading="lazy" /><div><h3>McGill University</h3><p class="what">Montréal</p></div></div>
     <p data-t="al.1.text">Certificate in Management, on exchange from EPITECH, where I'm in 4th year. I'm also Epitech International's ambassador on campus.</p>
   </article>
   <article class="entry">
     <p class="when">2026</p>
-    <div><h3>Junior Conseil Taker</h3><p class="what">Marseille</p></div>
+    <div class="who"><span class="mark word" aria-hidden="true">Taker</span><div><h3>Junior Conseil Taker</h3><p class="what">Marseille</p></div></div>
     <p data-t="al.2.text">I founded the Marseille branch and grew it to 11 members. I'm now a strategic adviser at Taker, which won Best Engineering Study at the 2026 CNJE congress, an award presented by ALTEN.</p>
   </article>
   <article class="entry">
     <p class="when">2026</p>
-    <div><h3>HEC Paris</h3><p class="what" data-t="al.3.what">Certificate</p></div>
+    <div class="who"><img class="mark" src="assets/marks/hec.webp" width="88" height="88" alt="" loading="lazy" /><div><h3>HEC Paris</h3><p class="what" data-t="al.3.what">Certificate</p></div></div>
     <p data-t="al.3.text">AI Entrepreneurship Certificate, where Milo was built.</p>
   </article>
 </section>

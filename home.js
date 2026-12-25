@@ -548,7 +548,8 @@ const FR = {
   "mer.vessel": "Navire", "mer.voyage": "Voyage", "mer.route": "Singapour à Rotterdam", "mer.planned": "Prévu",
   "mer.alt": "Page des conteneurs de Meridian : un tableau avec leur type, leur statut, leur navire et leur port",
   "mer.note": "L'app aujourd'hui. Cette carte rejoue un voyage de ses données d'exemple ; une carte en direct est prévue dans la roadmap.",
-  "rt.play": "Jouez mon parcours", "rt.playNote": "Courez de Marseille à Montréal dans ma peau, dans un petit jeu de plateforme que j'ai créé. Chaque projet croisé tamponne votre passeport.",
+  "jr.title": "Jouez mon parcours", "jr.go": "Lancer le jeu", "jr.stop": "Pause", "jr.play": "Lire le film", "jr.film": "Le jeu : mon personnage en pixels court et saute de Marseille à Montréal",
+  "jr.text": "Courez de Marseille à Montréal dans ma peau, dans un jeu de plateforme que j'ai créé. Chaque projet croisé tamponne votre passeport et, à Montréal, les marches sont mes vraies semaines sur GitHub.",
   "rt.pitch": "Un remake multijoueur du jeu d'arcade de 1987 en C++20, avec un ECS et un protocole UDP maison. Dans une équipe de cinq, j'ai développé deux boss, les ennemis kamikazes, le laser et les roquettes.",
   "rt.fly": "Bougez le pointeur pour piloter.",
   "rt.note": "J'ai dessiné cette petite scène pour la page ; l'étude de cas montre un extrait du vrai jeu.",
@@ -577,6 +578,18 @@ Object.keys(FR).forEach((k) => (FR[k] = FR[k].replace(/ ([:;?])/g, "\u00a0$1")))
 const EN = {};
 const slots = [["[data-t]", "t", (el, v) => (v === undefined ? el.textContent : (el.textContent = v))], ["[data-t-alt]", "tAlt", (el, v) => (v === undefined ? el.alt : (el.alt = v))], ["[data-t-label]", "tLabel", (el, v) => (v === undefined ? el.getAttribute("aria-label") : el.setAttribute("aria-label", v))]];
 slots.forEach(([q, k, io]) => document.querySelectorAll(q).forEach((el) => { EN[el.dataset[k]] ??= io(el); }));
+
+/* ---------- The journey film: plays only on screen, and has its own pause ---------- */
+EN["jr.play"] = "Play film";
+const film = $("film"), filmStop = $("filmStop");
+let filmSeen = false, filmWanted = !reduced.matches;
+function runFilm() {
+  if (filmSeen && filmWanted) film.play().catch(() => {}); else film.pause();
+  filmStop.dataset.t = filmWanted ? "jr.stop" : "jr.play";
+  filmStop.textContent = (lang === "fr" ? FR : EN)[filmStop.dataset.t];
+}
+filmStop.addEventListener("click", () => { filmWanted = !filmWanted; runFilm(); });
+new IntersectionObserver(([e]) => { filmSeen = e.isIntersecting; runFilm(); }, { threshold: 0.25 }).observe(film);
 
 function setLanguage(next, save) {
   lang = next; document.documentElement.lang = next;
