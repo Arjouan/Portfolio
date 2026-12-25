@@ -87,6 +87,9 @@
 .mark { flex: none; display: block; width: 5.5rem; height: 5.5rem; border-radius: 10px; }
 .log-book .mark { box-shadow: 0 0 0 1px rgba(23, 19, 12, 0.14); }
 .ident .mark { margin-bottom: 1.4rem; box-shadow: 0 0 0 1px rgba(23, 19, 12, 0.14); }
+.pair { display: flex; gap: 0.9rem; margin-bottom: 1.4rem; }
+.ident .pair .mark { margin-bottom: 0; }
+.mark.wide { width: auto; aspect-ratio: 2; }
 .who { display: flex; align-items: center; gap: 1.3rem; min-width: 0; }
 .entry .who { align-items: flex-start; }
 .entry .mark { width: 6.5rem; height: 6.5rem; }
