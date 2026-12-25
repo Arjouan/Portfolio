@@ -81,6 +81,17 @@
 .row h3 { overflow-wrap: anywhere; }
 .row .tools { margin-top: 0.3rem; }
 .row .card-links { flex-direction: column; margin-top: 0; }
+.row.pic { grid-template-columns: 13rem minmax(0, 0.5fr) minmax(0, 1.05fr) minmax(8rem, auto); align-items: start; }
+.thumb { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+/* Logos of companies and schools, all on the same square tile */
+.mark { flex: none; display: block; width: 5.5rem; height: 5.5rem; border-radius: 10px; }
+.log-book .mark { box-shadow: 0 0 0 1px rgba(23, 19, 12, 0.14); }
+.ident .mark { margin-bottom: 1.4rem; box-shadow: 0 0 0 1px rgba(23, 19, 12, 0.14); }
+.who { display: flex; align-items: center; gap: 1.3rem; min-width: 0; }
+.entry .who { align-items: flex-start; }
+.entry .mark { width: 6.5rem; height: 6.5rem; }
+.row:has(.who) { align-items: center; }
+.marks { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.4rem; }
 .all-repos { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 1.6rem; }
 .all-repos a { font-weight: 700; text-underline-offset: 0.25em; }
 .more-detail { margin-top: 2.4rem; }
@@ -107,6 +118,9 @@
 
 @media (max-width: 860px) {
   .split, .row, .thirds, .shot-grid, .shot-grid.two, .hero-split { grid-template-columns: minmax(0, 1fr); }
+  .row.pic { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+  .thumb { max-width: 26rem; }
+  .mark, .entry .mark { width: 4.5rem; height: 4.5rem; }
   .ident { position: static; }
   #earthGlobe { order: -1; }
   .page-hero h1 { font-size: 21vw; }

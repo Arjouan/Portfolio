@@ -194,6 +194,7 @@
 <section class="project" id="milo" aria-labelledby="miloTitle">
   <div class="split">
     <div class="ident">
+      <img class="mark" src="assets/marks/hec.webp" width="88" height="88" alt="" loading="lazy" />
       <h2 id="miloTitle" data-i18n="proj.milo.title">Milo - e-Health Platform</h2>
       <p class="kicker" data-i18n="projectsPage.aiKicker">AI Product · HEC Paris</p>
       <p class="when" data-i18n="proj.milo.meta">2026 · Co-developed in a cross-functional team for the AI Entrepreneurship Certificate at HEC Paris</p>
@@ -213,6 +214,7 @@
 <section class="project" id="hackathon" aria-labelledby="hackathonTitle">
   <div class="split">
     <div class="ident">
+      <img class="mark" src="assets/marks/epitech.webp" width="88" height="88" alt="" loading="lazy" />
       <h2 id="hackathonTitle" data-i18n="projects.hackathon.title">Hackathon KEDGE Business School x EPITECH</h2>
       <p class="kicker" data-i18n="projectsPage.businessKicker">Business Case · Real Client</p>
       <p class="when" data-i18n="projects.hackathon.meta">Mar 2025 - Apr 2025 · Associated with EPITECH - European Institute of Technology</p>
@@ -285,53 +287,63 @@
 <section class="project" id="more-projects" aria-labelledby="moreTitle">
   <h2 id="moreTitle" data-i18n="projectsPage.moreProjects">More Projects</h2>
   <div class="rows">
-    <article class="row" id="arcade">
+    <article class="row pic" id="arcade">
+      <img class="thumb" src="assets/projects/small/arcade.webp" width="640" height="400" alt="Nibbler running in the Arcade platform: a snake in a maze" data-i18n="thumb.arcade" data-i18n-attr="alt" loading="lazy" />
       <h3>Arcade</h3>
       <div><p data-i18n="proj.arcade.short">A C++ game platform that swaps its graphics library or its game while it runs. I built the Nibbler game and wrote the documentation site.</p><p class="tools">C++, dlopen, SDL2, SFML, ncurses</p></div>
       <div class="card-links"><a href="https://github.com/Arjouan/arcade" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a> <a href="https://arjouan.github.io/Arcade-Epitech-Project/" target="_blank" rel="noreferrer" data-i18n="projectsPage.docs">Documentation</a></div>
     </article>
-    <article class="row" id="zappy">
+    <article class="row pic" id="zappy">
+      <img class="thumb" src="assets/projects/small/zappy.webp" width="640" height="400" alt="Zappy map: AI players on a grass grid with food and stones" data-i18n="thumb.zappy" data-i18n-attr="alt" loading="lazy" />
       <h3>Zappy</h3>
       <div><p data-i18n="proj.zappy.short">A multiplayer strategy game where AI teams compete for resources through a C server and a 2D interface. I documented all three parts of the code and started the README.</p><p class="tools">C, C++</p></div>
       <a href="https://github.com/Arjouan/zappy" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
     </article>
-    <article class="row">
+    <article class="row pic">
+      <img class="thumb" src="assets/projects/small/raytracer.webp" width="640" height="400" alt="Coloured spheres on a plane, rendered by the raytracer" data-i18n="thumb.raytracer" data-i18n-attr="alt" loading="lazy" />
       <h3 data-i18n="proj.raytracer.title">Raytracer</h3>
       <div><p data-i18n="proj.raytracer.oneliner">Configurable raytracer rendering spheres and planes with directional and ambient lighting, driven by a scene description file.</p><p class="tools" data-i18n="proj.raytracer.stack">C++17, libconfig</p></div>
       <a href="https://github.com/Arjouan/raytracer" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
     </article>
-    <article class="row">
+    <article class="row pic">
+      <img class="thumb" src="assets/projects/small/jetpack.webp" width="640" height="400" alt="Jetpack gameplay: a player flying in a lab with coins and an electric trap" data-i18n="thumb.jetpack" data-i18n-attr="alt" loading="lazy" />
       <h3 data-i18n="proj.jetpack.title">Jetpack</h3>
       <div><p data-i18n="proj.jetpack.oneliner">Multiplayer platformer inspired by Jetpack Joyride, with a custom TCP protocol synchronizing client and server in real time.</p><p class="tools" data-i18n="proj.jetpack.stack">C++, TCP</p></div>
       <a href="https://github.com/Arjouan/jetpack" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
     </article>
-    <article class="row">
+    <article class="row pic">
+      <img class="thumb" src="assets/projects/small/panoramix.webp" width="640" height="400" alt="Terminal output: villagers fight and the druid wakes up" data-i18n="thumb.panoramix" data-i18n-attr="alt" loading="lazy" />
       <h3 data-i18n="proj.panoramix.title">Panoramix</h3>
       <div><p data-i18n="proj.panoramix.oneliner">Concurrent programming simulation modeling villagers and a druid with threads, mutexes, and semaphores (solo project).</p><p class="tools" data-i18n="proj.panoramix.stack">C, pthreads</p></div>
       <a href="https://github.com/Arjouan/panoramix" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
     </article>
   </div>
+  <p class="shot-note" data-i18n="thumb.note">The small pictures come from the real programs, which I ran again in December 2026.</p>
 </section>
 
 <section class="project" id="github" aria-labelledby="githubTitle">
   <h2 id="githubTitle" data-i18n="githubPage.title">Code to read first</h2>
   <div class="rows">
-    <article class="row">
+    <article class="row pic">
+      <img class="thumb" src="assets/projects/small/meridian.webp" width="640" height="400" alt="Meridian containers page" data-i18n="thumb.meridian" data-i18n-attr="alt" loading="lazy" />
       <h3>Meridian</h3>
       <div><p data-i18n="repo.meridian">My solo full-stack project, with an API, web pages, unit tests and CI.</p><p class="tools">TypeScript, NestJS, Next.js, PostgreSQL</p></div>
       <a href="https://github.com/Arjouan/Meridian" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
     </article>
-    <article class="row">
+    <article class="row pic">
+      <img class="thumb" src="assets/projects/small/rtype.webp" width="640" height="400" alt="R-Type boss fight" data-i18n="thumb.rtype" data-i18n-attr="alt" loading="lazy" />
       <h3>R-Type</h3>
       <div><p data-i18n="repo.rtype">Networked C++ game with its own entity system. Look here for the bosses and weapons I built.</p><p class="tools">C++20, SFML</p></div>
       <a href="https://github.com/Arjouan/rtype" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
     </article>
-    <article class="row">
+    <article class="row pic">
+      <img class="thumb" src="assets/projects/small/asmminilibc.webp" width="640" height="400" alt="My memcpy function in assembly" data-i18n="thumb.asmminilibc" data-i18n-attr="alt" loading="lazy" />
       <h3>AsmMiniLibC</h3>
       <div><p data-i18n="repo.asm">Core C library functions such as memcpy, strcmp and strstr, rewritten by hand in assembly. Solo project.</p><p class="tools">x86-64 ASM</p></div>
       <a href="https://github.com/Arjouan/asmminilibc" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
     </article>
-    <article class="row">
+    <article class="row pic">
+      <img class="thumb" src="assets/projects/small/minishell2.webp" width="640" height="400" alt="A short session in my shell" data-i18n="thumb.minishell2" data-i18n-attr="alt" loading="lazy" />
       <h3>Minishell2</h3>
       <div><p data-i18n="repo.shell">A small Unix shell that runs programs, changes directories and redirects files. Solo project.</p><p class="tools">C</p></div>
       <a href="https://github.com/Arjouan/minishell2" target="_blank" rel="noreferrer" data-i18n="common.repoLink">Repository</a>
